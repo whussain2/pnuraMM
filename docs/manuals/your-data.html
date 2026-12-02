@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Your own data, step by step - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">Your own data, step by step</h1>
+<h3 class="subtitle">From a spreadsheet to a checked analysis, with a
+report card of automatic checks</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#part-1.-one-trial" id="toc-part-1.-one-trial">Part 1. One
+trial</a>
+<ul>
+<li><a href="#read-the-file-and-look-at-it" id="toc-read-the-file-and-look-at-it">1. Read the file and look at
+it</a></li>
+<li><a href="#tidy-it" id="toc-tidy-it">2. Tidy it</a></li>
+<li><a href="#check-the-design-before-modelling" id="toc-check-the-design-before-modelling">3. Check the design before
+modelling</a></li>
+<li><a href="#fit-then-let-the-model-point-at-problems" id="toc-fit-then-let-the-model-point-at-problems">4. Fit, then let the
+model point at problems</a></li>
+<li><a href="#the-report-card" id="toc-the-report-card">5. The report
+card</a></li>
+<li><a href="#write-down-what-you-did" id="toc-write-down-what-you-did">6. Write down what you did</a></li>
+</ul></li>
+<li><a href="#part-2.-several-trials-from-a-wide-spreadsheet" id="toc-part-2.-several-trials-from-a-wide-spreadsheet">Part 2. Several
+trials from a wide spreadsheet</a>
+<ul>
+<li><a href="#from-wide-to-long" id="toc-from-wide-to-long">From wide to
+long</a></li>
+<li><a href="#genotype-names-that-do-not-agree" id="toc-genotype-names-that-do-not-agree">Genotype names that do not
+agree</a></li>
+<li><a href="#are-the-trials-connected" id="toc-are-the-trials-connected">Are the trials connected?</a></li>
+<li><a href="#a-report-card-for-every-trial" id="toc-a-report-card-for-every-trial">A report card for every
+trial</a></li>
+<li><a href="#the-joint-analysis" id="toc-the-joint-analysis">The joint
+analysis</a></li>
+</ul></li>
+<li><a href="#part-3.-look-at-the-field" id="toc-part-3.-look-at-the-field">Part 3. Look at the field</a>
+<ul>
+<li><a href="#the-one-call-trial-analysis" id="toc-the-one-call-trial-analysis">The one-call trial
+analysis</a></li>
+</ul></li>
+<li><a href="#part-4.-checks-and-entries" id="toc-part-4.-checks-and-entries">Part 4. Checks and entries</a></li>
+<li><a href="#part-5.-your-genotype-data" id="toc-part-5.-your-genotype-data">Part 5. Your genotype data</a>
+<ul>
+<li><a href="#quality-control" id="toc-quality-control">Quality
+control</a></li>
+<li><a href="#filling-the-missing-calls" id="toc-filling-the-missing-calls">Filling the missing calls</a></li>
+<li><a href="#do-markers-and-phenotypes-match" id="toc-do-markers-and-phenotypes-match">Do markers and phenotypes
+match?</a></li>
+</ul></li>
+<li><a href="#part-6.-missing-records-and-unbalanced-trials" id="toc-part-6.-missing-records-and-unbalanced-trials">Part 6. Missing
+records and unbalanced trials</a>
+<ul>
+<li><a href="#what-happens-to-a-missing-value" id="toc-what-happens-to-a-missing-value">What happens to a missing
+value</a></li>
+<li><a href="#genotypes-with-fewer-plots" id="toc-genotypes-with-fewer-plots">Genotypes with fewer plots</a></li>
+</ul></li>
+<li><a href="#part-7.-pedigree-files" id="toc-part-7.-pedigree-files">Part 7. Pedigree files</a>
+<ul>
+<li><a href="#four-mistakes-pedigree-files-carry" id="toc-four-mistakes-pedigree-files-carry">Four mistakes pedigree files
+carry</a></li>
+<li><a href="#selfed-and-doubled-haploid-lines" id="toc-selfed-and-doubled-haploid-lines">Selfed and doubled-haploid
+lines</a></li>
+<li><a href="#using-the-pedigree-in-a-model" id="toc-using-the-pedigree-in-a-model">Using the pedigree in a
+model</a></li>
+</ul></li>
+<li><a href="#part-8.-traits-that-are-not-yields" id="toc-part-8.-traits-that-are-not-yields">Part 8. Traits that are not
+yields</a>
+<ul>
+<li><a href="#counts-out-of-a-total" id="toc-counts-out-of-a-total">Counts out of a total</a></li>
+<li><a href="#dates" id="toc-dates">Dates</a></li>
+<li><a href="#units-do-not-change-the-conclusions" id="toc-units-do-not-change-the-conclusions">Units do not change the
+conclusions</a></li>
+</ul></li>
+<li><a href="#part-9.-several-traits-in-one-sheet" id="toc-part-9.-several-traits-in-one-sheet">Part 9. Several traits in
+one sheet</a></li>
+<li><a href="#part-10.-getting-results-out" id="toc-part-10.-getting-results-out">Part 10. Getting results
+out</a></li>
+<li><a href="#part-11.-common-mistakes" id="toc-part-11.-common-mistakes">Part 11. Common mistakes</a></li>
+<li><a href="#part-12.-exercises" id="toc-part-12.-exercises">Part 12.
+Exercises</a>
+<ul>
+<li><a href="#solutions" id="toc-solutions">Solutions</a></li>
+</ul></li>
+<li><a href="#the-checklist" id="toc-the-checklist">The
+checklist</a></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>How do I start with my own spreadsheet?</li>
+<li>Is my data ready for a mixed model?</li>
+<li>How do I find typing errors and outliers?</li>
+<li>Is my trial good enough to use?</li>
+<li>How do I bring several trials from a wide spreadsheet into one
+analysis?</li>
+<li>How do I check that trials are connected and that genotype names
+agree?</li>
+<li>How do I read, check and clean my marker data, and match it to my
+phenotypes?</li>
+<li>What does pnuraMM do with missing values and unbalanced trials?</li>
+<li>How do I check a pedigree file before using it?</li>
+<li>How do I handle counts, dates and units?</li>
+<li>How do I bring several traits from a database export into one
+model?</li>
+<li>How do I get tables, figures and a report out?</li>
+</ul>
+</div>
+<div id="part-1.-one-trial" class="section level1">
+<h1>Part 1. One trial</h1>
+<div id="read-the-file-and-look-at-it" class="section level2">
+<h2>1. Read the file and look at it</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(my_file, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">str</span>(d)</span></code></pre></div>
+<pre><code>#&gt; &#39;data.frame&#39;:    400 obs. of  7 variables:
+#&gt;  $ Plot No            : int  1 2 3 4 5 6 7 8 9 10 ...
+#&gt;  $ Entry              : int  44 131 17 146 123 116 95 173 196 114 ...
+#&gt;  $ Rep                : int  1 1 1 1 1 1 1 1 1 1 ...
+#&gt;  $ Block              : int  1 1 1 1 1 1 1 1 1 1 ...
+#&gt;  $ Row                : int  1 1 1 1 1 1 1 1 1 1 ...
+#&gt;  $ Col                : int  1 2 3 4 5 6 7 8 9 10 ...
+#&gt;  $ Grain yield (kg/ha): chr  &quot;4956&quot; &quot;5059&quot; &quot;4948&quot; &quot;6013&quot; ...</code></pre>
+<p>Three things to fix before any model:</p>
+<ul>
+<li><strong>Names with spaces and units</strong> are awkward in calls:
+give the columns short names.</li>
+<li><strong>Genotype numbers</strong> must be read as names, not
+numbers, or a model would treat them as a covariate.</li>
+<li><strong>Text in a number column</strong> (here “missing” and an
+empty cell) turns the whole yield column into text.</li>
+<li><strong>Replicates and blocks stored as numbers</strong> would be
+fitted as slopes: they must become factors.</li>
+</ul>
+</div>
+<div id="tidy-it" class="section level2">
+<h2>2. Tidy it</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">names</span>(d) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;plot&quot;</span>, <span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;row&quot;</span>, <span class="st">&quot;col&quot;</span>, <span class="st">&quot;yield&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>d<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;G%03d&quot;</span>, d<span class="sc">$</span>genotype))        <span class="co"># names, not numbers</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>d<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>rep); d<span class="sc">$</span>block <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>block)        <span class="co"># classifications are factors</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>d<span class="sc">$</span>yield <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(d<span class="sc">$</span>yield))          <span class="co"># &quot;missing&quot; and &quot;&quot; become NA</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">summary</span>(d<span class="sc">$</span>yield)</span></code></pre></div>
+<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+#&gt;    3366    4740    5232    5382    5778   51200       8</code></pre>
+</div>
+<div id="check-the-design-before-modelling" class="section level2">
+<h2>3. Check the design before modelling</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">plots =</span> <span class="fu">nrow</span>(d), <span class="at">genotypes =</span> <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>genotype)), <span class="at">replicates =</span> <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>rep)))</span></code></pre></div>
+<pre><code>#&gt;      plots  genotypes replicates 
+#&gt;        400        200          2</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">table</span>(<span class="fu">table</span>(d<span class="sc">$</span>genotype))                                  <span class="co"># how many plots each genotype has</span></span></code></pre></div>
+<pre><code>#&gt; 
+#&gt;   2 
+#&gt; 200</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">any</span>(<span class="fu">duplicated</span>(d[<span class="fu">c</span>(<span class="st">&quot;row&quot;</span>, <span class="st">&quot;col&quot;</span>)]))                       <span class="co"># two plots in the same place?</span></span></code></pre></div>
+<pre><code>#&gt; [1] FALSE</code></pre>
+<div class="readit">
+<p>Every genotype should appear the number of times the design says
+(here twice: once per replicate), and every plot should have its own row
+and column. A genotype appearing once more than expected is usually a
+typing error in its name.</p>
+</div>
+</div>
+<div id="fit-then-let-the-model-point-at-problems" class="section level2">
+<h2>4. Fit, then let the model point at problems</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>           <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;outliers&quot;</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>out[out<span class="sc">$</span>outlier, ]</span></code></pre></div>
+<pre><code>#&gt;    record observed residual   se standardised outlier
+#&gt; 97    101    51200    40422 2155        18.76    TRUE</code></pre>
+<div class="readit">
+<p>Each residual is divided by its own standard error, so that values
+beyond 3.5 are rare (about 1 in 2,000) if the model is right. Plot 101,
+with 51,200 kg/ha, stands out at once. Check it against the field book;
+here it is a typing error, so it is set to missing and the model is
+fitted again. Never delete a value only because it is flagged: find out
+why.</p>
+</div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>d<span class="sc">$</span>yield[<span class="dv">101</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>           <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>           <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span></code></pre></div>
+</div>
+<div id="the-report-card" class="section level2">
+<h2>5. The report card</h2>
+<p>Five checks every trial should pass before its results are used. Each
+is one line of R.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>vc <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;varcomp&quot;</span>); fit <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>h2 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>cv <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sqrt</span>(vc<span class="sc">$</span>estimate[vc<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;error&quot;</span> <span class="sc">&amp;</span> vc<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;variance&quot;</span>]) <span class="sc">/</span> <span class="fu">mean</span>(d<span class="sc">$</span>yield, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>card <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">check =</span> <span class="fu">c</span>(<span class="st">&quot;the fit converged&quot;</span>, <span class="st">&quot;missing records below 5%&quot;</span>, <span class="st">&quot;no outlier left&quot;</span>, <span class="st">&quot;heritability above 0.5&quot;</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>            <span class="st">&quot;coefficient of variation below 20%&quot;</span>),</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(fit<span class="sc">$</span>converged, <span class="fu">sprintf</span>(<span class="st">&quot;%.1f%%&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(d<span class="sc">$</span>yield))),</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>            <span class="fu">sum</span>(<span class="fu">pn_get</span>(m, <span class="st">&quot;outliers&quot;</span>)<span class="sc">$</span>outlier), <span class="fu">round</span>(h2, <span class="dv">2</span>), <span class="fu">sprintf</span>(<span class="st">&quot;%.1f%%&quot;</span>, cv)),</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="at">passed =</span> <span class="fu">c</span>(fit<span class="sc">$</span>converged, <span class="fu">mean</span>(<span class="fu">is.na</span>(d<span class="sc">$</span>yield)) <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="sc">!</span><span class="fu">any</span>(<span class="fu">pn_get</span>(m, <span class="st">&quot;outliers&quot;</span>)<span class="sc">$</span>outlier), h2 <span class="sc">&gt;</span> <span class="fl">0.5</span>, cv <span class="sc">&lt;</span> <span class="dv">20</span>))</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>card</span></code></pre></div>
+<pre><code>#&gt;                                check value passed
+#&gt; 1                  the fit converged  TRUE   TRUE
+#&gt; 2           missing records below 5%  2.2%   TRUE
+#&gt; 3                    no outlier left     0   TRUE
+#&gt; 4             heritability above 0.5  0.82   TRUE
+#&gt; 5 coefficient of variation below 20%  8.6%   TRUE</code></pre>
+<div class="tip">
+<p>The thresholds are common rules of thumb, not laws: a trial under
+severe stress can have a large CV and still rank genotypes well. What
+matters is that you looked. <code>pn_report(m)</code> writes these
+results, the model and the figures to one HTML file for your
+records.</p>
+</div>
+</div>
+<div id="write-down-what-you-did" class="section level2">
+<h2>6. Write down what you did</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">pn_syntax</span>(m)</span></code></pre></div>
+<pre><code>#&gt; pnura(
+#&gt;   data = d,
+#&gt;   trait = yield,
+#&gt;   fixed = list(
+#&gt;     rep
+#&gt;   ),
+#&gt;   random = list(
+#&gt;     genotype = effect(genotype),
+#&gt;     block    = effect(cross(rep, block))
+#&gt;   ),
+#&gt;   error = field(row = row, col = col)
+#&gt; )</code></pre>
+<p>Keep the call, the cleaning steps above and the pnuraMM version
+(<code>packageVersion(&quot;pnuraMM&quot;)</code>) with the results: anyone can
+then repeat the analysis exactly.</p>
+</div>
+</div>
+<div id="part-2.-several-trials-from-a-wide-spreadsheet" class="section level1">
+<h1>Part 2. Several trials from a wide spreadsheet</h1>
+<p>Series of trials often arrive as one sheet per site or as a wide
+table, one column per site, with genotype names written differently in
+different places. A made-up but typical example from the drought trials:
+three sites side by side, one row per genotype and replicate, and
+genotype names written as “G001” at two sites and “g1” at the third.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(wide_file)</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="fu">head</span>(w, <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;   genotype rep yield_Env1 yield_Env3 yield_Env6 genotype_site6
+#&gt; 1     G044   1       4956       3229       5121            g44
+#&gt; 2     G131   1       5059       2827       7066           g131
+#&gt; 3     G017   1       4948       1644       4091            g17
+#&gt; 4     G146   1       6013       2741       7592           g146</code></pre>
+<div id="from-wide-to-long" class="section level2">
+<h2>From wide to long</h2>
+<p>Every pnuraMM function needs one row per plot. <code>reshape()</code>
+(base R) turns the wide table into a long one:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">reshape</span>(w, <span class="at">varying =</span> <span class="fu">c</span>(<span class="st">&quot;yield_Env1&quot;</span>, <span class="st">&quot;yield_Env3&quot;</span>, <span class="st">&quot;yield_Env6&quot;</span>), <span class="at">v.names =</span> <span class="st">&quot;yield&quot;</span>,</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>                <span class="at">timevar =</span> <span class="st">&quot;site&quot;</span>, <span class="at">times =</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>), <span class="at">idvar =</span> <span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep&quot;</span>), <span class="at">direction =</span> <span class="st">&quot;long&quot;</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="fu">rownames</span>(long) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="fu">head</span>(long, <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;   genotype rep genotype_site6 site yield
+#&gt; 1     G044   1            g44 Env1  4956
+#&gt; 2     G131   1           g131 Env1  5059
+#&gt; 3     G017   1            g17 Env1  4948
+#&gt; 4     G146   1           g146 Env1  6013</code></pre>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="fu">nrow</span>(long)</span></code></pre></div>
+<pre><code>#&gt; [1] 1200</code></pre>
+</div>
+<div id="genotype-names-that-do-not-agree" class="section level2">
+<h2>Genotype names that do not agree</h2>
+<p>The third site wrote genotype names its own way
+(<code>genotype_site6</code>). Before joining trials, check that the
+names agree: a genotype under two names becomes two genotypes, and the
+trials lose their connection.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">unique</span>(w<span class="sc">$</span>genotype)); <span class="fu">head</span>(<span class="fu">unique</span>(w<span class="sc">$</span>genotype_site6))</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;G044&quot; &quot;G131&quot; &quot;G017&quot; &quot;G146&quot; &quot;G123&quot; &quot;G116&quot;</code></pre>
+<pre><code>#&gt; [1] &quot;g44&quot;  &quot;g131&quot; &quot;g17&quot;  &quot;g146&quot; &quot;g123&quot; &quot;g116&quot;</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>key <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">&quot;G%03d&quot;</span>, <span class="fu">as.integer</span>(<span class="fu">gsub</span>(<span class="st">&quot;[^0-9]&quot;</span>, <span class="st">&quot;&quot;</span>, x)))   <span class="co"># one rule for every spelling</span></span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a><span class="fu">all</span>(<span class="fu">key</span>(w<span class="sc">$</span>genotype_site6) <span class="sc">==</span> w<span class="sc">$</span>genotype)</span></code></pre></div>
+<pre><code>#&gt; [1] TRUE</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>long<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">key</span>(long<span class="sc">$</span>genotype))</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>long<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="fu">factor</span>(long<span class="sc">$</span>site); long<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(long<span class="sc">$</span>rep)</span></code></pre></div>
+<div class="caution">
+<p>Write the rule that maps every spelling to one name, check that it
+maps the spellings one to one, and keep it in the script. Never fix
+names by hand in the spreadsheet: the fix cannot be checked or
+repeated.</p>
+</div>
+</div>
+<div id="are-the-trials-connected" class="section level2">
+<h2>Are the trials connected?</h2>
+<p>Genotypes link trials: a joint analysis needs genotypes in common.
+The number of genotypes each pair of trials shares:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>inc <span class="ot">&lt;-</span> <span class="fu">unclass</span>(<span class="fu">table</span>(long<span class="sc">$</span>genotype[<span class="sc">!</span><span class="fu">is.na</span>(long<span class="sc">$</span>yield)], long<span class="sc">$</span>site[<span class="sc">!</span><span class="fu">is.na</span>(long<span class="sc">$</span>yield)]) <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">*</span> <span class="dv">1</span></span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a><span class="fu">crossprod</span>(inc)</span></code></pre></div>
+<pre><code>#&gt;       
+#&gt;        Env1 Env3 Env6
+#&gt;   Env1  197  193  197
+#&gt;   Env3  193  194  194
+#&gt;   Env6  197  194  200</code></pre>
+<div class="readit">
+<p>The diagonal is the number of genotypes in each trial; off the
+diagonal, how many each pair shares. A pair sharing few genotypes (fewer
+than about 20) gives little information about their genetic correlation;
+a trial sharing none with the others cannot be joined at all.</p>
+</div>
+</div>
+<div id="a-report-card-for-every-trial" class="section level2">
+<h2>A report card for every trial</h2>
+<p>The same checks as in Part 1, trial by trial:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>cards <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(long, long<span class="sc">$</span>site), <span class="cf">function</span>(x) {</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(x)</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> x, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)))</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>  ol <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;outliers&quot;</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">site =</span> x<span class="sc">$</span>site[<span class="dv">1</span>], <span class="at">plots =</span> <span class="fu">nrow</span>(x), <span class="at">missing_percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(x<span class="sc">$</span>yield)), <span class="dv">1</span>),</span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a>             <span class="at">outliers =</span> <span class="fu">sum</span>(ol<span class="sc">$</span>outlier), <span class="at">heritability =</span> <span class="fu">round</span>(<span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability, <span class="dv">2</span>),</span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a>             <span class="at">cv_percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">pn_par</span>(m, <span class="st">&quot;error&quot;</span>)) <span class="sc">/</span> <span class="fu">mean</span>(x<span class="sc">$</span>yield, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>))</span>
+<span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a>}))</span>
+<span id="cb32-9"><a href="#cb32-9" tabindex="-1"></a>cards</span></code></pre></div>
+<pre><code>#&gt;      site plots missing_percent outliers heritability cv_percent
+#&gt; Env1 Env1   400             1.5        0         0.79        8.9
+#&gt; Env3 Env3   400             3.0        2         0.90       10.7
+#&gt; Env6 Env6   400             0.0        0         0.95        9.0</code></pre>
+</div>
+<div id="the-joint-analysis" class="section level2">
+<h2>The joint analysis</h2>
+<p>With clean, connected trials, let pnuraMM choose the genetic pattern
+across trials:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>cr <span class="ot">&lt;-</span> <span class="fu">pn_choose_rank</span>(long, <span class="at">trait =</span> yield, <span class="at">geno =</span> genotype, <span class="at">env =</span> site, <span class="at">rep =</span> rep, <span class="at">max_rank =</span> <span class="dv">1</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a><span class="fu">pn_get</span>(cr, <span class="st">&quot;choice&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;candidate&quot;</span>, <span class="st">&quot;parameters&quot;</span>, <span class="st">&quot;bic&quot;</span>, <span class="st">&quot;chosen&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   candidate parameters   bic chosen
+#&gt; 1  separate          8 18867   TRUE
+#&gt; 2      free         11 18885  FALSE
+#&gt; 3   uniform          7 19020  FALSE</code></pre>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a><span class="fu">pn_syntax</span>(cr)</span></code></pre></div>
+<pre><code>#&gt; pnura(
+#&gt;   data = long,
+#&gt;   trait = yield,
+#&gt;   fixed = list(
+#&gt;     site
+#&gt;   ),
+#&gt;   random = list(
+#&gt;     genotype = effect(genotype, across = site, pattern = &quot;separate&quot;),
+#&gt;     rep      = effect(rep, within = site)
+#&gt;   ),
+#&gt;   error = units(by = site)
+#&gt; )</code></pre>
+<div class="readit">
+<p><code>pn_choose_rank()</code> compared the candidate patterns of
+genetic covariance across the sites and returned the best by BIC;
+<code>pn_syntax()</code> prints the model it chose, ready for the
+report. The manual <em>Many environments and G x E</em> explains every
+candidate.</p>
+</div>
+</div>
+</div>
+<div id="part-3.-look-at-the-field" class="section level1">
+<h1>Part 3. Look at the field</h1>
+<p>Numbers in a table hide what a map shows at once: a dry corner, a row
+sown late, two rows swapped in the field book. Before any spatial model,
+draw the trait on the field:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(col, row, <span class="at">fill =</span> yield)) <span class="sc">+</span> <span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colours =</span> <span class="fu">pn_colors</span>(<span class="st">&quot;sequential&quot;</span>, <span class="dv">7</span>), <span class="at">na.value =</span> <span class="st">&quot;grey85&quot;</span>, <span class="at">name =</span> <span class="st">&quot;Yield</span><span class="sc">\n</span><span class="st">(kg/ha)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>() <span class="sc">+</span> <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Column&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Row&quot;</span>) <span class="sc">+</span> <span class="fu">pn_theme</span>(<span class="st">&quot;publication&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="data:image/png;base64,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" style="width:360px;max-width:100%" alt="field-map">
+</div>
+<div class="readit">
+<p>Grey tiles are the missing plots. Look for smooth patches (a field
+trend: a spatial model will take it out), stripes along rows or columns
+(an operation done row by row: fit the rows or columns as effects), and
+single tiles that clash with all their neighbours (typing errors or
+damaged plots).</p>
+</div>
+<div id="the-one-call-trial-analysis" class="section level2">
+<h2>The one-call trial analysis</h2>
+<p><code>pn_trial()</code> writes the usual model for a single trial
+from the column names you give it: the replicates fixed, the blocks
+random within replicates, the genotypes random, and, when rows and
+columns are given, a field model of the errors. The result is an
+ordinary model:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">pn_trial</span>(d, <span class="at">trait =</span> yield, <span class="at">geno =</span> genotype, <span class="at">rep =</span> rep, <span class="at">block =</span> block, <span class="at">row =</span> row, <span class="at">col =</span> col)</span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a><span class="fu">pn_syntax</span>(mt)</span></code></pre></div>
+<pre><code>#&gt; pnura(
+#&gt;   data = d,
+#&gt;   trait = yield,
+#&gt;   fixed = list(
+#&gt;     rep
+#&gt;   ),
+#&gt;   random = list(
+#&gt;     genotype = effect(genotype),
+#&gt;     block    = effect(block, within = rep, pattern = &quot;same&quot;)
+#&gt;   ),
+#&gt;   error = field(row, col, pattern = &quot;ar1&quot;)
+#&gt; )</code></pre>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;written by hand (Part 1)&quot;</span>, <span class="st">&quot;pn_trial()&quot;</span>),</span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a>           <span class="at">loglik =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_get</span>(mt, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a>           <span class="at">heritability =</span> <span class="fu">c</span>(h2, <span class="fu">pn_get</span>(mt, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability))</span></code></pre></div>
+<pre><code>#&gt;                      model loglik heritability
+#&gt; 1 written by hand (Part 1)  -3089       0.8189
+#&gt; 2               pn_trial()  -3089       0.8189</code></pre>
+<div class="readit">
+<p><code>pn_syntax()</code> prints the model <code>pn_trial()</code>
+wrote; it is the one built by hand in Part 1, so the likelihoods and
+heritabilities agree. Use <code>pn_trial()</code> to start and to check
+yourself; write the model by hand when the design needs more (manual
+<em>Single trials and designs</em>).</p>
+</div>
+</div>
+</div>
+<div id="part-4.-checks-and-entries" class="section level1">
+<h1>Part 4. Checks and entries</h1>
+<p>Most breeding trials repeat a few <strong>checks</strong> (standard
+varieties) in every block or replicate and test many
+<strong>entries</strong> once or twice. In the drought trials 8 of the
+200 genotypes are checks:</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a>dch <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" tabindex="-1"></a><span class="fu">table</span>(dch<span class="sc">$</span>type)</span></code></pre></div>
+<pre><code>#&gt; 
+#&gt; check entry 
+#&gt;    16   384</code></pre>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="fu">unique</span>(dch<span class="sc">$</span>genotype[dch<span class="sc">$</span>type <span class="sc">==</span> <span class="st">&quot;check&quot;</span>])</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;G196&quot; &quot;G200&quot; &quot;G198&quot; &quot;G199&quot; &quot;G195&quot; &quot;G197&quot; &quot;G194&quot; &quot;G193&quot;</code></pre>
+<p>Two common ways to fit them:</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a>dch<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(dch<span class="sc">$</span>genotype); dch<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(dch<span class="sc">$</span>rep); dch<span class="sc">$</span>block <span class="ot">&lt;-</span> <span class="fu">factor</span>(dch<span class="sc">$</span>block)</span>
+<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a>dch<span class="sc">$</span>check <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(dch<span class="sc">$</span>type <span class="sc">==</span> <span class="st">&quot;check&quot;</span>, <span class="fu">as.character</span>(dch<span class="sc">$</span>genotype), <span class="st">&quot;entry&quot;</span>))   <span class="co"># one level per check, one for all entries</span></span>
+<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a>dch<span class="sc">$</span>entry <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(dch<span class="sc">$</span>type <span class="sc">==</span> <span class="st">&quot;entry&quot;</span>, <span class="fu">as.character</span>(dch<span class="sc">$</span>genotype), <span class="st">&quot;check&quot;</span>))      <span class="co"># all checks share one level</span></span>
+<span id="cb47-4"><a href="#cb47-4" tabindex="-1"></a>all_random <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> dch, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb47-5"><a href="#cb47-5" tabindex="-1"></a>                    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a>checks_fixed <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> dch, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, check),</span>
+<span id="cb47-7"><a href="#cb47-7" tabindex="-1"></a>                      <span class="at">random =</span> <span class="fu">list</span>(<span class="at">entry =</span> <span class="fu">effect</span>(entry), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb47-8"><a href="#cb47-8" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">all_random =</span> <span class="fu">pn_get</span>(all_random, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">checks_fixed =</span> <span class="fu">pn_get</span>(checks_fixed, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;                [,1]  [,2]   [,3]
+#&gt; all_random   431861 28499 193255
+#&gt; checks_fixed 449897 29210 193075</code></pre>
+<div class="readit">
+<p><strong>All random</strong>: checks and entries are drawn from one
+population and share one genetic variance. <strong>Checks
+fixed</strong>: the checks, being chosen, are fixed effects (the
+<code>check</code> factor has a level per check and one level
+<code>entry</code> for all entries); the genetic variance is estimated
+from the entries only, and an entry’s prediction is shrunk towards the
+mean of the entries, not of entries and checks together. The second is
+the usual choice when the checks are much better or worse than the
+entries; when they are typical, both give nearly the same answers. In
+<code>entry</code> all checks share one level, <code>check</code>: its
+random effect is taken up entirely by the fixed <code>check</code>
+effects (its prediction is zero), so it changes nothing; it only keeps
+every record in the model. This is how ASReml-R’s
+<code>at(type, &quot;entry&quot;):genotype</code> is written in pnuraMM.</p>
+</div>
+</div>
+<div id="part-5.-your-genotype-data" class="section level1">
+<h1>Part 5. Your genotype data</h1>
+<p>Markers come in many formats (HapMap, VCF, PLINK, 0/1/2 tables).
+<code>pn_read_geno()</code> reads them into a matrix of allele counts
+(0, 1, 2; <code>NA</code> for missing) with a map:</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a>hm <span class="ot">&lt;-</span> <span class="fu">pn_read_geno</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;elite.hmp.txt.gz&quot;</span>, <span class="at">package =</span> <span class="st">&quot;pnuraMM&quot;</span>))</span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a><span class="fu">dim</span>(hm<span class="sc">$</span>markers)</span></code></pre></div>
+<pre><code>#&gt; [1] 370 300</code></pre>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a>hm<span class="sc">$</span>markers[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>]</span></code></pre></div>
+<pre><code>#&gt;       S1_11984 S1_25341 S1_57951 S1_58380 S1_92915 S1_142303
+#&gt; A1203        0        0        0        0        0         0
+#&gt; A1254        0        0        0        0        0         0
+#&gt; A1255        0        0        0        0        0         0</code></pre>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a><span class="fu">head</span>(hm<span class="sc">$</span>map, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;     marker chrom   pos
+#&gt; 1 S1_11984     1 11984
+#&gt; 2 S1_25341     1 25341
+#&gt; 3 S1_57951     1 57951</code></pre>
+<div class="readit">
+<p><strong>markers</strong>: one row per individual and one column per
+marker, the count of one allele; <strong>map</strong>: chromosome and
+position of each marker. The format is read from the file’s extension
+and header (<code>format =</code> to force it).</p>
+</div>
+<div id="quality-control" class="section level2">
+<h2>Quality control</h2>
+<p>Real marker data carry problems: individuals that failed, markers
+that failed, markers with no variation, the same line genotyped twice
+under two names. A marker set made from the drought markers with two
+such problems added:</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>Mraw <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought_markers&quot;</span>)); map <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;drought_map&quot;</span>)</span>
+<span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a>Mraw <span class="ot">&lt;-</span> <span class="fu">rbind</span>(Mraw, <span class="at">G150_again =</span> Mraw[<span class="st">&quot;G150&quot;</span>, ])     <span class="co"># the same line, sent to the lab twice</span></span>
+<span id="cb55-3"><a href="#cb55-3" tabindex="-1"></a>Mraw[, <span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">0</span>                                         <span class="co"># a marker that failed to vary</span></span>
+<span id="cb55-4"><a href="#cb55-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">individuals =</span> <span class="fu">nrow</span>(Mraw), <span class="at">markers =</span> <span class="fu">ncol</span>(Mraw), <span class="at">missing_percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(Mraw)), <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>#&gt;     individuals         markers missing_percent 
+#&gt;             199            1003              12</code></pre>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a>qc <span class="ot">&lt;-</span> <span class="fu">pn_geno_qc</span>(Mraw, <span class="at">map =</span> map)</span>
+<span id="cb57-2"><a href="#cb57-2" tabindex="-1"></a>qc</span></code></pre></div>
+<pre><code>#&gt; Marker quality control: 198 individuals x 780 markers kept (from 199 x 1003).
+#&gt;                                                step        kind removed left
+#&gt;                      individual call rate below 0.8 individuals       1  198
+#&gt;                          marker call rate below 0.8     markers     147  856
+#&gt;  minor allele frequency below 0.01 (or monomorphic)     markers      57  799
+#&gt;                       heterozygosity (not filtered)     markers       0  799
+#&gt;                         Hardy-Weinberg (not tested)     markers       0  799
+#&gt;                      identical to an earlier marker     markers      19  780
+#&gt; 477 pair(s) of possible duplicate individuals: pn_get(qc, &quot;duplicates&quot;).</code></pre>
+<div class="readit">
+<p><strong>Each step</strong> in turn: individuals with fewer than 80%
+of their markers called; markers called in fewer than 80% of the
+individuals; markers whose rarer allele is below 1% (including
+monomorphic ones such as the failed marker); heterozygosity and
+Hardy-Weinberg (not filtered by default: inbred lines are expected to
+fail them); markers identical to an earlier one (they add nothing).
+<strong>Duplicates</strong>: pairs of individuals with identical calls
+at 98% or more of the markers both have.</p>
+</div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" tabindex="-1"></a>dup <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(qc, <span class="st">&quot;duplicates&quot;</span>)</span>
+<span id="cb59-2"><a href="#cb59-2" tabindex="-1"></a>dup[dup<span class="sc">$</span>individual_2 <span class="sc">==</span> <span class="st">&quot;G150_again&quot;</span>, ]</span></code></pre></div>
+<pre><code>#&gt;     individual_1 individual_2 identity markers
+#&gt; 477         G150   G150_again        1     767</code></pre>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="fu">table</span>(<span class="at">identity =</span> <span class="fu">cut</span>(dup<span class="sc">$</span>identity, <span class="fu">c</span>(<span class="fl">0.98</span>, <span class="fl">0.99</span>, <span class="fl">0.999</span>, <span class="dv">1</span>)))</span></code></pre></div>
+<pre><code>#&gt; identity
+#&gt;  (0.98,0.99] (0.99,0.999]    (0.999,1] 
+#&gt;            6          369          102</code></pre>
+<div class="readit">
+<p>The line sent twice is found. Many other pairs are near-identical
+too: these are sister lines from the same crosses, common in a breeding
+programme. Decide pair by pair with the pedigree: true duplicates (one
+line under two names) are merged; sister lines are kept, since the model
+relates them through the relationship matrix anyway.</p>
+</div>
+</div>
+<div id="filling-the-missing-calls" class="section level2">
+<h2>Filling the missing calls</h2>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a>Mq <span class="ot">&lt;-</span> qc<span class="sc">$</span>markers                                   <span class="co"># the markers kept</span></span>
+<span id="cb63-2"><a href="#cb63-2" tabindex="-1"></a>Mi <span class="ot">&lt;-</span> <span class="fu">pn_impute</span>(Mq, <span class="at">map =</span> qc<span class="sc">$</span>map)</span>
+<span id="cb63-3"><a href="#cb63-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">missing_before =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Mq)), <span class="at">missing_after =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Mi)))</span></code></pre></div>
+<pre><code>#&gt; missing_before  missing_after 
+#&gt;           1660              0</code></pre>
+<div class="readit">
+<p><code>pn_impute()</code> fills each missing call from the individuals
+most alike at the neighbouring markers (k nearest neighbours, using the
+map); <code>method = &quot;mean&quot;</code> uses the marker’s mean instead.
+Imputed values are not whole numbers: they are expected allele
+counts.</p>
+</div>
+</div>
+<div id="do-markers-and-phenotypes-match" class="section level2">
+<h2>Do markers and phenotypes match?</h2>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a>pheno_lines <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">as.character</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>)<span class="sc">$</span>genotype))</span>
+<span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a>geno_lines <span class="ot">&lt;-</span> <span class="fu">rownames</span>(Mi)</span>
+<span id="cb65-3"><a href="#cb65-3" tabindex="-1"></a><span class="fu">list</span>(<span class="at">phenotyped_not_genotyped =</span> <span class="fu">setdiff</span>(pheno_lines, geno_lines),</span>
+<span id="cb65-4"><a href="#cb65-4" tabindex="-1"></a>     <span class="at">genotyped_not_phenotyped =</span> <span class="fu">setdiff</span>(geno_lines, pheno_lines))</span></code></pre></div>
+<pre><code>#&gt; $phenotyped_not_genotyped
+#&gt; [1] &quot;G200&quot; &quot;G061&quot; &quot;G188&quot;
+#&gt; 
+#&gt; $genotyped_not_phenotyped
+#&gt; [1] &quot;G150_again&quot;</code></pre>
+<div class="readit">
+<p>Lines with phenotypes but no markers can still be analysed (they get
+no genomic relationship, or a pedigree one); lines with markers but no
+phenotypes are predicted from their relatives. What must never happen is
+the same line under two spellings: check these two lists by eye every
+time.</p>
+</div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a>Mi <span class="ot">&lt;-</span> Mi[<span class="fu">setdiff</span>(<span class="fu">rownames</span>(Mi), <span class="st">&quot;G150_again&quot;</span>), ]                 <span class="co"># the duplicate merged</span></span>
+<span id="cb67-2"><a href="#cb67-2" tabindex="-1"></a>eg <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(d, genotype <span class="sc">%in%</span> <span class="fu">rownames</span>(Mi)))</span>
+<span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a>gm <span class="ot">&lt;-</span> <span class="fu">pn_gs</span>(eg, <span class="at">trait =</span> yield, <span class="at">geno =</span> genotype, <span class="at">markers =</span> Mi, <span class="at">fixed =</span> <span class="fu">list</span>(rep))</span>
+<span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a><span class="fu">pn_get</span>(gm, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;       term parameter estimate    se at_boundary
+#&gt; 1 additive  variance    83291 29330       FALSE
+#&gt; 2    error  variance   474319 40827       FALSE</code></pre>
+</div>
+</div>
+<div id="part-6.-missing-records-and-unbalanced-trials" class="section level1">
+<h1>Part 6. Missing records and unbalanced trials</h1>
+<p>Every real trial has gaps: a plot eaten by rats, a sample lost at the
+laboratory, a genotype that did not germinate in one replicate. Mixed
+models were made for this. Here is what pnuraMM does with a gap, and
+what you should check.</p>
+<div id="what-happens-to-a-missing-value" class="section level2">
+<h2>What happens to a missing value</h2>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rows_in_the_data =</span> <span class="fu">nrow</span>(d), <span class="at">yields_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(d<span class="sc">$</span>yield)), <span class="at">records_used =</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>records)</span></code></pre></div>
+<pre><code>#&gt; rows_in_the_data   yields_missing     records_used 
+#&gt;              400                9              391</code></pre>
+<div class="readit">
+<p>A row whose trait is <code>NA</code> is left out of the likelihood:
+the model of Part 1 used 391 of the 400 rows. Nothing is filled in or
+guessed. With a field model (<code>error = field(...)</code>) the
+missing plot still keeps its place in the grid, so its neighbours stay
+neighbours; you do not have to add or remove anything yourself. A
+missing value in a <strong>classification</strong> column (a block or a
+replicate left empty) depends on where the column is used. In a
+<strong>random</strong> term it means the record has no effect of that
+term (the plot is in no known block); pnuraMM fits it so and says so in
+the fit notes:</p>
+</div>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a>d_na <span class="ot">&lt;-</span> d; d_na<span class="sc">$</span>block[<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb71-2"><a href="#cb71-2" tabindex="-1"></a>m_na <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d_na, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb71-3"><a href="#cb71-3" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb71-4"><a href="#cb71-4" tabindex="-1"></a><span class="fu">pn_get</span>(m_na, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>notes</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;1 record with a missing level of `rep` or `block` has no effect of term \&quot;block\&quot;&quot;</code></pre>
+<p>In a <strong>fixed</strong> term, or in a column that sets the
+structure (<code>across</code>, <code>within</code>, the errors), the
+model would not know where the record belongs, and pnuraMM refuses it
+with a message naming the column:</p>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" tabindex="-1"></a>d_na2 <span class="ot">&lt;-</span> d; d_na2<span class="sc">$</span>rep[<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb73-2"><a href="#cb73-2" tabindex="-1"></a><span class="fu">tryCatch</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d_na2, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb73-3"><a href="#cb73-3" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block)))),</span>
+<span id="cb73-4"><a href="#cb73-4" tabindex="-1"></a>         <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;Column `rep` has missing values in records where `yield` is observed. Remove or complete those records. (Only the factor of a random term may be missing: the record then has no effect of that term.)&quot;</code></pre>
+</div>
+<div id="genotypes-with-fewer-plots" class="section level2">
+<h2>Genotypes with fewer plots</h2>
+<p>Suppose 40 genotypes lost their plot in replicate 2. Their
+information is halved, and the model says so:</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" tabindex="-1"></a>lost <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">levels</span>(d<span class="sc">$</span>genotype), <span class="dv">40</span>)</span>
+<span id="cb75-3"><a href="#cb75-3" tabindex="-1"></a>du <span class="ot">&lt;-</span> d</span>
+<span id="cb75-4"><a href="#cb75-4" tabindex="-1"></a>du<span class="sc">$</span>yield[du<span class="sc">$</span>genotype <span class="sc">%in%</span> lost <span class="sc">&amp;</span> du<span class="sc">$</span>rep <span class="sc">==</span> <span class="st">&quot;2&quot;</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb75-5"><a href="#cb75-5" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> du, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb75-6"><a href="#cb75-6" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb75-7"><a href="#cb75-7" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb75-8"><a href="#cb75-8" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(mu, <span class="at">of =</span> genotype)</span>
+<span id="cb75-9"><a href="#cb75-9" tabindex="-1"></a>mm<span class="sc">$</span>plots <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(mm<span class="sc">$</span>genotype <span class="sc">%in%</span> lost, <span class="st">&quot;one plot&quot;</span>, <span class="st">&quot;two plots&quot;</span>)</span>
+<span id="cb75-10"><a href="#cb75-10" tabindex="-1"></a><span class="fu">aggregate</span>(se <span class="sc">~</span> plots, <span class="at">data =</span> mm, <span class="at">FUN =</span> mean)</span></code></pre></div>
+<pre><code>#&gt;       plots    se
+#&gt; 1  one plot 366.5
+#&gt; 2 two plots 285.9</code></pre>
+<div class="readit">
+<p>Each genotype gets its own standard error. Genotypes with one plot
+are predicted less precisely, and their predictions are pulled more
+towards the mean (shrinkage, see <em>Single trials and designs</em>): an
+unlucky single plot cannot push a genotype to the top on its own.</p>
+</div>
+<div id="why-not-the-plain-average-of-the-plots" class="section level3">
+<h3>Why not the plain average of the plots?</h3>
+<p>The plain average ignores the blocks and the field: a genotype whose
+only plot sits in a good block looks better than it is. Compare both
+with the means from the complete data (before the 40 plots were
+removed):</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" tabindex="-1"></a>full_means <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m, <span class="at">of =</span> genotype)</span>
+<span id="cb77-2"><a href="#cb77-2" tabindex="-1"></a>plain <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(yield <span class="sc">~</span> genotype, <span class="at">data =</span> du, <span class="at">FUN =</span> mean)</span>
+<span id="cb77-3"><a href="#cb77-3" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">as.character</span>(plain<span class="sc">$</span>genotype) <span class="sc">%in%</span> lost</span>
+<span id="cb77-4"><a href="#cb77-4" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">genotypes =</span> <span class="st">&quot;the 40 with one plot&quot;</span>,</span>
+<span id="cb77-5"><a href="#cb77-5" tabindex="-1"></a>           <span class="at">plain_average =</span> <span class="fu">cor</span>(plain<span class="sc">$</span>yield[k], full_means<span class="sc">$</span>mean[<span class="fu">match</span>(plain<span class="sc">$</span>genotype[k], full_means<span class="sc">$</span>genotype)]),</span>
+<span id="cb77-6"><a href="#cb77-6" tabindex="-1"></a>           <span class="at">model_mean =</span> <span class="fu">cor</span>(mm<span class="sc">$</span>mean[<span class="fu">match</span>(plain<span class="sc">$</span>genotype[k], mm<span class="sc">$</span>genotype)],</span>
+<span id="cb77-7"><a href="#cb77-7" tabindex="-1"></a>                            full_means<span class="sc">$</span>mean[<span class="fu">match</span>(plain<span class="sc">$</span>genotype[k], full_means<span class="sc">$</span>genotype)]))</span></code></pre></div>
+<pre><code>#&gt;              genotypes plain_average model_mean
+#&gt; 1 the 40 with one plot        0.9153     0.9242</code></pre>
+<div class="readit">
+<p>The model means of the unbalanced data agree a little better with the
+complete data than the plain averages do (0.924 against 0.915). The gain
+is small here because this field is fairly even; it grows with the
+differences between blocks and with the share of genotypes that lost
+plots. The model corrects each plot for its block and its place in the
+field before averaging, and weighs what it knows.</p>
+</div>
+<div class="caution" title="When gaps are not random">
+<p>All of this assumes a value is missing for a reason unrelated to what
+it would have been. If the plots of a drought-sensitive genotype died
+<em>because</em> of the drought and were recorded as missing, the
+genotype will look better than it is. Record why a value is missing; a
+plot that died of stress is a result (record it as zero yield, or
+analyse survival), not a gap.</p>
+</div>
+<p>A genotype missing from a whole trial is handled the same way in a
+multi-environment model: it is predicted in that trial from its other
+trials and the genetic correlations (manual <em>Many environments and G
+x E</em>).</p>
+</div>
+</div>
+</div>
+<div id="part-7.-pedigree-files" class="section level1">
+<h1>Part 7. Pedigree files</h1>
+<p>A pedigree file has one row per individual: its name and its two
+parents. pnuraMM needs three columns in that order; their names do not
+matter.</p>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" tabindex="-1"></a>ped <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;pedigree&quot;</span>)</span>
+<span id="cb79-2"><a href="#cb79-2" tabindex="-1"></a><span class="fu">head</span>(ped, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;   line parent1 parent2
+#&gt; 1  P01    &lt;NA&gt;    &lt;NA&gt;
+#&gt; 2  P02    &lt;NA&gt;    &lt;NA&gt;
+#&gt; 3  P03    &lt;NA&gt;    &lt;NA&gt;</code></pre>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" tabindex="-1"></a>ped[<span class="dv">11</span><span class="sc">:</span><span class="dv">13</span>, ]</span></code></pre></div>
+<pre><code>#&gt;    line parent1 parent2
+#&gt; 11  L01     P01     P05
+#&gt; 12  L02     P05     P03
+#&gt; 13  L03     P05     P02</code></pre>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">individuals =</span> <span class="fu">nrow</span>(ped), <span class="at">founders =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(ped<span class="sc">$</span>parent1) <span class="sc">&amp;</span> <span class="fu">is.na</span>(ped<span class="sc">$</span>parent2)))</span></code></pre></div>
+<pre><code>#&gt; individuals    founders 
+#&gt;          70          10</code></pre>
+<div class="readit">
+<p>The first 10 rows are the <strong>founders</strong> (P01 to P10),
+with unknown parents (<code>NA</code>); the 60 lines below have known
+parents. Unknown parents may be written <code>NA</code>, an empty cell
+or <code>0</code>: pnuraMM reads all three as unknown. A parent that has
+no row of its own is added as a founder.</p>
+</div>
+<div id="four-mistakes-pedigree-files-carry" class="section level2">
+<h2>Four mistakes pedigree files carry</h2>
+<p><strong>1. Unknown parents written some other way.</strong> Many
+databases write an unknown parent as <code>-</code> or
+<code>unknown</code>. To R that is a name, so every founder becomes a
+child of one imaginary individual called <code>-</code>:</p>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" tabindex="-1"></a>pb <span class="ot">&lt;-</span> ped</span>
+<span id="cb85-2"><a href="#cb85-2" tabindex="-1"></a>pb<span class="sc">$</span>parent1[<span class="fu">is.na</span>(pb<span class="sc">$</span>parent1)] <span class="ot">&lt;-</span> <span class="st">&quot;-&quot;</span>; pb<span class="sc">$</span>parent2[<span class="fu">is.na</span>(pb<span class="sc">$</span>parent2)] <span class="ot">&lt;-</span> <span class="st">&quot;-&quot;</span></span>
+<span id="cb85-3"><a href="#cb85-3" tabindex="-1"></a>inb <span class="ot">&lt;-</span> <span class="cf">function</span>(p) { f <span class="ot">&lt;-</span> <span class="fu">pn_inbreeding</span>(p); <span class="fu">setNames</span>(f<span class="sc">$</span>inbreeding, f<span class="sc">$</span>individual) }   <span class="co"># inbreeding by name</span></span>
+<span id="cb85-4"><a href="#cb85-4" tabindex="-1"></a>Fgood <span class="ot">&lt;-</span> <span class="fu">inb</span>(ped); Fbad <span class="ot">&lt;-</span> <span class="fu">inb</span>(pb)</span>
+<span id="cb85-5"><a href="#cb85-5" tabindex="-1"></a>founders <span class="ot">&lt;-</span> ped<span class="sc">$</span>line[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span>
+<span id="cb85-6"><a href="#cb85-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">founders_correct =</span> <span class="fu">mean</span>(Fgood[founders]), <span class="at">founders_with_dash =</span> <span class="fu">mean</span>(Fbad[founders]))</span></code></pre></div>
+<pre><code>#&gt;   founders_correct founders_with_dash 
+#&gt;                0.0                0.5</code></pre>
+<div class="readit">
+<p>Correct: the founders are not inbred (inbreeding 0). With
+<code>-</code>, each founder is the offspring of <code>-</code> with
+itself, so it comes out inbred (0.5), and all founders are related to
+each other as full sibs. Every relationship in the pedigree is then
+wrong, without any error message. Recode before use:
+<code>pb[pb == &quot;-&quot;] &lt;- NA</code>.</p>
+</div>
+<p><strong>2. An individual listed twice</strong> (often with two
+different sets of parents, from two sources):</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" tabindex="-1"></a>pd2 <span class="ot">&lt;-</span> <span class="fu">rbind</span>(ped, <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="st">&quot;L01&quot;</span>, <span class="at">parent1 =</span> <span class="st">&quot;P02&quot;</span>, <span class="at">parent2 =</span> <span class="st">&quot;P05&quot;</span>))</span>
+<span id="cb87-2"><a href="#cb87-2" tabindex="-1"></a><span class="fu">tryCatch</span>(<span class="fu">pn_inbreeding</span>(pd2), <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;Every individual needs one row and a unique name in the pedigree.&quot;</code></pre>
+<p><strong>3. A loop</strong>: an individual among its own ancestors,
+usually a typing error in a name:</p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" tabindex="-1"></a>pl <span class="ot">&lt;-</span> ped; pl<span class="sc">$</span>parent1[pl<span class="sc">$</span>line <span class="sc">==</span> <span class="st">&quot;L01&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;L01&quot;</span></span>
+<span id="cb89-2"><a href="#cb89-2" tabindex="-1"></a><span class="fu">tryCatch</span>(<span class="fu">pn_inbreeding</span>(pl), <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;The pedigree contains a loop: an individual is its own ancestor.&quot;</code></pre>
+<p><strong>4. Names that do not match the trial.</strong> As with
+markers (Part 5), compare the two lists:</p>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>)</span>
+<span id="cb91-2"><a href="#cb91-2" tabindex="-1"></a><span class="fu">setdiff</span>(<span class="fu">unique</span>(met<span class="sc">$</span>line), ped<span class="sc">$</span>line)          <span class="co"># lines in the trial but not in the pedigree</span></span></code></pre></div>
+<pre><code>#&gt; character(0)</code></pre>
+<div class="readit">
+<p>pnuraMM refuses mistakes 2 and 3 with a message, since there is no
+sensible guess. Mistakes 1 and 4 cannot be detected by any program: they
+are valid files that describe the wrong family. Only you can catch them,
+by these two checks. Here every line of the trial is in the
+pedigree.</p>
+</div>
+</div>
+<div id="selfed-and-doubled-haploid-lines" class="section level2">
+<h2>Selfed and doubled-haploid lines</h2>
+<p>Lines of self-pollinated crops are selfed for several generations
+after the cross. Add a fourth column named <code>selfing</code> with the
+number of generations (or <code>&quot;inbred&quot;</code> / <code>&quot;DH&quot;</code> for
+a fully inbred line): pnuraMM then raises the inbreeding
+accordingly.</p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" tabindex="-1"></a>ps <span class="ot">&lt;-</span> ped; ps<span class="sc">$</span>selfing <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(ps<span class="sc">$</span>parent1), <span class="dv">0</span>, <span class="dv">4</span>)        <span class="co"># the 60 lines are F5: 4 generations of selfing</span></span>
+<span id="cb93-2"><a href="#cb93-2" tabindex="-1"></a>Fs <span class="ot">&lt;-</span> <span class="fu">inb</span>(ps)</span>
+<span id="cb93-3"><a href="#cb93-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">lines_without_selfing =</span> <span class="fu">mean</span>(Fgood[ped<span class="sc">$</span>line[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)]]), <span class="at">lines_as_F5 =</span> <span class="fu">mean</span>(Fs[ped<span class="sc">$</span>line[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)]]))</span></code></pre></div>
+<pre><code>#&gt; lines_without_selfing           lines_as_F5 
+#&gt;                0.0000                0.9375</code></pre>
+<div class="readit">
+<p>Four generations of selfing take a cross from inbreeding 0 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.5</mn><mn>4</mn></msup><mo>=</mo><mn>0.94</mn></mrow><annotation encoding="application/x-tex">1 - 0.5^4 = 0.94</annotation></semantics></math>.
+For inbred crops this matters: the relationship between two inbred sibs
+is nearly twice that between two outbred sibs.</p>
+</div>
+</div>
+<div id="using-the-pedigree-in-a-model" class="section level2">
+<h2>Using the pedigree in a model</h2>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" tabindex="-1"></a>met<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>site); met<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>rep)</span>
+<span id="cb95-2"><a href="#cb95-2" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb95-3"><a href="#cb95-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">pedigree =</span> ps)))</span>
+<span id="cb95-4"><a href="#cb95-4" tabindex="-1"></a><span class="fu">pn_get</span>(mp, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term parameter estimate      se at_boundary
+#&gt; 1  line  variance   0.2327 0.04649       FALSE
+#&gt; 2 error  variance   0.2608 0.01814       FALSE</code></pre>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mp, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;line&quot;</span>)</span>
+<span id="cb97-2"><a href="#cb97-2" tabindex="-1"></a><span class="fu">head</span>(bp[bp<span class="sc">$</span>level <span class="sc">%in%</span> founders, ], <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;   term level across    value     se reliability
+#&gt; 1 line   P01   &lt;NA&gt; -0.06797 0.3113      0.5834
+#&gt; 2 line   P02   &lt;NA&gt;  0.03061 0.3262      0.5426
+#&gt; 3 line   P03   &lt;NA&gt;  0.68930 0.3322      0.5257</code></pre>
+<div class="readit">
+<p><code>effect(line, pedigree = ps)</code> relates the lines through
+the pedigree. The founders were never tested, but they are predicted
+from their offspring (with lower reliability). The manual <em>Genomic
+prediction</em> combines pedigrees with markers (single step).</p>
+</div>
+</div>
+</div>
+<div id="part-8.-traits-that-are-not-yields" class="section level1">
+<h1>Part 8. Traits that are not yields</h1>
+<p>Yield is a number that can take any value. Many traits cannot:
+counts, shares, scores and dates each need their own handling.
+<code>pn_families()</code> lists what <code>pnura(type = )</code>
+accepts:</p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" tabindex="-1"></a><span class="fu">pn_families</span>()[, <span class="fu">c</span>(<span class="st">&quot;type&quot;</span>, <span class="st">&quot;data&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;                   type
+#&gt; 1               normal
+#&gt; 2             binomial
+#&gt; 3              percent
+#&gt; 4           proportion
+#&gt; 5                count
+#&gt; 6    negative_binomial
+#&gt; 7  zero_inflated_count
+#&gt; 8                gamma
+#&gt; 9     inverse_gaussian
+#&gt; 10               score
+#&gt;                                                                      data
+#&gt; 1                                                              any number
+#&gt; 2                                    0 or 1, or successes out of `trials`
+#&gt; 3                                                       between 0 and 100
+#&gt; 4                                                         between 0 and 1
+#&gt; 5                                                    whole numbers from 0
+#&gt; 6                          whole numbers from 0, more spread than Poisson
+#&gt; 7                      whole numbers from 0, with more zeros than Poisson
+#&gt; 8                          positive numbers, spread growing with the mean
+#&gt; 9  positive numbers, spread growing fast with the mean (times, distances)
+#&gt; 10                                 ordered classes, such as 1 to 9 scores</code></pre>
+<div id="counts-out-of-a-total" class="section level2">
+<h2>Counts out of a total</h2>
+<p>The <code>met</code> data record, for each plot, how many of its
+<code>plants</code> were <code>diseased</code>. Do not turn this into a
+percentage and analyse it as a yield; tell pnuraMM both numbers:</p>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants,</span>
+<span id="cb101-2"><a href="#cb101-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb101-3"><a href="#cb101-3" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">pn_means</span>(mt, <span class="at">of =</span> line), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;   line    mean     se mean_response se_response
+#&gt; 1  L01 -1.4242 0.1905        0.1940     0.02978
+#&gt; 2  L02 -0.8596 0.1668        0.2974     0.03486
+#&gt; 3  L03 -0.6454 0.1610        0.3440     0.03633</code></pre>
+<div class="readit">
+<p><code>trials = plants</code> gives the total of each plot; a plot
+with more plants weighs more. <code>mean_response</code> is the expected
+share of diseased plants of each line, between 0 and 1. The manual
+<em>Counts, scores and other non-normal traits</em> covers scores (1 to
+9 scales: <code>type = &quot;score&quot;</code>), counts, percentages and the
+rest.</p>
+</div>
+</div>
+<div id="dates" class="section level2">
+<h2>Dates</h2>
+<p>Dates come as text (“2018-12-10”). Turn them into numbers of days
+from a fixed start (usually sowing) before any model:</p>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" tabindex="-1"></a>sown <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">&quot;2018-12-10&quot;</span>)</span>
+<span id="cb103-2"><a href="#cb103-2" tabindex="-1"></a>d<span class="sc">$</span>flowering_date <span class="ot">&lt;-</span> <span class="fu">format</span>(sown <span class="sc">+</span> raw<span class="sc">$</span>flowering)          <span class="co"># how a field book stores it</span></span>
+<span id="cb103-3"><a href="#cb103-3" tabindex="-1"></a><span class="fu">head</span>(d<span class="sc">$</span>flowering_date, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;2019-03-16&quot; &quot;2019-03-09&quot; &quot;2019-03-21&quot;</code></pre>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" tabindex="-1"></a>d<span class="sc">$</span>days_to_flowering <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">as.Date</span>(d<span class="sc">$</span>flowering_date) <span class="sc">-</span> sown)</span>
+<span id="cb105-2"><a href="#cb105-2" tabindex="-1"></a><span class="fu">head</span>(d<span class="sc">$</span>days_to_flowering, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt; [1]  96  89 101</code></pre>
+<div class="readit">
+<p><code>as.Date()</code> reads the text, the difference gives days.
+Keep the sowing date in the script. With trials sown on different dates,
+use each trial’s own sowing date, or the days from sowing would not be
+comparable.</p>
+</div>
+</div>
+<div id="units-do-not-change-the-conclusions" class="section level2">
+<h2>Units do not change the conclusions</h2>
+<p>Variances depend on the units (kg/ha against t/ha: a factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>1000</mn><mn>2</mn></msup><annotation encoding="application/x-tex">1000^2</annotation></semantics></math>),
+ratios do not:</p>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" tabindex="-1"></a>d<span class="sc">$</span>yield_t <span class="ot">&lt;-</span> d<span class="sc">$</span>yield <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb107-2"><a href="#cb107-2" tabindex="-1"></a>mt1 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield_t, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb107-3"><a href="#cb107-3" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb107-4"><a href="#cb107-4" tabindex="-1"></a>             <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb107-5"><a href="#cb107-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">units =</span> <span class="fu">c</span>(<span class="st">&quot;kg/ha&quot;</span>, <span class="st">&quot;t/ha&quot;</span>),</span>
+<span id="cb107-6"><a href="#cb107-6" tabindex="-1"></a>           <span class="at">genetic_variance =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(m, <span class="st">&quot;genotype&quot;</span>), <span class="fu">pn_par</span>(mt1, <span class="st">&quot;genotype&quot;</span>)),</span>
+<span id="cb107-7"><a href="#cb107-7" tabindex="-1"></a>           <span class="at">heritability =</span> <span class="fu">c</span>(h2, <span class="fu">pn_get</span>(mt1, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability))</span></code></pre></div>
+<pre><code>#&gt;   units genetic_variance heritability
+#&gt; 1 kg/ha       410972.158       0.8189
+#&gt; 2  t/ha            0.411       0.8189</code></pre>
+<div class="readit">
+<p>The genetic variance in t/ha is a millionth of the one in kg/ha; the
+heritability is the same. Report the units with every variance.</p>
+</div>
+</div>
+</div>
+<div id="part-9.-several-traits-in-one-sheet" class="section level1">
+<h1>Part 9. Several traits in one sheet</h1>
+<p>pnuraMM wants one row per plot and one column per trait, as in the
+drought data (<code>yield</code>, <code>flowering</code>,
+<code>height</code>). Field books exported from databases are often
+“long” instead: one row per plot <strong>and trait</strong>.</p>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" tabindex="-1"></a><span class="fu">head</span>(tl[<span class="fu">order</span>(tl<span class="sc">$</span>plot), ], <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;     plot genotype rep block     trait value
+#&gt; 1      1     G044   1     1     yield  4956
+#&gt; 401    1     G044   1     1 flowering    96
+#&gt; 2      2     G131   1     1     yield  5059
+#&gt; 402    2     G131   1     1 flowering    89</code></pre>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" tabindex="-1"></a>tw <span class="ot">&lt;-</span> <span class="fu">reshape</span>(tl, <span class="at">direction =</span> <span class="st">&quot;wide&quot;</span>, <span class="at">idvar =</span> <span class="fu">c</span>(<span class="st">&quot;plot&quot;</span>, <span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>), <span class="at">timevar =</span> <span class="st">&quot;trait&quot;</span>)</span>
+<span id="cb111-2"><a href="#cb111-2" tabindex="-1"></a><span class="fu">names</span>(tw) <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;^value</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">names</span>(tw))</span>
+<span id="cb111-3"><a href="#cb111-3" tabindex="-1"></a><span class="fu">head</span>(tw, <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;   plot genotype rep block yield flowering
+#&gt; 1    1     G044   1     1  4956        96
+#&gt; 2    2     G131   1     1  5059        89
+#&gt; 3    3     G017   1     1  4948       101</code></pre>
+<div class="readit">
+<p><code>reshape(direction = &quot;wide&quot;)</code> puts each trait in its own
+column, one row per plot. A plot where one trait was not measured simply
+gets <code>NA</code> for that trait; the multi-trait model uses what is
+there.</p>
+</div>
+<div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" tabindex="-1"></a>tw<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(tw<span class="sc">$</span>genotype); tw<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(tw<span class="sc">$</span>rep); tw<span class="sc">$</span>block <span class="ot">&lt;-</span> <span class="fu">factor</span>(tw<span class="sc">$</span>block)</span>
+<span id="cb113-2"><a href="#cb113-2" tabindex="-1"></a>b2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> tw, <span class="at">trait =</span> <span class="fu">c</span>(yield, flowering), <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb113-3"><a href="#cb113-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>),</span>
+<span id="cb113-4"><a href="#cb113-4" tabindex="-1"></a>                          <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block), <span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)),</span>
+<span id="cb113-5"><a href="#cb113-5" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))</span>
+<span id="cb113-6"><a href="#cb113-6" tabindex="-1"></a>v2 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(b2, <span class="st">&quot;varcomp&quot;</span>); v2[v2<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;                     parameter  estimate
+#&gt; 1              variance yield 432684.34
+#&gt; 2          variance flowering     40.72
+#&gt; 3 covariance yield, flowering   1209.39</code></pre>
+<div class="readit">
+<p><code>trait = c(yield, flowering)</code> fits both traits at once;
+<code>across = trait</code> with <code>pattern = &quot;free&quot;</code> estimates
+their variances and the covariance between them. The manual <em>Several
+traits</em> explains genetic correlations, selection indices and what
+each pattern means.</p>
+</div>
+</div>
+<div id="part-10.-getting-results-out" class="section level1">
+<h1>Part 10. Getting results out</h1>
+<p>Three outputs cover most needs: a table of means for a spreadsheet, a
+figure for a report, and a full HTML report of the analysis.</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" tabindex="-1"></a>means <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m, <span class="at">of =</span> genotype)</span>
+<span id="cb115-2"><a href="#cb115-2" tabindex="-1"></a><span class="fu">head</span>(means[<span class="fu">order</span>(<span class="sc">-</span>means<span class="sc">$</span>mean), ], <span class="dv">5</span>)</span></code></pre></div>
+<pre><code>#&gt;     genotype mean    se
+#&gt; 185     G188 7022 276.4
+#&gt; 103     G103 6580 276.5
+#&gt; 13      G013 6560 276.9
+#&gt; 95      G095 6552 277.0
+#&gt; 113     G113 6387 276.5</code></pre>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" tabindex="-1"></a>utils<span class="sc">::</span><span class="fu">write.csv</span>(means, <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;genotype_means.csv&quot;</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb117-2"><a href="#cb117-2" tabindex="-1"></a>f_html <span class="ot">&lt;-</span> <span class="fu">pn_report</span>(m, <span class="at">file =</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;my_trial_report.html&quot;</span>))</span>
+<span id="cb117-3"><a href="#cb117-3" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;my_trial_report.html&quot;</span>))</span></code></pre></div>
+<pre><code>#&gt; [1] TRUE</code></pre>
+<div class="readit">
+<p><strong>pn_means()</strong>: the predicted mean of every genotype
+(<code>mean</code>) with its standard error (<code>se</code>); add
+<code>sed = TRUE</code> for the standard errors of differences.
+<strong>write.csv()</strong> saves them for a spreadsheet.
+<strong>pn_report()</strong> writes the model, its variance parameters,
+heritability, the top genotypes and the diagnostic figures to one HTML
+file; keep it with the data.</p>
+</div>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">pn_plot</span>(m, <span class="st">&quot;residuals&quot;</span>)</span>
+<span id="cb119-2"><a href="#cb119-2" tabindex="-1"></a><span class="fu">pn_save</span>(p, <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;residuals.png&quot;</span>), <span class="at">size =</span> <span class="st">&quot;single&quot;</span>)</span></code></pre></div>
+<div class="readit">
+<p><code>pn_save()</code> writes a figure at a journal’s column width
+(<code>&quot;single&quot;</code>, <code>&quot;onehalf&quot;</code>, <code>&quot;double&quot;</code>)
+or for slides, at 600 dpi, in the house style. The manual <em>Results
+and publication figures</em> shows every figure pnuraMM draws.</p>
+</div>
+</div>
+<div id="part-11.-common-mistakes" class="section level1">
+<h1>Part 11. Common mistakes</h1>
+<div class="caution" title="1. Genotype codes read as numbers">
+<p><code>Entry = 1, 2, 3</code> read as numbers makes the genotype a
+covariate (one slope) in <code>fixed</code>. Always
+<code>factor()</code> the identifiers. For a fixed column with a few
+whole-number values (3 to 30: replicates, blocks, sites) pnuraMM says so
+in the fit’s notes (<code>pn_get(m, &quot;fit&quot;)$notes</code>); genotype
+codes, with many values, you must check yourself.</p>
+</div>
+<div class="caution" title="2. Text in number columns">
+<p>“missing”, “-”, “n.a.” or an empty string turn a whole numeric column
+into text. Convert with <code>as.numeric()</code> and count the
+<code>NA</code>s it creates.</p>
+</div>
+<div class="caution" title="3. Deleting flagged outliers without looking">
+<p>An outlier is a question to the field book. Delete only errors you
+can explain; a genuinely extreme plot is data.</p>
+</div>
+<div class="caution" title="4. Names fixed by hand">
+<p>A name corrected in the spreadsheet cannot be checked or repeated.
+Write the rule in the script (Part 2).</p>
+</div>
+<div class="caution" title="5. Markers and phenotypes not matched">
+<p><code>G1</code>, <code>G001</code> and <code>g001</code> are three
+lines to R. Compare the two name lists (Part 5) before any genomic
+model.</p>
+</div>
+<div class="caution" title="6. Unknown parents written as a name">
+<p><code>-</code>, <code>unknown</code> or <code>?</code> for an unknown
+parent make one imaginary individual the parent of every founder: all
+relationships are then wrong, without any error message. Recode them to
+<code>NA</code> (Part 7).</p>
+</div>
+<div class="caution" title="7. Counts turned into percentages">
+<p>Diseased plants out of the plants in the plot are a count out of a
+total: fit <code>type = &quot;binomial&quot;, trials = plants</code>. A percentage
+analysed as a yield forgets how many plants each plot had (Part 8).</p>
+</div>
+<div class="caution" title="8. Plain averages of unbalanced data">
+<p>With missing plots, the average of a genotype’s plots depends on
+which blocks it happened to keep. Use <code>pn_means()</code>, which
+corrects for blocks and field and gives each genotype its own standard
+error (Part 6).</p>
+</div>
+</div>
+<div id="part-12.-exercises" class="section level1">
+<h1>Part 12. Exercises</h1>
+<div class="practice" title="Exercise 1">
+<p>In Part 1, change plot 101 back to 51,200 kg/ha and fit the field
+model. Does the field model hide the error?</p>
+</div>
+<div class="practice" title="Exercise 2">
+<p>Make the report card of Part 1 for Env3 of the drought trials. Does
+it pass?</p>
+</div>
+<div class="practice" title="Exercise 3">
+<p>Run <code>pn_geno_qc()</code> on the elite HapMap markers of Part 5
+with <code>min_maf = 0.05</code>. How many markers are left?</p>
+</div>
+<div class="practice" title="Exercise 4">
+<p>A pedigree export writes unknown parents as <code>unknown</code>.
+Make such a copy of the pedigree of Part 7, find the problem with
+<code>pn_inbreeding()</code>, and fix it.</p>
+</div>
+<div class="practice" title="Exercise 5">
+<p>In Part 6, remove the replicate-2 plot of 100 genotypes instead of
+40. Do the model means still agree better with the complete data than
+the plain averages?</p>
+</div>
+<div id="solutions" class="section level2">
+<h2>Solutions</h2>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" tabindex="-1"></a>d_bad <span class="ot">&lt;-</span> d; d_bad<span class="sc">$</span>yield[<span class="dv">101</span>] <span class="ot">&lt;-</span> <span class="dv">51200</span></span>
+<span id="cb120-2"><a href="#cb120-2" tabindex="-1"></a>m_bad <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d_bad, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb120-3"><a href="#cb120-3" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))), <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb120-4"><a href="#cb120-4" tabindex="-1"></a>ob <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_bad, <span class="st">&quot;outliers&quot;</span>); ob[ob<span class="sc">$</span>outlier, ]</span></code></pre></div>
+<pre><code>#&gt;    record observed residual   se standardised outlier
+#&gt; 97    101    51200    40460 2157        18.76    TRUE</code></pre>
+<div class="readit">
+<p>No: the field model smooths trends over neighbouring plots, but a
+single wild value clashes with all its neighbours and is still flagged.
+Check outliers with every model.</p>
+</div>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" tabindex="-1"></a>e3 <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env3&quot;</span>))</span>
+<span id="cb122-2"><a href="#cb122-2" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>)) e3[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(e3[[v]])</span>
+<span id="cb122-3"><a href="#cb122-3" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">pn_trial</span>(e3, <span class="at">trait =</span> yield, <span class="at">geno =</span> genotype, <span class="at">rep =</span> rep, <span class="at">block =</span> block, <span class="at">row =</span> row, <span class="at">col =</span> col)</span>
+<span id="cb122-4"><a href="#cb122-4" tabindex="-1"></a>h3 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m3, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability</span>
+<span id="cb122-5"><a href="#cb122-5" tabindex="-1"></a>cv3 <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">pn_par</span>(m3, <span class="st">&quot;error&quot;</span>)) <span class="sc">/</span> <span class="fu">mean</span>(e3<span class="sc">$</span>yield, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb122-6"><a href="#cb122-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">converged =</span> <span class="fu">pn_get</span>(m3, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>converged, <span class="at">missing_percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(e3<span class="sc">$</span>yield)), <span class="dv">1</span>),</span>
+<span id="cb122-7"><a href="#cb122-7" tabindex="-1"></a>  <span class="at">outliers =</span> <span class="fu">sum</span>(<span class="fu">pn_get</span>(m3, <span class="st">&quot;outliers&quot;</span>)<span class="sc">$</span>outlier), <span class="at">heritability =</span> <span class="fu">round</span>(h3, <span class="dv">2</span>), <span class="at">cv_percent =</span> <span class="fu">round</span>(cv3, <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>#&gt;       converged missing_percent        outliers    heritability      cv_percent 
+#&gt;             1.0             3.0             2.0             0.9            10.7</code></pre>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" tabindex="-1"></a>qc2 <span class="ot">&lt;-</span> <span class="fu">pn_geno_qc</span>(hm<span class="sc">$</span>markers, <span class="at">map =</span> hm<span class="sc">$</span>map, <span class="at">min_maf =</span> <span class="fl">0.05</span>)</span>
+<span id="cb124-2"><a href="#cb124-2" tabindex="-1"></a><span class="fu">pn_get</span>(qc2, <span class="st">&quot;summary&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;                                                 step        kind removed left
+#&gt; 1                     individual call rate below 0.8 individuals      80  290
+#&gt; 2                         marker call rate below 0.8     markers       3  297
+#&gt; 3 minor allele frequency below 0.05 (or monomorphic)     markers      31  266
+#&gt; 4                      heterozygosity (not filtered)     markers       0  266
+#&gt; 5                        Hardy-Weinberg (not tested)     markers       0  266
+#&gt; 6                     identical to an earlier marker     markers     104  162</code></pre>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" tabindex="-1"></a>pu <span class="ot">&lt;-</span> ped; pu[<span class="fu">is.na</span>(pu)] <span class="ot">&lt;-</span> <span class="st">&quot;unknown&quot;</span></span>
+<span id="cb126-2"><a href="#cb126-2" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">inb</span>(pu)[founders])                     <span class="co"># the founders look inbred: a sign of a phantom parent</span></span></code></pre></div>
+<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#&gt;     0.5     0.5     0.5     0.5     0.5     0.5</code></pre>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" tabindex="-1"></a>pu[pu <span class="sc">==</span> <span class="st">&quot;unknown&quot;</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb128-2"><a href="#cb128-2" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">inb</span>(pu)[founders])                     <span class="co"># fixed: 0 again</span></span></code></pre></div>
+<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#&gt;       0       0       0       0       0       0</code></pre>
+<div class="sourceCode" id="cb130"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>); lost100 <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">levels</span>(d<span class="sc">$</span>genotype), <span class="dv">100</span>)</span>
+<span id="cb130-2"><a href="#cb130-2" tabindex="-1"></a>d5 <span class="ot">&lt;-</span> d; d5<span class="sc">$</span>yield[d5<span class="sc">$</span>genotype <span class="sc">%in%</span> lost100 <span class="sc">&amp;</span> d5<span class="sc">$</span>rep <span class="sc">==</span> <span class="st">&quot;2&quot;</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb130-3"><a href="#cb130-3" tabindex="-1"></a>m5 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d5, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb130-4"><a href="#cb130-4" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb130-5"><a href="#cb130-5" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb130-6"><a href="#cb130-6" tabindex="-1"></a>mm5 <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m5, <span class="at">of =</span> genotype); pl5 <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(yield <span class="sc">~</span> genotype, <span class="at">data =</span> d5, <span class="at">FUN =</span> mean)</span>
+<span id="cb130-7"><a href="#cb130-7" tabindex="-1"></a>k5 <span class="ot">&lt;-</span> <span class="fu">as.character</span>(pl5<span class="sc">$</span>genotype) <span class="sc">%in%</span> lost100</span>
+<span id="cb130-8"><a href="#cb130-8" tabindex="-1"></a>fm <span class="ot">&lt;-</span> <span class="cf">function</span>(g) full_means<span class="sc">$</span>mean[<span class="fu">match</span>(g, full_means<span class="sc">$</span>genotype)]</span>
+<span id="cb130-9"><a href="#cb130-9" tabindex="-1"></a><span class="fu">c</span>(<span class="at">plain_average =</span> <span class="fu">cor</span>(pl5<span class="sc">$</span>yield[k5], <span class="fu">fm</span>(pl5<span class="sc">$</span>genotype[k5])), <span class="at">model_mean =</span> <span class="fu">cor</span>(mm5<span class="sc">$</span>mean[<span class="fu">match</span>(pl5<span class="sc">$</span>genotype[k5], mm5<span class="sc">$</span>genotype)], <span class="fu">fm</span>(pl5<span class="sc">$</span>genotype[k5])))</span></code></pre></div>
+<pre><code>#&gt; plain_average    model_mean 
+#&gt;        0.9083        0.9235</code></pre>
+</div>
+</div>
+<div id="the-checklist" class="section level1">
+<h1>The checklist</h1>
+<div class="recommend" title="Your own data: the checklist">
+<ol style="list-style-type: decimal">
+<li>Read the file; give the columns short names; turn text in number
+columns into <code>NA</code>.</li>
+<li>Classifications (genotype, replicate, block, site) become factors;
+rows and columns of the field stay numbers.</li>
+<li>Wide sheets become long: one row per plot.</li>
+<li>One rule for genotype names across sites, checked one to one.</li>
+<li>Check the design: plots per genotype, one plot per row and column,
+genotypes shared between trials.</li>
+<li>Fit, look at the outliers, check them against the field book,
+refit.</li>
+<li>A report card for every trial, then the joint analysis.</li>
+<li>Missing trait values are fine; missing classifications are not.
+Record why a value is missing.</li>
+<li>Pedigrees: unknown parents as <code>NA</code>, one row per
+individual, names matching the trial.</li>
+<li>Counts out of a total with <code>type = &quot;binomial&quot;, trials =</code>;
+dates as days from sowing; units with every variance.</li>
+<li>One row per plot and one column per trait for several traits.</li>
+<li>Keep the script, <code>pn_syntax()</code> of the final model and the
+pnuraMM version with the results.</li>
+</ol>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 17 checks passed.</strong></p>
+<ul>
+<li>the text entries became missing values</li>
+<li>the typing error is still there, to be found next</li>
+<li>no two plots share a row and column</li>
+<li>the model flags at least one outlier</li>
+<li>the typing error (plot 101) is flagged as an outlier</li>
+<li>the cleaned trial passes all five checks</li>
+<li>the two naming habits are reconciled by one rule</li>
+<li>every pair of sites shares at least 150 genotypes</li>
+<li>a joint model is chosen for the three sites</li>
+<li>pn_trial() writes the same model as Part 1</li>
+<li>the line sent twice is found as a duplicate</li>
+<li>a missing block is fitted as no block effect, and noted</li>
+<li>genotypes with one plot get larger standard errors than genotypes
+with two</li>
+<li>model means of unbalanced data agree better with the complete data
+than plain averages</li>
+<li>unknown parents written as - make the founders falsely inbred</li>
+<li>F5 lines come out nearly fully inbred</li>
+<li>the heritability does not depend on the units</li>
+</ul>
+</div>
+<p><strong>Data:</strong> made for this manual from the IRRI drought
+trials (Hussain W, et al. 2022, Plant Methods 18), with three errors
+added on purpose. Pedigree, disease counts: pnuraMM’s simulated
+<code>met</code> example (<code>pn_example(&quot;pedigree&quot;)</code>).</p>
+</div>
+
+<p><a href="../pdf/pnuraMM_your-data.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

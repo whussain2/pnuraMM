@@ -1,0 +1,41 @@
+pnuraMM: third-party components
+
+pnuraMM is licensed under the pnuraMM Free Licence (file LICENSE). It uses
+the following software of other authors, each under its own licence, which
+governs that component. Nothing in the pnuraMM licence limits your rights
+under these licences.
+
+Compiled into pnuraMM
+---------------------
+* Ed25519 signature verification and SHA-512 (src/pn_ed25519.c), adapted
+  from TweetNaCl by D. J. Bernstein, B. van Gastel, W. Janssen, T. Lange,
+  P. Schwabe and S. Smetsers. Public domain. https://tweetnacl.cr.yp.to
+* R's C interface headers (R Core Team). LGPL (>= 2.1).
+
+R packages used at run time (installed separately, not included in pnuraMM)
+---------------------------------------------------------------------------
+Required:
+* ggplot2: MIT
+* rlang: MIT
+* stats, utils, grDevices, tools (part of R): GPL-2 | GPL-3
+
+Optional (used when installed):
+* testthat: MIT              * openssl (tests only): MIT
+* knitr: GPL, rmarkdown: GPL-3 (only to build the guides)   * MASS, nlme (tests only): GPL
+
+R itself is licensed under the GPL (version 2 or 3). pnuraMM runs in R but
+does not include any part of R or of the packages above, other than the
+headers listed under "Compiled into pnuraMM".
+
+Rule for contributors: no GPL or LGPL source code may be copied into src/ or
+R/. This excludes, among others, Rcpp, the Matrix package's CHOLMOD, and the
+LGPL parts of Eigen. Every new component is listed here before it is merged.
+
+
+BLAS and LAPACK (since 0.9.76)
+------------------------------
+pnuraMM calls the BLAS and LAPACK routines dpotrf, dpotri, dtrtri, dtrsm, dsyrk and dgemm of the
+libraries R itself is linked to (R's reference BLAS/LAPACK, OpenBLAS, Apple Accelerate, MKL), through
+$(LAPACK_LIBS) $(BLAS_LIBS) in src/Makevars, as R's own functions do. No code of these libraries is
+copied into or shipped with the package; the prototypes in src/kernels.h are written from the routines'
+published interfaces.

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Non-normal traits - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">Non-normal traits</h1>
+<h3 class="subtitle">Yes or no, counts out of a total, percentages,
+counts with extra zeros, ordered scores, values below a detection limit
+and times to an event</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#how-to-use-this-manual" id="toc-how-to-use-this-manual">How to use this manual</a></li>
+<li><a href="#part-1.-why-not-just-analyse-the-numbers" id="toc-part-1.-why-not-just-analyse-the-numbers">Part 1. Why not just
+analyse the numbers?</a></li>
+<li><a href="#part-2.-yes-or-no-lodging" id="toc-part-2.-yes-or-no-lodging">Part 2. Yes or no: lodging</a>
+<ul>
+<li><a href="#the-data" id="toc-the-data">The data</a></li>
+<li><a href="#the-model" id="toc-the-model">The model</a></li>
+<li><a href="#means-on-the-scale-of-the-data" id="toc-means-on-the-scale-of-the-data">Means on the scale of the
+data</a></li>
+<li><a href="#heritability-on-two-scales" id="toc-heritability-on-two-scales">Heritability on two scales</a></li>
+<li><a href="#pql-or-laplace" id="toc-pql-or-laplace">PQL or
+Laplace?</a></li>
+<li><a href="#asreml-r" id="toc-asreml-r">ASReml-R</a></li>
+</ul></li>
+<li><a href="#part-3.-counts-out-of-a-total-and-percentages" id="toc-part-3.-counts-out-of-a-total-and-percentages">Part 3. Counts
+out of a total, and percentages</a>
+<ul>
+<li><a href="#diseased-plants-out-of-the-plants-in-a-plot" id="toc-diseased-plants-out-of-the-plants-in-a-plot">Diseased plants out
+of the plants in a plot</a></li>
+<li><a href="#extra-variation-between-plots" id="toc-extra-variation-between-plots">Extra variation between
+plots</a></li>
+<li><a href="#percentages" id="toc-percentages">Percentages</a></li>
+</ul></li>
+<li><a href="#part-4.-counts" id="toc-part-4.-counts">Part 4. Counts</a>
+<ul>
+<li><a href="#poisson-and-negative-binomial" id="toc-poisson-and-negative-binomial">Poisson and negative
+binomial</a></li>
+<li><a href="#counts-with-extra-zeros" id="toc-counts-with-extra-zeros">Counts with extra zeros</a></li>
+</ul></li>
+<li><a href="#part-5.-ordered-scores" id="toc-part-5.-ordered-scores">Part 5. Ordered scores</a></li>
+<li><a href="#part-6.-values-below-a-detection-limit" id="toc-part-6.-values-below-a-detection-limit">Part 6. Values below a
+detection limit</a></li>
+<li><a href="#part-7.-time-to-an-event" id="toc-part-7.-time-to-an-event">Part 7. Time to an event</a></li>
+<li><a href="#part-8.-several-traits-of-different-types" id="toc-part-8.-several-traits-of-different-types">Part 8. Several
+traits of different types</a></li>
+<li><a href="#part-9.-is-the-family-right-checking-a-count-model" id="toc-part-9.-is-the-family-right-checking-a-count-model">Part 9. Is
+the family right? Checking a count model</a>
+<ul>
+<li><a href="#comparing-families-by-likelihood" id="toc-comparing-families-by-likelihood">Comparing families by
+likelihood</a></li>
+</ul></li>
+<li><a href="#part-10.-cant-i-just-transform-the-data" id="toc-part-10.-cant-i-just-transform-the-data">Part 10. Can’t I just
+transform the data?</a></li>
+<li><a href="#part-11.-disease-across-sites-genotype-by-site-interaction" id="toc-part-11.-disease-across-sites-genotype-by-site-interaction">Part
+11. Disease across sites: genotype by site interaction</a></li>
+<li><a href="#part-12.-genomic-prediction-of-disease" id="toc-part-12.-genomic-prediction-of-disease">Part 12. Genomic
+prediction of disease</a></li>
+<li><a href="#part-13.-positive-skewed-traits-gamma" id="toc-part-13.-positive-skewed-traits-gamma">Part 13. Positive, skewed
+traits: gamma</a></li>
+<li><a href="#part-14.-common-mistakes" id="toc-part-14.-common-mistakes">Part 14. Common mistakes</a></li>
+<li><a href="#part-15.-exercises" id="toc-part-15.-exercises">Part 15.
+Exercises</a>
+<ul>
+<li><a href="#solutions" id="toc-solutions">Solutions</a></li>
+</ul></li>
+<li><a href="#every-kind-of-trait" id="toc-every-kind-of-trait">Every
+kind of trait</a></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>How do I analyse a trait that is yes or no (lodged, diseased,
+survived)?</li>
+<li>How do I analyse counts out of a total, percentages, and counts with
+many zeros?</li>
+<li>How do I analyse an ordered score, such as a 0 to 9 rating?</li>
+<li>How do I analyse values below a detection limit, or the time until
+an event?</li>
+<li>What do heritability and predictions mean for such traits, and on
+which scale?</li>
+<li>PQL or Laplace: which approximation, and when does it matter?</li>
+<li>Can I just transform the data instead? And how do disease traits
+behave across sites and with markers?</li>
+<li>How does each model look in ASReml-R, and do the two packages
+agree?</li>
+</ul>
+</div>
+<div id="how-to-use-this-manual" class="section level2">
+<h2>How to use this manual</h2>
+<p>Every kind of trait gets the same treatment: why the normal model is
+wrong for it, the model in symbols (optional), the pnuraMM call and its
+output explained, the same model in ASReml-R where ASReml-R fits it, and
+what to report. Green boxes say <strong>what to use</strong>.</p>
+</div>
+<div id="part-1.-why-not-just-analyse-the-numbers" class="section level1">
+<h1>Part 1. Why not just analyse the numbers?</h1>
+<p>A yes-or-no trait takes the values 0 and 1; its variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(1-p)</annotation></semantics></math>,
+which depends on the mean; a treatment that raises the chance of disease
+from 0.02 to 0.04 doubles it, while one that raises it from 0.50 to 0.52
+hardly changes it. A normal model ignores all of this: it predicts
+chances below 0 or above 1, gives every record the same weight, and puts
+heritability and standard errors on a meaningless scale.</p>
+<div class="theory">
+<p>A <strong>generalised linear mixed model</strong> links the mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math>
+of record
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+to a linear predictor through a link function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+and lets the variance depend on the mean through a variance function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>η</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi mathvariant="bold-italic">𝒙</mi><mi>i</mi><mo>′</mo></msubsup><mi mathvariant="bold-italic">𝜷</mi><mo>+</mo><msubsup><mi mathvariant="bold-italic">𝒛</mi><mi>i</mi><mo>′</mo></msubsup><mi mathvariant="bold-italic">𝒖</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><mi mathvariant="bold-italic">𝒖</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>v</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="bold-italic">𝒖</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn mathvariant="bold">𝟎</mn><mo>,</mo><mi mathvariant="bold-italic">𝑮</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">g(\mu_i) = \eta_i = \mathbf{x}_i&#39;\boldsymbol\beta + \mathbf{z}_i&#39;\mathbf{u}, \qquad \operatorname{var}(y_i\mid\mathbf{u}) = \phi\, v(\mu_i), \qquad \mathbf{u}\sim N(\mathbf{0},\mathbf{G}).</annotation></semantics></math>
+For a yes-or-no trait:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mtext mathvariant="normal">logit</mtext></mrow><annotation encoding="application/x-tex">g = \text{logit}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta = \log\frac{p}{1-p}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(\mu) = \mu(1-\mu)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\phi = 1</annotation></semantics></math>.
+For a count:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi mathvariant="normal">log</mi></mrow><annotation encoding="application/x-tex">g = \log</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">v(\mu) = \mu</annotation></semantics></math>.
+The random effects live on the <strong>latent scale</strong> of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>;
+their variances are variances of log-odds or log-counts.</p>
+<p>pnuraMM fits these models by <strong>penalised
+quasi-likelihood</strong> (PQL; Breslow and Clayton 1993; the method of
+ASReml-R) or by the <strong>Laplace approximation</strong> (the method
+of lme4’s <code>glmer</code>), with
+<code>approximation = &quot;laplace&quot;</code>.</p>
+</div>
+</div>
+<div id="part-2.-yes-or-no-lodging" class="section level1">
+<h1>Part 2. Yes or no: lodging</h1>
+<div id="the-data" class="section level2">
+<h2>The data</h2>
+<p>Lodging in the IRRI elite trials (Spindel et al. 2015) was scored 0
+(none) and 3, 5, 7, 9 (increasingly severe). It happened mostly in the
+wet seasons:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>elite <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;elite&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;season&quot;</span>, <span class="st">&quot;season_type&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>)) elite[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(elite[[v]])</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">table</span>(elite<span class="sc">$</span>season, elite<span class="sc">$</span>lodging)</span></code></pre></div>
+<pre><code>#&gt;         
+#&gt;             0    3    5    7    9
+#&gt;   2009DS  343    8    3    0    0
+#&gt;   2009WS   51   60  152  158   80
+#&gt;   2010DS  510    0    0    0    0
+#&gt;   2010WS  530    9   40   32   52
+#&gt;   2011DS 1074    0    0    0    0
+#&gt;   2011WS  187  106  178  297  312
+#&gt;   2012DS  662   12   12   14   12
+#&gt;   2012WS  953   13   24   30   42</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>wet <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(elite, season_type <span class="sc">==</span> <span class="st">&quot;wet&quot;</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>wet<span class="sc">$</span>lodged <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(wet<span class="sc">$</span>lodging <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">tapply</span>(wet<span class="sc">$</span>lodged, wet<span class="sc">$</span>season, mean), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt; 2009WS 2010WS 2011WS 2012WS 
+#&gt;  0.898  0.201  0.827  0.103</code></pre>
+<div class="caution">
+<p>In seasons where no plot lodged, every record is 0: a yes-or-no model
+cannot estimate their mean (it would be minus infinity on the logit
+scale), and they carry no information about which lines lodge. pnuraMM
+warns when a group has only 0s (or only 1s). Use the seasons where the
+event happened: here, the four wet seasons.</p>
+</div>
+</div>
+<div id="the-model" class="section level2">
+<h2>The model</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>mb <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> wet, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)),</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line), <span class="at">line_season =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(line, season))))</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>mb</span></code></pre></div>
+<pre><code>#&gt; pnuraMM model, fitted by penalised quasi-likelihood (estimates on the link scale)
+#&gt; 
+#&gt; Trait   lodged (binomial); 3,306 records
+#&gt; 
+#&gt; Fixed
+#&gt;   season:rep  combination of season and rep
+#&gt; 
+#&gt; Random
+#&gt;   line         line, one variance  [same: 1 parameter]
+#&gt;   line_season  combination of line and season, one variance  [same: 1 parameter]
+#&gt; 
+#&gt; Error
+#&gt;   error  independent errors, one variance  [same: 1 parameter]
+#&gt; 
+#&gt; Variance parameters
+#&gt;  term        parameter          estimate se     note
+#&gt;  line        variance             1.65    0.264     
+#&gt;  line_season variance           0.5554   0.1956     
+#&gt;  error       dispersion (fixed)      1       NA     
+#&gt; 
+#&gt; Log-likelihood -8386.0150   AIC 16776.03   BIC 16788.23   12 iterations, converged
+#&gt; Note: fitted by penalised quasi-likelihood; estimates are on the link scale; the log-likelihood is that of the working variate and must not be used to compare models
+#&gt; Licence PMM-2026-0001</code></pre>
+<div class="readit">
+<p><strong>Reading the printed model.</strong> <em>Trait</em>:
+<code>lodged (binomial, logit link)</code>. The variances of
+<code>line</code> and <code>line_season</code> are on the <strong>logit
+scale</strong>. <em>Error</em>: for a yes-or-no trait the variance
+follows from the mean, so there is no error variance to estimate; the
+dispersion is held at 1 (<code>dispersion (fixed)</code>). The fit note
+says it was fitted by PQL, whose log-likelihood belongs to a working
+model and must <strong>not</strong> be used to compare models (use
+Laplace for that, below).</p>
+</div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">pn_get</span>(mb, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;          term          parameter estimate     se at_boundary
+#&gt; 1        line           variance   1.6504 0.2640       FALSE
+#&gt; 2 line_season           variance   0.5554 0.1956       FALSE
+#&gt; 3       error dispersion (fixed)   1.0000     NA       FALSE</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>bl <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mb, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;line&quot;</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">head</span>(bl[<span class="fu">order</span>(<span class="sc">-</span>bl<span class="sc">$</span>value), ], <span class="dv">5</span>)</span></code></pre></div>
+<pre><code>#&gt;     term level across value     se reliability
+#&gt; 63  line A1324   &lt;NA&gt; 2.774 0.8160      0.5965
+#&gt; 99  line B1028   &lt;NA&gt; 2.764 0.8193      0.5933
+#&gt; 101 line B1030   &lt;NA&gt; 2.764 0.8193      0.5933
+#&gt; 36  line A1289   &lt;NA&gt; 2.764 0.8193      0.5933
+#&gt; 107 line B1037   &lt;NA&gt; 2.764 0.8193      0.5933</code></pre>
+<div class="readit">
+<p><strong>BLUPs</strong> are on the logit scale: a value of 1 means the
+odds of lodging are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>1</mn></msup><mo>=</mo><mn>2.7</mn></mrow><annotation encoding="application/x-tex">e^1 = 2.7</annotation></semantics></math>
+times those of an average line. Lines with the largest values lodge
+most.</p>
+</div>
+</div>
+<div id="means-on-the-scale-of-the-data" class="section level2">
+<h2>Means on the scale of the data</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(mb, <span class="at">of =</span> line)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">head</span>(mm[<span class="fu">order</span>(<span class="sc">-</span>mm<span class="sc">$</span>mean_response), ], <span class="dv">5</span>)</span></code></pre></div>
+<pre><code>#&gt;      line  mean     se mean_response se_response
+#&gt; 63  A1324 2.796 0.8153        0.9425     0.04421
+#&gt; 99  B1028 2.786 0.8186        0.9419     0.04477
+#&gt; 101 B1030 2.786 0.8186        0.9419     0.04477
+#&gt; 36  A1289 2.786 0.8186        0.9419     0.04477
+#&gt; 107 B1037 2.786 0.8186        0.9419     0.04477</code></pre>
+<div class="readit">
+<p><code>mean</code> and <code>se</code> are on the logit scale;
+<code>mean_response</code> is the <strong>chance of lodging</strong>
+(the inverse link of the mean, 0 to 1) and <code>se_response</code> its
+standard error (delta method). Report chances to farmers and breeders;
+use the logit scale for tests.</p>
+</div>
+</div>
+<div id="heritability-on-two-scales" class="section level2">
+<h2>Heritability on two scales</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">pn_get</span>(mb, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;line&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;   term across heritability heritability_data distribution_variance
+#&gt; 1 line   &lt;NA&gt;       0.3003            0.1354                  3.29</code></pre>
+<div class="readit">
+<p><code>heritability</code> is on the <strong>latent scale</strong>
+(Nakagawa and Schielzeth 2010): the share of the variance of an
+underlying liability to lodge that is genetic, with the logistic
+distribution’s own variance (<code>distribution_variance</code> =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pi^2/3</annotation></semantics></math>
+= 3.29) in place of the error variance. <code>heritability_data</code>
+is on the <strong>observed 0/1 scale</strong> (de Villemereuil et
+al. 2016), always lower, because a 0/1 record loses information. Say
+which scale you report.</p>
+</div>
+</div>
+<div id="pql-or-laplace" class="section level2">
+<h2>PQL or Laplace?</h2>
+<p>PQL is fast and works with every model pnuraMM fits; it can
+underestimate variances when there are few records per genotype and the
+chance is near 0 or 1. The Laplace approximation is more accurate there,
+and its log-likelihood can compare models:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>ml <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> wet, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)),</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line), <span class="at">line_season =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(line, season))))</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="fu">cbind</span>(<span class="at">pql =</span> <span class="fu">pn_get</span>(mb, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">laplace =</span> <span class="fu">pn_get</span>(ml, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;         pql laplace
+#&gt; [1,] 1.6504   4.115
+#&gt; [2,] 0.5554   5.500
+#&gt; [3,] 1.0000   1.000</code></pre>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">pn_get</span>(ml, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>, <span class="st">&quot;converged&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   loglik  aic converged
+#&gt; 1  -1137 2302      TRUE</code></pre>
+<p>The Laplace variances are much larger than the PQL ones: with only
+two or three plots per line and season and lodging rates near 0.9 or 0.1
+in some seasons, PQL shrinks the variances strongly, a known weakness.
+Is the Laplace answer right? lme4’s <code>glmer()</code> uses the same
+approximation, so it must give the same numbers:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>gl <span class="ot">&lt;-</span> <span class="fu">glmer</span>(lodged <span class="sc">~</span> season <span class="sc">+</span> season<span class="sc">:</span>rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line<span class="sc">:</span>season), <span class="at">family =</span> binomial, <span class="at">data =</span> wet,</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>            <span class="at">control =</span> <span class="fu">glmerControl</span>(<span class="at">optimizer =</span> <span class="st">&quot;bobyqa&quot;</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>vg <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(gl))</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="fu">side_by_side</span>(<span class="fu">c</span>(<span class="st">&quot;line variance&quot;</span>, <span class="st">&quot;line by season variance&quot;</span>, <span class="st">&quot;log-likelihood&quot;</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>             <span class="fu">c</span>(<span class="fu">pn_par</span>(ml, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_par</span>(ml, <span class="st">&quot;line_season&quot;</span>), <span class="fu">pn_get</span>(ml, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>             <span class="fu">c</span>(vg<span class="sc">$</span>vcov[vg<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">&quot;line&quot;</span>], vg<span class="sc">$</span>vcov[vg<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">&quot;line:season&quot;</span>], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(gl))), <span class="at">other =</span> <span class="st">&quot;lme4&quot;</span>)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">lme4</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">line variance</td>
+<td align="right">4.1147</td>
+<td align="right">4.1147</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">line by season variance</td>
+<td align="right">5.5</td>
+<td align="right">5.4999</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">log-likelihood</td>
+<td align="right">-1137.1</td>
+<td align="right">-1137.1</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>The two agree: the Laplace fit is right, and the PQL variances are
+too small for these data.</p>
+<div class="recommend">
+<p>For yes-or-no traits with few records per genotype or chances near 0
+or 1: <code>approximation = &quot;laplace&quot;</code>, and compare models by its
+log-likelihood (here PQL underestimated the variances by a factor of 2.5
+to 10). For large data, counts with many records per genotype, or models
+Laplace does not cover (several traits, relationship matrices with many
+individuals): PQL, the default.</p>
+</div>
+</div>
+<div id="asreml-r" class="section level2">
+<h2>ASReml-R</h2>
+<p>ASReml-R fits generalised linear mixed models by PQL:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>weta <span class="ot">&lt;-</span> wet</span></code></pre></div>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>fit_b <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> lodged <span class="sc">~</span> season<span class="sc">:</span>rep, <span class="at">random =</span> <span class="sc">~</span> line <span class="sc">+</span> line<span class="sc">:</span>season,</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>                <span class="at">family =</span> <span class="fu">asr_binomial</span>(<span class="at">link =</span> <span class="st">&quot;logit&quot;</span>), <span class="at">data =</span> weta, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>asr_b_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_b)<span class="sc">$</span>varcomp</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>asr_b_vc</span></code></pre></div>
+<pre><code>#&gt; Notice  : Distribution and link: Binomial; Logit  Mu=P=1/(1+exp(-XB))
+#&gt;         : V=Mu(1-Mu)/N
+#&gt; Notice  : The LogL value is unsuitable for comparing GLM models
+#&gt; Notice  : Deviance from GLM fit: 1607.49
+#&gt;         : Variance heterogenity factor (Deviance/df): 0.49 assuming 3294 df.
+#&gt;             component std.error z.ratio bound %ch
+#&gt; line           1.6504    0.2640   6.252     P   0
+#&gt; line:season    0.5554    0.1956   2.840     P   0
+#&gt; units!R        1.0000        NA      NA     F   0</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-27 (macOS Tahoe 26.6; 0.4
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="10%" />
+<col width="12%" />
+<col width="26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">line variance (logit scale)</td>
+<td align="right">1.6504</td>
+<td align="right">1.6504</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">line by season variance (logit scale)</td>
+<td align="right">0.5554</td>
+<td align="right">0.5554</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>Both packages use PQL, so the variances should agree closely; small
+differences come from the convergence rule of the outer PQL loop.
+Neither PQL log-likelihood is a true likelihood, so they are not
+compared.</p>
+</div>
+</div>
+</div>
+<div id="part-3.-counts-out-of-a-total-and-percentages" class="section level1">
+<h1>Part 3. Counts out of a total, and percentages</h1>
+<div id="diseased-plants-out-of-the-plants-in-a-plot" class="section level2">
+<h2>Diseased plants out of the plants in a plot</h2>
+<p>The small multi-site trial that ships with pnuraMM counts the
+diseased plants out of 20 in each plot:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>)) met[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(met[[v]])</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="fu">head</span>(met[<span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>, <span class="st">&quot;plants&quot;</span>, <span class="st">&quot;diseased&quot;</span>)])</span></code></pre></div>
+<pre><code>#&gt;        site rep line plants diseased
+#&gt; 1 Hyderabad  R1  L09     20        7
+#&gt; 2 Hyderabad  R1  L38     20       10
+#&gt; 3 Hyderabad  R1  L07     20        3
+#&gt; 4 Hyderabad  R1  L23     20        6
+#&gt; 5 Hyderabad  R1  L36     20       12
+#&gt; 6 Hyderabad  R1  L26     20        8</code></pre>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants,</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a><span class="fu">pn_get</span>(mt, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term          parameter estimate     se at_boundary
+#&gt; 1  line           variance   0.3867 0.0783       FALSE
+#&gt; 2 error dispersion (fixed)   1.0000     NA       FALSE</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">pn_means</span>(mt, <span class="at">of =</span> line), <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;   line    mean     se mean_response se_response
+#&gt; 1  L01 -1.4242 0.1905        0.1940     0.02978
+#&gt; 2  L02 -0.8596 0.1668        0.2974     0.03486
+#&gt; 3  L03 -0.6454 0.1610        0.3440     0.03633
+#&gt; 4  L04  0.1515 0.1539        0.5378     0.03825</code></pre>
+<div class="readit">
+<p><code>trials = plants</code> names the column of totals: each plot is
+<code>diseased</code> successes out of <code>plants</code> trials. Each
+plot is weighted by its number of plants. <code>mean_response</code> is
+now the expected <strong>share</strong> of diseased plants.</p>
+</div>
+</div>
+<div id="extra-variation-between-plots" class="section level2">
+<h2>Extra variation between plots</h2>
+<p>If plots differ more than the binomial allows (clumped disease,
+uneven inoculum), the binomial standard errors are too small.
+<code>dispersion = TRUE</code> estimates a dispersion factor:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>mo <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">dispersion =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>vo <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mo, <span class="st">&quot;varcomp&quot;</span>); vo</span></code></pre></div>
+<pre><code>#&gt;    term  parameter estimate      se at_boundary
+#&gt; 1  line   variance   0.3545 0.07666       FALSE
+#&gt; 2 error dispersion   1.6650 0.11603       FALSE</code></pre>
+<div class="readit">
+<p>The <code>dispersion</code> row is the factor by which the variance
+exceeds the binomial one: 1.66 here. A value near 1 means the binomial
+is right; well above 1, use the model with dispersion (or a plot random
+effect).</p>
+</div>
+</div>
+<div id="percentages" class="section level2">
+<h2>Percentages</h2>
+<p>When only a percentage was recorded (no counts),
+<code>type = &quot;percent&quot;</code> models it on the logit scale with an
+estimated dispersion (a quasi-binomial model):</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>met<span class="sc">$</span>pct <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> met<span class="sc">$</span>diseased <span class="sc">/</span> met<span class="sc">$</span>plants</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> pct, <span class="at">type =</span> <span class="st">&quot;percent&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a><span class="fu">pn_get</span>(mp, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term  parameter estimate       se at_boundary
+#&gt; 1  line   variance  0.35450 0.076658       FALSE
+#&gt; 2 error dispersion  0.08325 0.005801       FALSE</code></pre>
+<div class="caution">
+<p>With counts available, use <code>type = &quot;binomial&quot;, trials =</code>:
+a percentage forgets how many plants it came from. Use
+<code>&quot;percent&quot;</code> (0 to 100) or <code>&quot;proportion&quot;</code> (0 to 1)
+only when the total is unknown or not a count (leaf area affected, for
+example).</p>
+</div>
+</div>
+</div>
+<div id="part-4.-counts" class="section level1">
+<h1>Part 4. Counts</h1>
+<div id="poisson-and-negative-binomial" class="section level2">
+<h2>Poisson and negative binomial</h2>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;count&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>mn <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;negative_binomial&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a><span class="fu">pn_get</span>(mc, <span class="st">&quot;varcomp&quot;</span>); <span class="fu">pn_get</span>(mn, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term          parameter estimate     se at_boundary
+#&gt; 1  line           variance   0.1907 0.0404       FALSE
+#&gt; 2 error dispersion (fixed)   1.0000     NA       FALSE</code></pre>
+<pre><code>#&gt;    term          parameter estimate        se at_boundary
+#&gt; 1  line           variance   0.1902   0.04039       FALSE
+#&gt; 2 error dispersion (fixed)   1.0000        NA       FALSE
+#&gt; 3 error      aggregation k 264.7128 764.86271       FALSE</code></pre>
+<div class="readit">
+<p><code>type = &quot;count&quot;</code> is the Poisson model (log link, variance
+= mean). <code>&quot;negative_binomial&quot;</code> adds an aggregation parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+(variance =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><msup><mi>μ</mi><mn>2</mn></msup><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\mu + \mu^2/k</annotation></semantics></math>):
+small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+means strongly clumped counts. Insects, weeds and lesions are usually
+clumped.</p>
+</div>
+</div>
+<div id="counts-with-extra-zeros" class="section level2">
+<h2>Counts with extra zeros</h2>
+<p>Some zeros are structural: the plot was never exposed (no insects
+arrived), so it could not have a count. A zero-inflated model estimates
+the share of such zeros
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+and fits the counts of exposed plots. A small simulated example (clearly
+not real data) shows it:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;L%02d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>)), <span class="at">rep =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="at">site =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>)))</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="dv">0</span>, <span class="fl">0.4</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fl">1.2</span> <span class="sc">+</span> u[<span class="fu">as.integer</span>(z<span class="sc">$</span>line)] <span class="sc">+</span> (z<span class="sc">$</span>site <span class="sc">==</span> <span class="st">&quot;B&quot;</span>) <span class="sc">*</span> <span class="fl">0.3</span>)</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>z<span class="sc">$</span>insects <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(<span class="fu">nrow</span>(z)) <span class="sc">&lt;</span> <span class="fl">0.3</span>, <span class="dv">0</span>, <span class="fu">rpois</span>(<span class="fu">nrow</span>(z), mu))    <span class="co"># 30% of plots never exposed</span></span>
+<span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">share_zero =</span> <span class="fu">mean</span>(z<span class="sc">$</span>insects <span class="sc">==</span> <span class="dv">0</span>), <span class="at">poisson_expects =</span> <span class="fu">mean</span>(<span class="fu">dpois</span>(<span class="dv">0</span>, mu)))</span></code></pre></div>
+<pre><code>#&gt;      share_zero poisson_expects 
+#&gt;         0.34167         0.04219</code></pre>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a>mz <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> z, <span class="at">trait =</span> insects, <span class="at">type =</span> <span class="st">&quot;zero_inflated_count&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a><span class="fu">pn_get</span>(mz, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term                             parameter estimate      se at_boundary
+#&gt; 1  line                              variance  0.05672 0.02609       FALSE
+#&gt; 2 error                    dispersion (fixed)  1.00000      NA       FALSE
+#&gt; 3 error zero inflation (share of extra zeros)  0.32640 0.03129       FALSE</code></pre>
+<div class="readit">
+<p>The data have 34% zeros where a Poisson model expects far fewer. The
+zero-inflated model estimates the share of structural zeros (true value
+0.30 in this simulation) separately from the line variance of the
+counts, which a Poisson model would underestimate.</p>
+</div>
+</div>
+</div>
+<div id="part-5.-ordered-scores" class="section level1">
+<h1>Part 5. Ordered scores</h1>
+<p>Collapsing the 0 to 9 lodging score into yes or no throws away
+severity. <code>type = &quot;ordinal&quot;</code> keeps the order of the classes
+without assuming the steps between them are equal:</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a>w09 <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(elite, season <span class="sc">==</span> <span class="st">&quot;2009WS&quot;</span>))</span>
+<span id="cb40-2"><a href="#cb40-2" tabindex="-1"></a>mo2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> w09, <span class="at">trait =</span> lodging, <span class="at">type =</span> <span class="st">&quot;ordinal&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb40-3"><a href="#cb40-3" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb40-4"><a href="#cb40-4" tabindex="-1"></a>mo2</span></code></pre></div>
+<pre><code>#&gt; pnuraMM model, fitted by penalised quasi-likelihood (estimates on the link scale)
+#&gt; 
+#&gt; Trait   lodging (score); 501 records
+#&gt; 
+#&gt; Fixed
+#&gt;   rep  rep
+#&gt; 
+#&gt; Random
+#&gt;   line  line, one variance  [same: 1 parameter]
+#&gt; 
+#&gt; Error
+#&gt;   error  independent errors, one variance  [same: 1 parameter]
+#&gt; 
+#&gt; Variance parameters
+#&gt;  term  parameter        estimate se     note
+#&gt;  line  variance         3.305    0.5314     
+#&gt;  error variance (fixed)     1        NA     
+#&gt; 
+#&gt; Log-likelihood -5065.5799   AIC 10133.16   BIC 10138.76   17 iterations, converged
+#&gt; Note: ordered scores 0 &lt; 3 &lt; 5 &lt; 7 &lt; 9 fitted by penalised quasi-likelihood; estimates are on the logit scale of P(score above a cut); the first threshold is the (mean) row, the others are differences from it; the log-likelihood is that of the working variate and must not be used to compare models
+#&gt; Licence PMM-2026-0001</code></pre>
+<div class="theory">
+<p>A cumulative logit model:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">logit</mtext><mspace width="0.167em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>η</mi><mi>i</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\text{logit}\,P(y_i &gt; c_k) = \eta_i - \theta_k</annotation></semantics></math>
+for each cut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+between classes. The thresholds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\theta_k</annotation></semantics></math>
+are estimated, so the gaps between classes come from the data. The line
+effects shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>,
+the same for every cut (proportional odds).</p>
+</div>
+<div class="readit">
+<p>The fixed part shows the first threshold (the mean) and the others as
+differences from it; the line variance is on the logit scale. Ranking
+lines by the ordered model and by a normal model of the raw score gives
+similar, but not identical, orders (Spearman 0.99): the ordered model
+weighs the steps as the data show them.</p>
+</div>
+<div class="caution">
+<p>Ordered scores are fitted with dense matrices in this version (here
+501 records x 4 cuts): suitable for single trials; their heritability is
+not available yet.</p>
+</div>
+</div>
+<div id="part-6.-values-below-a-detection-limit" class="section level1">
+<h1>Part 6. Values below a detection limit</h1>
+<p>A laboratory reports mycotoxin (DON) only above its limit of
+detection, 0.5 ppm; below it, the value is only known to be below 0.5.
+Replacing those by 0, 0.25 or 0.5 biases means and variances.
+<code>pn_censored()</code> uses the fact “below 0.5” as such (a Tobit
+model on the log scale). The simulated data that ship with pnuraMM:</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a>ag <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;plandata&quot;</span>, <span class="st">&quot;agronomy.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;pnuraMM&quot;</span>))</span>
+<span id="cb42-2"><a href="#cb42-2" tabindex="-1"></a>myco <span class="ot">&lt;-</span> ag<span class="sc">$</span>mycotoxin</span>
+<span id="cb42-3"><a href="#cb42-3" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;variety&quot;</span>, <span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>)) myco[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(myco[[v]])</span>
+<span id="cb42-4"><a href="#cb42-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">records =</span> <span class="fu">nrow</span>(myco), <span class="at">below_limit =</span> <span class="fu">sum</span>(myco<span class="sc">$</span>below_lod))</span></code></pre></div>
+<pre><code>#&gt;     records below_limit 
+#&gt;         180          26</code></pre>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a>mc2 <span class="ot">&lt;-</span> <span class="fu">pn_censored</span>(myco, <span class="at">trait =</span> don_ppm, <span class="at">fixed =</span> site, <span class="at">random =</span> variety, <span class="at">below =</span> below_lod, <span class="at">limit =</span> <span class="fl">0.5</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" tabindex="-1"></a><span class="fu">pn_get</span>(mc2, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;      term variance     sd      se at_boundary
+#&gt; 1 variety   0.2639 0.5138 0.07839       FALSE
+#&gt; 2   error   0.2009 0.4482 0.02553       FALSE</code></pre>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">pn_get</span>(mc2, <span class="st">&quot;means&quot;</span>))</span></code></pre></div>
+<pre><code>#&gt;   site estimate     se   lower    upper geometric_mean gm_lower gm_upper   mean
+#&gt; 1    A  0.05806 0.1112 -0.1598  0.27592         1.0598   0.8523    1.318 1.3371
+#&gt; 2    B  0.58573 0.1103  0.3696  0.80189         1.7963   1.4471    2.230 2.2663
+#&gt; 3    C -0.31119 0.1124 -0.5314 -0.09097         0.7326   0.5878    0.913 0.9243
+#&gt;   share_below_limit
+#&gt; 1           0.13527
+#&gt; 2           0.03035
+#&gt; 3           0.28766</code></pre>
+<div class="readit">
+<p><strong>Variances</strong> on the log scale: between varieties and
+the residual. <strong>Means</strong> per variety, back on the ppm scale
+(geometric means), with intervals. A naive analysis that set the
+censored values to 0.5 would overstate the clean varieties’ toxin and
+understate the variance between varieties.</p>
+</div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a>myco<span class="sc">$</span>naive <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fu">ifelse</span>(myco<span class="sc">$</span>below_lod, <span class="fl">0.25</span>, myco<span class="sc">$</span>don_ppm))</span>
+<span id="cb48-2"><a href="#cb48-2" tabindex="-1"></a>mnv <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> myco, <span class="at">trait =</span> naive, <span class="at">fixed =</span> <span class="fu">list</span>(site), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">variety =</span> <span class="fu">effect</span>(variety)))</span>
+<span id="cb48-3"><a href="#cb48-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">censored_model =</span> <span class="fu">pn_get</span>(mc2, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>variance[<span class="dv">1</span>], <span class="at">half_limit_substituted =</span> <span class="fu">pn_par</span>(mnv, <span class="st">&quot;variety&quot;</span>))</span></code></pre></div>
+<pre><code>#&gt;         censored_model half_limit_substituted 
+#&gt;                 0.2639                 0.3034</code></pre>
+</div>
+<div id="part-7.-time-to-an-event" class="section level1">
+<h1>Part 7. Time to an event</h1>
+<p>The time until a seed germinates, a plant flowers or dies is a
+time-to-event trait: some seeds never germinate before the test ends
+(right-censored), and germination is seen only at the daily check
+(interval-censored). <code>pn_survival()</code> fits a
+proportional-hazards model with random effects; the germination test
+that ships with pnuraMM (simulated: 16,000 seeds, 20 lots, 4 treatments,
+dishes) checks every day until day 21:</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a>ger <span class="ot">&lt;-</span> ag<span class="sc">$</span>germination</span>
+<span id="cb50-2"><a href="#cb50-2" tabindex="-1"></a><span class="fu">head</span>(ger)</span></code></pre></div>
+<pre><code>#&gt;     lot treatment dish seed day_seen germinated
+#&gt; 1 lot01   control    1    1       11       TRUE
+#&gt; 2 lot01   control    1    2       11       TRUE
+#&gt; 3 lot01   control    1    3        2       TRUE
+#&gt; 4 lot01   control    1    4        6       TRUE
+#&gt; 5 lot01   control    1    5        8       TRUE
+#&gt; 6 lot01   control    1    6       12       TRUE</code></pre>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">seeds =</span> <span class="fu">nrow</span>(ger), <span class="at">germinated =</span> <span class="fu">sum</span>(ger<span class="sc">$</span>germinated))</span></code></pre></div>
+<pre><code>#&gt;      seeds germinated 
+#&gt;      16000      12728</code></pre>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a>sv <span class="ot">&lt;-</span> <span class="fu">pn_survival</span>(ger, <span class="at">time =</span> day_seen, <span class="at">event =</span> germinated, <span class="at">since =</span> <span class="dv">1</span>, <span class="at">censor_at =</span> <span class="dv">21</span>, <span class="at">fixed =</span> treatment,</span>
+<span id="cb54-2"><a href="#cb54-2" tabindex="-1"></a>                  <span class="at">random =</span> <span class="fu">list</span>(lot, <span class="fu">cross</span>(lot, treatment, dish)), <span class="at">cure =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb54-3"><a href="#cb54-3" tabindex="-1"></a><span class="fu">pn_get</span>(sv, <span class="st">&quot;fixed&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;          term               level estimate      se hazard_ratio lower upper
+#&gt; 1 (intercept) log baseline hazard  -7.3772 0.12438           NA    NA    NA
+#&gt; 2   treatment             control   0.6292 0.03771        1.876 1.742 2.020
+#&gt; 3   treatment              primed   1.0907 0.03742        2.976 2.766 3.203
+#&gt; 4   treatment         primed_cold   0.6978 0.03761        2.009 1.866 2.163</code></pre>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" tabindex="-1"></a><span class="fu">pn_get</span>(sv, <span class="st">&quot;times&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;     treatment   t50     se  lower upper by_time share_typical share_population
+#&gt; 1        cold 15.67 0.6776 14.394 17.05      21        0.6926           0.6766
+#&gt; 2     control 12.24 0.5280 11.247 13.32      21        0.8435           0.8149
+#&gt; 3      primed 10.21 0.4394  9.385 11.11      21        0.8900           0.8700
+#&gt; 4 primed_cold 11.91 0.5137 10.948 12.96      21        0.8538           0.8256</code></pre>
+<div class="readit">
+<p><strong>Fixed</strong>: each treatment’s hazard ratio against the
+reference (above 1: germinates faster), with its interval.
+<strong>Times</strong>: the median time to germination per treatment.
+With <code>cure = TRUE</code> the model also estimates the share of
+seeds that would never germinate (dormant or dead), which a plain
+survival model would confuse with slow germination. The random effects
+of seed lots and dishes are on the log-hazard scale.</p>
+</div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="fu">pn_plot</span>(sv)</span></code></pre></div>
+<div class="figure">
+<img src="data:image/png;base64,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" style="width:360px;max-width:100%" alt="survival-plot">
+</div>
+</div>
+<div id="part-8.-several-traits-of-different-types" class="section level1">
+<h1>Part 8. Several traits of different types</h1>
+<p>Yield (normal) and lodging (yes or no) of the same plots, fitted
+together: the genetic correlation tells whether high-yielding lines
+lodge more.</p>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" tabindex="-1"></a>wet<span class="sc">$</span>yield_t <span class="ot">&lt;-</span> wet<span class="sc">$</span>yield <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb59-2"><a href="#cb59-2" tabindex="-1"></a>mx <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> wet, <span class="at">trait =</span> <span class="fu">c</span>(yield_t, lodged), <span class="at">type =</span> <span class="fu">c</span>(<span class="at">lodged =</span> <span class="st">&quot;binomial&quot;</span>),</span>
+<span id="cb59-3"><a href="#cb59-3" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)),</span>
+<span id="cb59-4"><a href="#cb59-4" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)),</span>
+<span id="cb59-5"><a href="#cb59-5" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>))</span>
+<span id="cb59-6"><a href="#cb59-6" tabindex="-1"></a>cvx <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mx, <span class="st">&quot;covariance&quot;</span>); cvx[cvx<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;line&quot;</span>, ]</span></code></pre></div>
+<pre><code>#&gt;   term level_1 level_2 covariance correlation
+#&gt; 1 line yield_t yield_t    0.22265      1.0000
+#&gt; 2 line  lodged yield_t    0.08778      0.1271
+#&gt; 3 line yield_t  lodged    0.08778      0.1271
+#&gt; 4 line  lodged  lodged    2.14082      1.0000</code></pre>
+<div class="readit">
+<p><code>type = c(lodged = &quot;binomial&quot;)</code> sets the type of each
+trait not normal. The genetic covariance joins the normal scale of yield
+with the logit scale of lodging; the <strong>correlation</strong> is
+free of scale and is the number to report.</p>
+</div>
+</div>
+<div id="part-9.-is-the-family-right-checking-a-count-model" class="section level1">
+<h1>Part 9. Is the family right? Checking a count model</h1>
+<p>The raw diseased counts vary about twice as much as their mean:</p>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(met<span class="sc">$</span>diseased), <span class="at">variance =</span> <span class="fu">var</span>(met<span class="sc">$</span>diseased), <span class="at">ratio =</span> <span class="fu">var</span>(met<span class="sc">$</span>diseased) <span class="sc">/</span> <span class="fu">mean</span>(met<span class="sc">$</span>diseased))</span></code></pre></div>
+<pre><code>#&gt;     mean variance    ratio 
+#&gt;    5.692   11.959    2.101</code></pre>
+<p>A ratio of 2 looks like overdispersion, but the raw counts mix sites,
+replicates and lines: much of that variance is what the model explains.
+The check that matters is on the <strong>Pearson residuals</strong> of
+the fitted model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">(y - \hat\mu) /
+\sqrt{v(\hat\mu)}</annotation></semantics></math>, whose squares should
+average about 1:</p>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mc, <span class="st">&quot;residuals&quot;</span>)</span>
+<span id="cb63-2"><a href="#cb63-2" tabindex="-1"></a>pearson <span class="ot">&lt;-</span> (r<span class="sc">$</span>observed <span class="sc">-</span> r<span class="sc">$</span>fitted) <span class="sc">/</span> <span class="fu">sqrt</span>(r<span class="sc">$</span>fitted)          <span class="co"># Poisson: v(mu) = mu</span></span>
+<span id="cb63-3"><a href="#cb63-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">dispersion_ratio =</span> <span class="fu">sum</span>(pearson<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="fu">nrow</span>(r) <span class="sc">-</span> <span class="fu">nrow</span>(<span class="fu">pn_get</span>(mc, <span class="st">&quot;blue&quot;</span>))))</span></code></pre></div>
+<pre><code>#&gt; dispersion_ratio 
+#&gt;            1.019</code></pre>
+<div class="readit">
+<p><strong>Dispersion ratio</strong>: the sum of squared Pearson
+residuals over the residual degrees of freedom. Near 1: the Poisson
+variance fits once sites, replicates and lines are in the model. Clearly
+above 1 (1.5 or more): the counts are clumped beyond what the model
+explains: use <code>&quot;negative_binomial&quot;</code>, or add a plot-level
+random effect.</p>
+</div>
+<div id="comparing-families-by-likelihood" class="section level2">
+<h2>Comparing families by likelihood</h2>
+<p>With <code>approximation = &quot;laplace&quot;</code> the log-likelihood is a
+real likelihood of the data, so AIC compares the Poisson and negative
+binomial models fitted to the same counts:</p>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a>fam <span class="ot">&lt;-</span> <span class="cf">function</span>(ty) <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> ty, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a>                          <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb65-3"><a href="#cb65-3" tabindex="-1"></a>fa_ <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="at">poisson =</span> <span class="st">&quot;count&quot;</span>, <span class="at">negative_binomial =</span> <span class="st">&quot;negative_binomial&quot;</span>), fam)</span>
+<span id="cb65-4"><a href="#cb65-4" tabindex="-1"></a><span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(fa_, <span class="cf">function</span>(m) <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>)]))</span></code></pre></div>
+<pre><code>#&gt;                   variance_parameters loglik  aic
+#&gt; poisson                             1  -1161 2341
+#&gt; negative_binomial                   2  -1159 2339</code></pre>
+<div class="readit">
+<p>The negative binomial spends one more parameter (the aggregation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>);
+a drop in AIC of 2 or less is not worth it. Both checks agree here: the
+Poisson model is adequate for these counts. Zero-inflated models are
+fitted by PQL only; compare them with the dispersion check and with the
+share of zeros the model predicts.</p>
+</div>
+</div>
+</div>
+<div id="part-10.-cant-i-just-transform-the-data" class="section level1">
+<h1>Part 10. Can’t I just transform the data?</h1>
+<p>The common shortcut: turn diseased plants into a share (or its
+arcsine square root) and fit a normal model. How much does it cost?
+Simulated disease on the <code>met</code> design, with known line
+effects, so that each method’s ranking can be judged against the truth.
+Two situations, 20 trials each:</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a>sim_dis <span class="ot">&lt;-</span> <span class="cf">function</span>(s, base, sizes) {</span>
+<span id="cb67-2"><a href="#cb67-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(s); u <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="fl">0.6</span>), <span class="fu">levels</span>(met<span class="sc">$</span>line)); d <span class="ot">&lt;-</span> met</span>
+<span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a>  d<span class="sc">$</span>plants <span class="ot">&lt;-</span> sizes[<span class="fu">sample.int</span>(<span class="fu">length</span>(sizes), <span class="fu">nrow</span>(d), <span class="at">replace =</span> <span class="cn">TRUE</span>)]   <span class="co"># (sample(20, ...) would draw from 1:20)</span></span>
+<span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a>  site_eff <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Hyderabad =</span> <span class="dv">0</span>, <span class="at">Ludhiana =</span> <span class="fl">0.4</span>, <span class="at">Nairobi =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">Obregon =</span> <span class="fl">0.2</span>)</span>
+<span id="cb67-5"><a href="#cb67-5" tabindex="-1"></a>  eta <span class="ot">&lt;-</span> base <span class="sc">+</span> site_eff[<span class="fu">as.character</span>(d<span class="sc">$</span>site)] <span class="sc">+</span> u[<span class="fu">as.character</span>(d<span class="sc">$</span>line)] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(d), <span class="dv">0</span>, <span class="fl">0.2</span>)</span>
+<span id="cb67-6"><a href="#cb67-6" tabindex="-1"></a>  d<span class="sc">$</span>diseased <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">nrow</span>(d), d<span class="sc">$</span>plants, <span class="fu">plogis</span>(eta)); d<span class="sc">$</span>share <span class="ot">&lt;-</span> d<span class="sc">$</span>diseased <span class="sc">/</span> d<span class="sc">$</span>plants</span>
+<span id="cb67-7"><a href="#cb67-7" tabindex="-1"></a>  d<span class="sc">$</span>arcsine <span class="ot">&lt;-</span> <span class="fu">asin</span>(<span class="fu">sqrt</span>(d<span class="sc">$</span>share)); <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>) <span class="ot">&lt;-</span> u; d</span>
+<span id="cb67-8"><a href="#cb67-8" tabindex="-1"></a>}</span>
+<span id="cb67-9"><a href="#cb67-9" tabindex="-1"></a>rank_acc <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span id="cb67-10"><a href="#cb67-10" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>); fx <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">site =</span> <span class="fu">quote</span>(site), <span class="at">sr =</span> <span class="fu">quote</span>(<span class="fu">cross</span>(site, rep)))</span>
+<span id="cb67-11"><a href="#cb67-11" tabindex="-1"></a>  acc <span class="ot">&lt;-</span> <span class="cf">function</span>(m) { b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;line&quot;</span>); <span class="fu">cor</span>(b<span class="sc">$</span>value, u[b<span class="sc">$</span>level]) }</span>
+<span id="cb67-12"><a href="#cb67-12" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">binomial_model =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants,</span>
+<span id="cb67-13"><a href="#cb67-13" tabindex="-1"></a>                               <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))),</span>
+<span id="cb67-14"><a href="#cb67-14" tabindex="-1"></a>    <span class="at">share_as_normal =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> share, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))),</span>
+<span id="cb67-15"><a href="#cb67-15" tabindex="-1"></a>    <span class="at">arcsine_as_normal =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> arcsine, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))))</span>
+<span id="cb67-16"><a href="#cb67-16" tabindex="-1"></a>}</span>
+<span id="cb67-17"><a href="#cb67-17" tabindex="-1"></a>common <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="cf">function</span>(s) <span class="fu">rank_acc</span>(<span class="fu">sim_dis</span>(s, <span class="at">base =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">sizes =</span> <span class="dv">20</span>))))</span>
+<span id="cb67-18"><a href="#cb67-18" tabindex="-1"></a>rare   <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="cf">function</span>(s) <span class="fu">rank_acc</span>(<span class="fu">sim_dis</span>(s, <span class="at">base =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">sizes =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">40</span>)))))</span>
+<span id="cb67-19"><a href="#cb67-19" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">situation =</span> <span class="fu">c</span>(<span class="st">&quot;common disease (~25%), 20 plants per plot&quot;</span>, <span class="st">&quot;rare disease (~6%), 4 to 40 plants per plot&quot;</span>),</span>
+<span id="cb67-20"><a href="#cb67-20" tabindex="-1"></a>           <span class="fu">rbind</span>(<span class="fu">round</span>(<span class="fu">colMeans</span>(common), <span class="dv">3</span>), <span class="fu">round</span>(<span class="fu">colMeans</span>(rare), <span class="dv">3</span>)),</span>
+<span id="cb67-21"><a href="#cb67-21" tabindex="-1"></a>           <span class="at">binomial_better_in =</span> <span class="fu">c</span>(<span class="fu">sum</span>(common[, <span class="dv">1</span>] <span class="sc">&gt;</span> common[, <span class="dv">2</span>]), <span class="fu">sum</span>(rare[, <span class="dv">1</span>] <span class="sc">&gt;</span> rare[, <span class="dv">2</span>])))</span></code></pre></div>
+<pre><code>#&gt;                                     situation binomial_model share_as_normal
+#&gt; 1   common disease (~25%), 20 plants per plot          0.946           0.938
+#&gt; 2 rare disease (~6%), 4 to 40 plants per plot          0.837           0.754
+#&gt;   arcsine_as_normal binomial_better_in
+#&gt; 1             0.943                 17
+#&gt; 2             0.766                 20</code></pre>
+<div class="readit">
+<p>The numbers are correlations between the predicted and the true line
+effects. With a common disease and equal plots, the transformed shares
+rank lines almost as well as the binomial model: the shortcut is
+harmless <strong>for ranking</strong> there. With a rare disease and
+plots of 4 to 40 plants, the binomial model ranks clearly better, in 20
+of 20 trials: it gives a plot of 40 plants ten times the weight of a
+plot of 4 and knows that a share of 0 out of 4 says little. The binomial
+model is also the only one whose means are shares between 0 and 1 and
+whose heritability has a meaning (Part 2). Use it whenever counts and
+totals are known.</p>
+</div>
+</div>
+<div id="part-11.-disease-across-sites-genotype-by-site-interaction" class="section level1">
+<h1>Part 11. Disease across sites: genotype by site interaction</h1>
+<p>A line resistant at one site may not be at another (different races
+of the pathogen). The across-site patterns of the manual <em>Many
+environments and G x E</em> work for every kind of trait. One variance
+and one correlation between sites (<code>&quot;uniform&quot;</code>), compared
+with one effect for all sites, both by Laplace so that the likelihoods
+compare:</p>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a>d0 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb69-2"><a href="#cb69-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)), <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb69-3"><a href="#cb69-3" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb69-4"><a href="#cb69-4" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">across =</span> site, <span class="at">pattern =</span> <span class="st">&quot;uniform&quot;</span>)), <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb69-5"><a href="#cb69-5" tabindex="-1"></a><span class="fu">pn_get</span>(d1, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term          parameter estimate      se at_boundary
+#&gt; 1  line           variance   0.5724 0.08883       FALSE
+#&gt; 2  line        correlation   0.6161 0.07240       FALSE
+#&gt; 3 error dispersion (fixed)   1.0000      NA       FALSE</code></pre>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a><span class="fu">pn_compare</span>(d0, d1)</span></code></pre></div>
+<pre><code>#&gt;   loglik_1 loglik_2 parameters_1 parameters_2 statistic df   p_value p_value_boundary
+#&gt; 1    -1197    -1138            1            2     118.9  1 1.096e-27        5.478e-28</code></pre>
+<div class="readit">
+<p>The correlation of the lines’ disease between sites is 0.62, clearly
+below 1, and the likelihood-ratio test rejects one effect for all sites.
+A line’s resistance must then be judged site by site
+(<code>pn_means(d1, of = line, across = site)</code>), or with a
+factor-analytic pattern when there are many sites.</p>
+</div>
+</div>
+<div id="part-12.-genomic-prediction-of-disease" class="section level1">
+<h1>Part 12. Genomic prediction of disease</h1>
+<p>Markers predict a non-normal trait as they predict yield: the
+relationship matrix goes into the line term, and <code>pn_cv()</code>
+measures the predictive ability on the hidden lines:</p>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" tabindex="-1"></a>Kd <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(<span class="fu">pn_example</span>(<span class="st">&quot;markers&quot;</span>)) <span class="sc">+</span> <span class="fu">diag</span>(<span class="fl">0.01</span>, <span class="fu">nlevels</span>(met<span class="sc">$</span>line))</span>
+<span id="cb73-2"><a href="#cb73-2" tabindex="-1"></a>dg <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb73-3"><a href="#cb73-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">kin =</span> Kd)))</span>
+<span id="cb73-4"><a href="#cb73-4" tabindex="-1"></a><span class="fu">pn_get</span>(dg, <span class="st">&quot;heritability&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;   term across heritability heritability_data distribution_variance
+#&gt; 1 line   &lt;NA&gt;        0.123           0.07963                  3.29</code></pre>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a>cv_d <span class="ot">&lt;-</span> <span class="fu">pn_cv</span>(dg, <span class="at">folds =</span> <span class="dv">5</span>, <span class="at">repeats =</span> <span class="dv">2</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_ability =</span> <span class="fu">mean</span>(cv_d<span class="sc">$</span>ability))</span></code></pre></div>
+<pre><code>#&gt; mean_ability 
+#&gt;       0.6671</code></pre>
+<div class="readit">
+<p><code>heritability</code> is on the latent (logit) scale for a plot,
+<code>heritability_data</code> on the scale of the observed shares
+(always lower for a binary or binomial trait). The cross-validated
+ability, 0.67, is the correlation between predicted and observed disease
+of lines whose records were hidden: disease resistance can be selected
+on markers. With several environments, combine this with Part 11
+(<code>across = site</code> and <code>kin =</code> in one term).</p>
+</div>
+</div>
+<div id="part-13.-positive-skewed-traits-gamma" class="section level1">
+<h1>Part 13. Positive, skewed traits: gamma</h1>
+<p>Yields, weights and concentrations are positive, and their spread
+often grows with their mean. The gamma model takes that as it is: the
+variance of a record is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mspace width="0.167em"></mspace><msup><mi>μ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\phi\,\mu^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>ϕ</mi></msqrt><annotation encoding="application/x-tex">\sqrt{\phi}</annotation></semantics></math>
+is the coefficient of variation of the plots around their expected
+value. Grain yield of the <code>met</code> lines, with the log link, so
+that line and site effects multiply:</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> yield, <span class="at">type =</span> <span class="st">&quot;gamma&quot;</span>, <span class="at">link =</span> <span class="st">&quot;log&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site),</span>
+<span id="cb77-2"><a href="#cb77-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)), <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb77-3"><a href="#cb77-3" tabindex="-1"></a><span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term  parameter estimate        se at_boundary
+#&gt; 1  line   variance 0.012172 0.0023935       FALSE
+#&gt; 2 error dispersion 0.008345 0.0005749       FALSE</code></pre>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">coefficient_of_variation_of_plots =</span> <span class="fu">sqrt</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">2</span>]),</span>
+<span id="cb79-2"><a href="#cb79-2" tabindex="-1"></a>  <span class="at">typical_line_difference_as_a_ratio =</span> <span class="fu">exp</span>(<span class="fu">sqrt</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">1</span>])))</span></code></pre></div>
+<pre><code>#&gt;  coefficient_of_variation_of_plots typical_line_difference_as_a_ratio 
+#&gt;                            0.09135                            1.11664</code></pre>
+<div class="readit">
+<p>The dispersion of 0.0083 means the plots of one line in one site vary
+by about 9% around their expected yield; a line one standard deviation
+above the average yields about 12% more, in every site (the log link
+makes effects proportional).</p>
+</div>
+<p>lme4’s <code>glmer()</code> with
+<code>family = Gamma(link = &quot;log&quot;)</code> fits the same model by the
+same approximation:</p>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" tabindex="-1"></a>lg <span class="ot">&lt;-</span> <span class="fu">glmer</span>(yield <span class="sc">~</span> site <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line), <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">&quot;log&quot;</span>), <span class="at">data =</span> met)</span>
+<span id="cb81-2"><a href="#cb81-2" tabindex="-1"></a><span class="fu">side_by_side</span>(<span class="fu">c</span>(<span class="st">&quot;line variance (log scale)&quot;</span>, <span class="st">&quot;dispersion&quot;</span>, <span class="st">&quot;intercept&quot;</span>, <span class="st">&quot;site Nairobi&quot;</span>, <span class="st">&quot;log-likelihood reported&quot;</span>),</span>
+<span id="cb81-3"><a href="#cb81-3" tabindex="-1"></a>             <span class="fu">c</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(pg, <span class="st">&quot;blue&quot;</span>)<span class="sc">$</span>estimate[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)], <span class="fu">pn_get</span>(pg, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb81-4"><a href="#cb81-4" tabindex="-1"></a>             <span class="fu">c</span>(<span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(lg))<span class="sc">$</span>vcov, <span class="fu">sigma</span>(lg)<span class="sc">^</span><span class="dv">2</span>, <span class="fu">fixef</span>(lg)[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(lg))), <span class="at">other =</span> <span class="st">&quot;lme4&quot;</span>)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">lme4</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">line variance (log scale)</td>
+<td align="right">0.012172</td>
+<td align="right">0.012193</td>
+<td align="right">0.0017</td>
+</tr>
+<tr class="even">
+<td align="left">dispersion</td>
+<td align="right">0.0083448</td>
+<td align="right">0.008518</td>
+<td align="right">0.02</td>
+</tr>
+<tr class="odd">
+<td align="left">intercept</td>
+<td align="right">1.8278</td>
+<td align="right">1.8278</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">site Nairobi</td>
+<td align="right">-0.16113</td>
+<td align="right">-0.16113</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">log-likelihood reported</td>
+<td align="right">-472.65</td>
+<td align="right">-470.38</td>
+<td align="right">0.0048</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed effects agree to six digits and the variances closely, but
+lme4 reports a log-likelihood about 2.3 higher. Which is right? With one
+random effect per line the likelihood can be computed exactly, line by
+line, by integrating over the line effect numerically (a fine grid over
+the normal distribution). That needs no approximation and no package:
+the gamma density and a sum.</p>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> site, met); y <span class="ot">&lt;-</span> met<span class="sc">$</span>yield; ln <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(met<span class="sc">$</span>line)</span>
+<span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">9</span>, <span class="dv">9</span>, <span class="at">length.out =</span> <span class="dv">3001</span>); w <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(z) <span class="sc">*</span> <span class="fu">diff</span>(z)[<span class="dv">1</span>]          <span class="co"># grid and weights for the line effect</span></span>
+<span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a>exact_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(beta, s2, phi) {</span>
+<span id="cb82-4"><a href="#cb82-4" tabindex="-1"></a>  eta <span class="ot">&lt;-</span> <span class="fu">drop</span>(X <span class="sc">%*%</span> beta)</span>
+<span id="cb82-5"><a href="#cb82-5" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">vapply</span>(<span class="fu">unique</span>(ln), <span class="cf">function</span>(j) {</span>
+<span id="cb82-6"><a href="#cb82-6" tabindex="-1"></a>    k <span class="ot">&lt;-</span> ln <span class="sc">==</span> j</span>
+<span id="cb82-7"><a href="#cb82-7" tabindex="-1"></a>    lj <span class="ot">&lt;-</span> <span class="fu">vapply</span>(z, <span class="cf">function</span>(u) <span class="fu">sum</span>(<span class="fu">dgamma</span>(y[k], <span class="at">shape =</span> <span class="dv">1</span> <span class="sc">/</span> phi, <span class="at">scale =</span> <span class="fu">exp</span>(eta[k] <span class="sc">+</span> <span class="fu">sqrt</span>(s2) <span class="sc">*</span> u) <span class="sc">*</span> phi, <span class="at">log =</span> <span class="cn">TRUE</span>)), <span class="dv">0</span>)</span>
+<span id="cb82-8"><a href="#cb82-8" tabindex="-1"></a>    <span class="fu">max</span>(lj) <span class="sc">+</span> <span class="fu">log</span>(<span class="fu">sum</span>(w <span class="sc">*</span> <span class="fu">exp</span>(lj <span class="sc">-</span> <span class="fu">max</span>(lj))))</span>
+<span id="cb82-9"><a href="#cb82-9" tabindex="-1"></a>  }, <span class="dv">0</span>))</span>
+<span id="cb82-10"><a href="#cb82-10" tabindex="-1"></a>}</span>
+<span id="cb82-11"><a href="#cb82-11" tabindex="-1"></a>vg_ <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate</span>
+<span id="cb82-12"><a href="#cb82-12" tabindex="-1"></a>at_pnura <span class="ot">&lt;-</span> <span class="fu">exact_loglik</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;blue&quot;</span>)<span class="sc">$</span>estimate, vg_[<span class="dv">1</span>], vg_[<span class="dv">2</span>])</span>
+<span id="cb82-13"><a href="#cb82-13" tabindex="-1"></a>at_lme4 <span class="ot">&lt;-</span> <span class="fu">exact_loglik</span>(<span class="fu">unname</span>(<span class="fu">fixef</span>(lg)), <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(lg))<span class="sc">$</span>vcov, <span class="fu">sigma</span>(lg)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb82-14"><a href="#cb82-14" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;blue&quot;</span>)<span class="sc">$</span>estimate, <span class="fu">log</span>(vg_)), <span class="cf">function</span>(p) <span class="sc">-</span><span class="fu">exact_loglik</span>(p[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="fu">exp</span>(p[<span class="dv">5</span>]), <span class="fu">exp</span>(p[<span class="dv">6</span>])), <span class="at">method =</span> <span class="st">&quot;BFGS&quot;</span>)</span>
+<span id="cb82-15"><a href="#cb82-15" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">where =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM&#39;s estimates&quot;</span>, <span class="st">&quot;lme4&#39;s estimates&quot;</span>, <span class="st">&quot;the exact maximum (numerical search)&quot;</span>),</span>
+<span id="cb82-16"><a href="#cb82-16" tabindex="-1"></a>           <span class="at">exact_log_likelihood =</span> <span class="fu">sprintf</span>(<span class="st">&quot;%.3f&quot;</span>, <span class="fu">c</span>(at_pnura, at_lme4, <span class="sc">-</span>best<span class="sc">$</span>value)),</span>
+<span id="cb82-17"><a href="#cb82-17" tabindex="-1"></a>           <span class="at">line_variance =</span> <span class="fu">signif</span>(<span class="fu">c</span>(vg_[<span class="dv">1</span>], <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(lg))<span class="sc">$</span>vcov, <span class="fu">exp</span>(best<span class="sc">$</span>par[<span class="dv">5</span>])), <span class="dv">5</span>),</span>
+<span id="cb82-18"><a href="#cb82-18" tabindex="-1"></a>           <span class="at">dispersion =</span> <span class="fu">signif</span>(<span class="fu">c</span>(vg_[<span class="dv">2</span>], <span class="fu">sigma</span>(lg)<span class="sc">^</span><span class="dv">2</span>, <span class="fu">exp</span>(best<span class="sc">$</span>par[<span class="dv">6</span>])), <span class="dv">5</span>))</span></code></pre></div>
+<pre><code>#&gt;                                  where exact_log_likelihood line_variance dispersion
+#&gt; 1                  pnuraMM&#39;s estimates             -472.647       0.01217   0.008345
+#&gt; 2                     lme4&#39;s estimates             -472.691       0.01219   0.008518
+#&gt; 3 the exact maximum (numerical search)             -472.646       0.01217   0.008345</code></pre>
+<div class="readit">
+<p>pnuraMM’s estimates sit at the exact maximum, and its reported
+log-likelihood is the exact one to 0.005. lme4’s estimates have a
+slightly <em>lower</em> exact likelihood (-472.69), so the -470.38 that
+lme4 reports for its gamma fit is not the likelihood of the model at its
+estimates: lme4 estimates the gamma dispersion and builds the reported
+value in its own way. Compare gamma models by the likelihoods of one
+program, never across programs. The same exact check works for any model
+with one random effect per group and a few records in each.</p>
+</div>
+</div>
+<div id="part-14.-common-mistakes" class="section level1">
+<h1>Part 14. Common mistakes</h1>
+<div class="caution" title="1. Comparing PQL log-likelihoods">
+<p>A PQL fit’s log-likelihood belongs to a working normal model that
+changes with the data’s weights. Compare models with
+<code>approximation = &quot;laplace&quot;</code>, or with tests on the fixed
+effects.</p>
+</div>
+<div class="caution" title="2. Groups with only zeros or only ones">
+<p>A season where nothing lodged has a logit mean of minus infinity.
+Leave such groups out (Part 2); pnuraMM warns.</p>
+</div>
+<div class="caution" title="3. Percentages as counts, or counts as percentages">
+<p>Diseased plants out of a known number of plants are binomial with
+<code>trials =</code>; a visual percentage score without a known total
+is <code>type = &quot;percent&quot;</code>. Do not divide counts by totals and
+analyse the ratio as normal.</p>
+</div>
+<div class="caution" title="4. Heritability on the wrong scale">
+<p>Latent-scale and data-scale heritabilities differ, often by a factor
+of two. Report which one, and do not compare a latent-scale value with a
+normal-trait heritability from another study without saying so.</p>
+</div>
+<div class="caution" title="5. Transforming and back-transforming means">
+<p>The mean of log-counts back-transformed is a geometric mean, not the
+mean count. Use <code>pn_means()</code> with its
+<code>mean_response</code>, which is on the scale of the data.</p>
+</div>
+<div class="caution" title="Transforming rare counts with unequal totals">
+<p>A share of 0 out of 4 plants and 0 out of 40 are not the same
+information. With rare events or plots of different sizes, the binomial
+model ranks lines clearly better than transformed shares (Part 10).</p>
+</div>
+</div>
+<div id="part-15.-exercises" class="section level1">
+<h1>Part 15. Exercises</h1>
+<div class="practice" title="Exercise 1">
+<p>Fit the lodging model of Part 2 with
+<code>approximation = &quot;laplace&quot;</code> and compare its line variance
+with PQL’s.</p>
+</div>
+<div class="practice" title="Exercise 2">
+<p>Simulate counts with clumping (negative binomial with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>)
+for 40 lines in 3 replicates and check whether the dispersion ratio of a
+Poisson fit detects it.</p>
+</div>
+<div class="practice" title="Exercise 3">
+<p>From the binomial model of Part 3, which five lines have the highest
+predicted chance of a diseased plant?</p>
+</div>
+<div id="solutions" class="section level2">
+<h2>Solutions</h2>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" tabindex="-1"></a>mbl <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> wet, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)),</span>
+<span id="cb84-2"><a href="#cb84-2" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line), <span class="at">line_season =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(line, season))))</span>
+<span id="cb84-3"><a href="#cb84-3" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">pql =</span> <span class="fu">pn_get</span>(mb, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="at">laplace =</span> <span class="fu">pn_get</span>(mbl, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])</span></code></pre></div>
+<pre><code>#&gt;          [,1]   [,2]
+#&gt; pql     1.650 0.5554
+#&gt; laplace 4.115 5.5000</code></pre>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
+<span id="cb86-2"><a href="#cb86-2" tabindex="-1"></a>nb <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;L%02d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>)), <span class="at">rep =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>))</span>
+<span id="cb86-3"><a href="#cb86-3" tabindex="-1"></a>nb<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">rnbinom</span>(<span class="fu">nrow</span>(nb), <span class="at">size =</span> <span class="dv">2</span>, <span class="at">mu =</span> <span class="fu">exp</span>(<span class="fl">1.5</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="dv">0</span>, <span class="fl">0.3</span>)[<span class="fu">as.integer</span>(nb<span class="sc">$</span>line)]))</span>
+<span id="cb86-4"><a href="#cb86-4" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> nb, <span class="at">trait =</span> y, <span class="at">type =</span> <span class="st">&quot;count&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb86-5"><a href="#cb86-5" tabindex="-1"></a>rp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mp, <span class="st">&quot;residuals&quot;</span>)</span>
+<span id="cb86-6"><a href="#cb86-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">dispersion_ratio =</span> <span class="fu">sum</span>((rp<span class="sc">$</span>observed <span class="sc">-</span> rp<span class="sc">$</span>fitted)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> rp<span class="sc">$</span>fitted) <span class="sc">/</span> (<span class="fu">nrow</span>(rp) <span class="sc">-</span> <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt; dispersion_ratio 
+#&gt;            1.864</code></pre>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" tabindex="-1"></a>mmb <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(mt, <span class="at">of =</span> line)</span>
+<span id="cb88-2"><a href="#cb88-2" tabindex="-1"></a><span class="fu">head</span>(mmb[<span class="fu">order</span>(<span class="sc">-</span>mmb<span class="sc">$</span>mean_response), <span class="fu">c</span>(<span class="st">&quot;line&quot;</span>, <span class="st">&quot;mean_response&quot;</span>, <span class="st">&quot;se_response&quot;</span>)], <span class="dv">5</span>)</span></code></pre></div>
+<pre><code>#&gt;    line mean_response se_response
+#&gt; 4   L04        0.5378     0.03825
+#&gt; 35  L35        0.5319     0.03829
+#&gt; 58  L58        0.5201     0.03834
+#&gt; 19  L19        0.4790     0.03833
+#&gt; 37  L37        0.4555     0.03821</code></pre>
+<div class="readit">
+<p><strong>Exercise 1.</strong> Laplace gives a larger line variance
+than PQL for a rare binary trait, as Part 2 showed. <strong>Exercise
+2.</strong> The dispersion ratio is well above 1: the Poisson model
+misses the clumping, and the negative binomial is needed.
+<strong>Exercise 3.</strong> <code>mean_response</code> is the chance of
+a diseased plant for each line, averaged over sites.</p>
+</div>
+</div>
+</div>
+<div id="every-kind-of-trait" class="section level1">
+<h1>Every kind of trait</h1>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Trait</th>
+<th align="left">In pnuraMM</th>
+<th align="left">Scale of the estimates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Yes or no</td>
+<td align="left"><code>type = &quot;binomial&quot;</code></td>
+<td align="left">logit (<code>link = &quot;probit&quot;</code> or
+<code>&quot;cloglog&quot;</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">Counts out of a total</td>
+<td align="left"><code>type = &quot;binomial&quot;, trials = n</code></td>
+<td align="left">logit</td>
+</tr>
+<tr class="odd">
+<td align="left">Percentages, proportions</td>
+<td align="left"><code>type = &quot;percent&quot;</code>,
+<code>&quot;proportion&quot;</code></td>
+<td align="left">logit, with dispersion</td>
+</tr>
+<tr class="even">
+<td align="left">Counts</td>
+<td align="left"><code>type = &quot;count&quot;</code></td>
+<td align="left">log</td>
+</tr>
+<tr class="odd">
+<td align="left">Clumped counts</td>
+<td align="left"><code>type = &quot;negative_binomial&quot;</code></td>
+<td align="left">log, with aggregation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td align="left">Counts with extra zeros</td>
+<td align="left"><code>type = &quot;zero_inflated_count&quot;</code></td>
+<td align="left">log, with a share of structural zeros</td>
+</tr>
+<tr class="odd">
+<td align="left">Positive and skewed</td>
+<td align="left"><code>type = &quot;gamma&quot;</code>,
+<code>&quot;inverse_gaussian&quot;</code></td>
+<td align="left">log (other links with <code>link =</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">Ordered classes</td>
+<td align="left"><code>type = &quot;ordinal&quot;</code></td>
+<td align="left">cumulative logit</td>
+</tr>
+<tr class="odd">
+<td align="left">Below a detection limit</td>
+<td align="left"><code>pn_censored()</code></td>
+<td align="left">log</td>
+</tr>
+<tr class="even">
+<td align="left">Time to an event</td>
+<td align="left"><code>pn_survival()</code></td>
+<td align="left">log hazard</td>
+</tr>
+</tbody>
+</table>
+<div class="recommend" title="What to use">
+<ol style="list-style-type: decimal">
+<li>Choose the type from what the numbers are, not from how they look: a
+0/1 record is binomial; a count out of a known total is binomial with
+<code>trials</code>; an unbounded count is a count.</li>
+<li>Drop groups where the event never (or always) happened.</li>
+<li>Report means with <code>mean_response</code> (on the data scale) and
+heritability with its scale.</li>
+<li>Rare events and few records per genotype:
+<code>approximation = &quot;laplace&quot;</code>.</li>
+</ol>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 22 checks passed.</strong></p>
+<ul>
+<li>lodging is common in wet seasons and absent in two dry seasons</li>
+<li>the binomial model converges</li>
+<li>heritability on the latent scale exceeds that on the data scale</li>
+<li>the Laplace fit converges</li>
+<li>Laplace: line variance agrees with lme4’s glmer within 1%</li>
+<li>Laplace: same log-likelihood as lme4’s glmer</li>
+<li>ASReml-R: binomial PQL: line variance within 5%</li>
+<li>the dispersion factor is estimated</li>
+<li>the share of structural zeros is recovered (0.33, true 0.30)</li>
+<li>the ordered model converges</li>
+<li>ordered and normal models rank lines alike (Spearman 0.99) but not
+identically</li>
+<li>the censored model is fitted</li>
+<li>the time-to-event model is fitted</li>
+<li>the yield + lodging model converges</li>
+<li>after the model, the Poisson dispersion ratio is near 1 (1.02)</li>
+<li>with a common disease and equal plots, the share ranks lines nearly
+as well</li>
+<li>with a rare disease and unequal plots, the binomial model ranks
+lines clearly better</li>
+<li>disease resistance changes between sites</li>
+<li>markers predict the disease share of hidden lines</li>
+<li>pnuraMM’s Laplace log-likelihood of the gamma model is the exact one
+within 0.05</li>
+<li>pnuraMM’s gamma estimates are at the exact maximum of the
+likelihood</li>
+<li>lme4’s gamma estimates have a lower exact likelihood than
+pnuraMM’s</li>
+</ul>
+</div>
+<p><strong>Data:</strong> Spindel J, et al. (2015) PLoS Genetics
+11:e1004982; Dryad <a href="https://doi.org/10.5061/dryad.7369p">doi:10.5061/dryad.7369p</a>
+(CC0 1.0). Multi-site trial, mycotoxin, germination and insect counts:
+simulated by pnuraMM.</p>
+<p><strong>References.</strong> Breslow NE, Clayton DG (1993)
+Approximate inference in generalized linear mixed models. <em>J Am Stat
+Assoc</em> 88:9-25. Nakagawa S, Schielzeth H (2010) Repeatability for
+Gaussian and non-Gaussian data. <em>Biol Rev</em> 85:935-956. de
+Villemereuil P, Schielzeth H, Nakagawa S, Morrissey M (2016) General
+methods for evolutionary quantitative genetic inference from generalized
+mixed models. <em>Genetics</em> 204:1281-1294.</p>
+</div>
+
+<p><a href="../pdf/pnuraMM_non-normal.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

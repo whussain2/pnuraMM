@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Benchmarks and validation - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">Benchmarks and validation</h1>
+<h3 class="subtitle">How we know pnuraMM’s answers are right, how fast
+it is on this computer, and where its limits are</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#part-1.-four-kinds-of-evidence" id="toc-part-1.-four-kinds-of-evidence">Part 1. Four kinds of
+evidence</a></li>
+<li><a href="#part-2.-the-test-suite" id="toc-part-2.-the-test-suite">Part 2. The test suite</a></li>
+<li><a href="#part-3.-agreement-with-open-source-packages-re-run-now" id="toc-part-3.-agreement-with-open-source-packages-re-run-now">Part 3.
+Agreement with open-source packages, re-run now</a></li>
+<li><a href="#part-4.-against-asreml-r" id="toc-part-4.-against-asreml-r">Part 4. Against ASReml-R</a></li>
+<li><a href="#part-5.-speed-on-this-computer" id="toc-part-5.-speed-on-this-computer">Part 5. Speed on this
+computer</a></li>
+<li><a href="#part-6.-known-truth-simulations-run-now" id="toc-part-6.-known-truth-simulations-run-now">Part 6. Known truth:
+simulations run now</a>
+<ul>
+<li><a href="#are-the-variance-estimates-unbiased-and-do-the-intervals-cover-the-truth" id="toc-are-the-variance-estimates-unbiased-and-do-the-intervals-cover-the-truth">Are
+the variance estimates unbiased, and do the intervals cover the
+truth?</a></li>
+<li><a href="#does-the-test-of-a-variance-reject-at-its-stated-rate" id="toc-does-the-test-of-a-variance-reject-at-its-stated-rate">Does the
+test of a variance reject at its stated rate?</a></li>
+<li><a href="#do-the-f-tests-of-fixed-effects-reject-at-their-stated-rate" id="toc-do-the-f-tests-of-fixed-effects-reject-at-their-stated-rate">Do
+the F tests of fixed effects reject at their stated rate?</a></li>
+<li><a href="#is-the-standard-error-of-a-heritability-honest" id="toc-is-the-standard-error-of-a-heritability-honest">Is the standard
+error of a heritability honest?</a></li>
+<li><a href="#do-random-genotypes-predict-the-truth-better-than-fixed-ones" id="toc-do-random-genotypes-predict-the-truth-better-than-fixed-ones">Do
+random genotypes predict the truth better than fixed ones?</a></li>
+<li><a href="#are-genetic-correlations-estimated-without-bias-and-do-their-intervals-cover-the-truth" id="toc-are-genetic-correlations-estimated-without-bias-and-do-their-intervals-cover-the-truth">Are
+genetic correlations estimated without bias, and do their intervals
+cover the truth?</a></li>
+<li><a href="#does-pnuramm-find-the-right-number-of-factors" id="toc-does-pnuramm-find-the-right-number-of-factors">Does pnuraMM find
+the right number of factors?</a></li>
+<li><a href="#does-the-factor-analytic-model-recover-the-genetic-correlations-between-environments" id="toc-does-the-factor-analytic-model-recover-the-genetic-correlations-between-environments">Does
+the factor-analytic model recover the genetic correlations between
+environments?</a></li>
+<li><a href="#can-untested-genotype-environment-combinations-be-predicted" id="toc-can-untested-genotype-environment-combinations-be-predicted">Can
+untested genotype-environment combinations be predicted?</a></li>
+<li><a href="#does-single-step-help-lines-without-markers" id="toc-does-single-step-help-lines-without-markers">Does single step
+help lines without markers?</a></li>
+<li><a href="#does-a-genome-scan-find-genes-that-are-not-there" id="toc-does-a-genome-scan-find-genes-that-are-not-there">Does a genome
+scan find genes that are not there?</a></li>
+<li><a href="#do-the-standard-errors-of-means-tell-the-truth" id="toc-do-the-standard-errors-of-means-tell-the-truth">Do the standard
+errors of means tell the truth?</a></li>
+<li><a href="#is-the-reliability-of-a-prediction-honest" id="toc-is-the-reliability-of-a-prediction-honest">Is the reliability of
+a prediction honest?</a></li>
+<li><a href="#does-pnuramm-choose-the-right-field-model" id="toc-does-pnuramm-choose-the-right-field-model">Does pnuraMM choose
+the right field model?</a></li>
+<li><a href="#does-the-field-model-recover-the-field" id="toc-does-the-field-model-recover-the-field">Does the field model
+recover the field?</a></li>
+<li><a href="#does-the-field-model-pick-better-genotypes" id="toc-does-the-field-model-pick-better-genotypes">Does the field model
+pick better genotypes?</a></li>
+<li><a href="#variances-of-a-disease-pql-against-laplace" id="toc-variances-of-a-disease-pql-against-laplace">Variances of a
+disease: PQL against Laplace</a></li>
+<li><a href="#is-the-reliability-of-an-untested-line-honest" id="toc-is-the-reliability-of-an-untested-line-honest">Is the
+reliability of an untested line honest?</a></li>
+<li><a href="#is-the-genomic-heritability-estimated-without-bias" id="toc-is-the-genomic-heritability-estimated-without-bias">Is the
+genomic heritability estimated without bias?</a></li>
+<li><a href="#are-the-predictions-inflated" id="toc-are-the-predictions-inflated">Are the predictions
+inflated?</a></li>
+<li><a href="#does-the-fit-reach-the-same-answer-from-any-start" id="toc-does-the-fit-reach-the-same-answer-from-any-start">Does the fit
+reach the same answer from any start?</a></li>
+<li><a href="#how-often-does-a-genome-scan-find-a-real-gene" id="toc-how-often-does-a-genome-scan-find-a-real-gene">How often does a
+genome scan find a real gene?</a></li>
+</ul></li>
+<li><a href="#part-7.-the-same-answer-whatever-the-route" id="toc-part-7.-the-same-answer-whatever-the-route">Part 7. The same
+answer, whatever the route</a></li>
+<li><a href="#part-8.-limits" id="toc-part-8.-limits">Part 8.
+Limits</a></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>How do I know pnuraMM’s answers are right?</li>
+<li>How fast is pnuraMM, on what problems and what computer?</li>
+<li>Do standard errors, reliabilities, genetic correlations and model
+choices tell the truth? Are predictions inflated?</li>
+<li>How often does a genome scan find a real gene?</li>
+<li>Where are pnuraMM’s limits?</li>
+</ul>
+</div>
+<div id="part-1.-four-kinds-of-evidence" class="section level1">
+<h1>Part 1. Four kinds of evidence</h1>
+<ol style="list-style-type: decimal">
+<li><strong>Oracles.</strong> Every model class is checked against an
+answer obtained another way: an independently written likelihood, a
+closed form, another package (lme4, nlme, sommer, metafor), or pnuraMM’s
+own dense reference engine, which the fast engines must match on every
+result.</li>
+<li><strong>Known truth.</strong> Simulated data with known effects and
+variances, where an estimate must land near the truth and intervals must
+cover it at their stated rate.</li>
+<li><strong>Real data.</strong> The manuals run on real breeding trials
+and check what they state, every time they are built.</li>
+<li><strong>Open comparison.</strong> Side-by-side runs with open-source
+packages, published with code and numbers.</li>
+</ol>
+</div>
+<div id="part-2.-the-test-suite" class="section level1">
+<h1>Part 2. The test suite</h1>
+<table>
+<thead>
+<tr class="header">
+<th align="left">what</th>
+<th align="right">number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">test files</td>
+<td align="right">115</td>
+</tr>
+<tr class="even">
+<td align="left">expectations written in them</td>
+<td align="right">2422</td>
+</tr>
+<tr class="odd">
+<td align="left">files comparing with another R package</td>
+<td align="right">22</td>
+</tr>
+</tbody>
+</table>
+<p>Many expectations sit in loops over models and engines, so a full run
+checks about 4,000 results. The suite must pass in full before every
+release, and the release workflow builds and checks the package on
+Windows, macOS and Linux.</p>
+</div>
+<div id="part-3.-agreement-with-open-source-packages-re-run-now" class="section level1">
+<h1>Part 3. Agreement with open-source packages, re-run now</h1>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="15%" />
+<col width="31%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">model</th>
+<th align="left">package</th>
+<th align="right">largest_relative_difference</th>
+<th align="right">loglik_difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">trial with incomplete blocks</td>
+<td align="left">lme4 2.1.0</td>
+<td align="right">0.0000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">repeated measures, AR1 errors</td>
+<td align="left">nlme 3.1.172</td>
+<td align="right">0.0000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">trial with incomplete blocks</td>
+<td align="left">sommer 4.5.27</td>
+<td align="right">0.0002</td>
+<td align="right">NA</td>
+</tr>
+</tbody>
+</table>
+<p>The manuals <em>pnuraMM and sommer, side by side</em> and
+<em>pnuraMM, lme4 and nlme, side by side</em> give the code and more
+models.</p>
+</div>
+<div id="part-4.-against-asreml-r" class="section level1">
+<h1>Part 4. Against ASReml-R</h1>
+<p>The development benchmark compares pnuraMM with ASReml-R 4.2 on the
+same computer, on simulated problems of 13 classes and many sizes: the
+same model fitted by both, timed (median of up to five runs), and the
+estimates and log-likelihoods compared. The scripts are in the
+development folder of the source repository; the results are read here
+from the file they wrote.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>ab <span class="ot">&lt;-</span> <span class="fu">evidence</span>(<span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;PN_MANUALS&quot;</span>, <span class="st">&quot;..&quot;</span>), <span class="st">&quot;..&quot;</span>, <span class="st">&quot;dev&quot;</span>, <span class="st">&quot;asreml_benchmark_2026-11-24.csv&quot;</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>ab<span class="sc">$</span>speed_up <span class="ot">&lt;-</span> <span class="fu">round</span>(ab<span class="sc">$</span>asreml_seconds <span class="sc">/</span> ab<span class="sc">$</span>pnuramm_seconds, <span class="dv">1</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ab[, <span class="fu">c</span>(<span class="st">&quot;problem&quot;</span>, <span class="st">&quot;records&quot;</span>, <span class="st">&quot;pnuramm_seconds&quot;</span>, <span class="st">&quot;asreml_seconds&quot;</span>, <span class="st">&quot;speed_up&quot;</span>, <span class="st">&quot;agreement&quot;</span>)],</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Problem&quot;</span>, <span class="st">&quot;Records&quot;</span>, <span class="st">&quot;pnuraMM (s)&quot;</span>, <span class="st">&quot;ASReml-R (s)&quot;</span>, <span class="st">&quot;times faster&quot;</span>, <span class="st">&quot;Agreement&quot;</span>))</span></code></pre></div>
+<table>
+<colgroup>
+<col width="34%" />
+<col width="4%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Problem</th>
+<th align="right">Records</th>
+<th align="right">pnuraMM (s)</th>
+<th align="right">ASReml-R (s)</th>
+<th align="right">times faster</th>
+<th align="left">Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">A. series of trials, 200 genotypes x 5
+environments</td>
+<td align="right">2000</td>
+<td align="right">0.022</td>
+<td align="right">0.326</td>
+<td align="right">14.8</td>
+<td align="left">same estimates (log-likelihood difference &lt;
+3e-7)</td>
+</tr>
+<tr class="even">
+<td align="left">A. series of trials, 500 x 10</td>
+<td align="right">20000</td>
+<td align="right">0.106</td>
+<td align="right">0.141</td>
+<td align="right">1.3</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="odd">
+<td align="left">A. series of trials, 1000 x 15</td>
+<td align="right">60000</td>
+<td align="right">0.331</td>
+<td align="right">0.539</td>
+<td align="right">1.6</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="even">
+<td align="left">N. incomplete blocks, 1,000 lines</td>
+<td align="right">2000</td>
+<td align="right">0.017</td>
+<td align="right">0.041</td>
+<td align="right">2.4</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="odd">
+<td align="left">N. incomplete blocks, 5,000 lines</td>
+<td align="right">10000</td>
+<td align="right">0.104</td>
+<td align="right">0.394</td>
+<td align="right">3.8</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="even">
+<td align="left">N. incomplete blocks, 20,000 lines</td>
+<td align="right">40000</td>
+<td align="right">1.084</td>
+<td align="right">11.518</td>
+<td align="right">10.6</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="odd">
+<td align="left">B. genomic BLUP, 500 lines</td>
+<td align="right">1000</td>
+<td align="right">0.016</td>
+<td align="right">0.314</td>
+<td align="right">19.6</td>
+<td align="left">variances within 4e-5</td>
+</tr>
+<tr class="even">
+<td align="left">B. genomic BLUP, 1,500 lines</td>
+<td align="right">3000</td>
+<td align="right">0.046</td>
+<td align="right">6.423</td>
+<td align="right">139.6</td>
+<td align="left">variances within 4e-5</td>
+</tr>
+<tr class="odd">
+<td align="left">C. AR1 x AR1 + nugget, 600 plots</td>
+<td align="right">600</td>
+<td align="right">0.124</td>
+<td align="right">0.298</td>
+<td align="right">2.4</td>
+<td align="left">pnuraMM log-likelihood higher by 0.25</td>
+</tr>
+<tr class="even">
+<td align="left">C. AR1 x AR1 + nugget, 2,400 plots</td>
+<td align="right">2400</td>
+<td align="right">2.580</td>
+<td align="right">6.450</td>
+<td align="right">2.5</td>
+<td align="left">pnuraMM log-likelihood higher by 2.25</td>
+</tr>
+<tr class="odd">
+<td align="left">C. AR1 x AR1 + nugget, 8,000 plots</td>
+<td align="right">8000</td>
+<td align="right">74.000</td>
+<td align="right">147.200</td>
+<td align="right">2.0</td>
+<td align="left">pnuraMM log-likelihood higher by 23.0</td>
+</tr>
+<tr class="even">
+<td align="left">D. genomic BLUP x 4 environments, unstructured, 600
+lines</td>
+<td align="right">2400</td>
+<td align="right">0.071</td>
+<td align="right">26.460</td>
+<td align="right">372.7</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="odd">
+<td align="left">F. factor analytic rank 2, 40 environments x 300</td>
+<td align="right">19200</td>
+<td align="right">1.381</td>
+<td align="right">9.041</td>
+<td align="right">6.5</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="even">
+<td align="left">G. pedigree, 50,500 animals</td>
+<td align="right">40000</td>
+<td align="right">1.096</td>
+<td align="right">15.020</td>
+<td align="right">13.7</td>
+<td align="left">log-likelihood difference 1e-6</td>
+</tr>
+<tr class="odd">
+<td align="left">H. two traits, unstructured G and R</td>
+<td align="right">960</td>
+<td align="right">0.027</td>
+<td align="right">0.060</td>
+<td align="right">2.2</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="even">
+<td align="left">I. binary trait, PQL</td>
+<td align="right">480</td>
+<td align="right">0.011</td>
+<td align="right">0.030</td>
+<td align="right">2.7</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="odd">
+<td align="left">K. hybrids, SCA product, 4,000 tested crosses</td>
+<td align="right">8000</td>
+<td align="right">22.100</td>
+<td align="right">165.900</td>
+<td align="right">7.5</td>
+<td align="left">same estimates</td>
+</tr>
+<tr class="even">
+<td align="left">L. one trial AR1 x AR1 + nugget, 30,000 plots</td>
+<td align="right">30000</td>
+<td align="right">915.800</td>
+<td align="right">7674.100</td>
+<td align="right">8.4</td>
+<td align="left">pnuraMM log-likelihood higher by 69.7</td>
+</tr>
+<tr class="odd">
+<td align="left">M. 12 trials, AR1 x AR1 per trial, g + g x site</td>
+<td align="right">14400</td>
+<td align="right">11.000</td>
+<td align="right">25.300</td>
+<td align="right">2.3</td>
+<td align="left">same log-likelihood</td>
+</tr>
+<tr class="even">
+<td align="left">P. 50 environments x 2,000 genotypes, g + g x e</td>
+<td align="right">70000</td>
+<td align="right">2.580</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">ASReml-R failed: singularities in the average
+information matrix</td>
+</tr>
+<tr class="odd">
+<td align="left">Q. factor analytic rank 2, 50 environments x 800</td>
+<td align="right">64000</td>
+<td align="right">5.290</td>
+<td align="right">26.830</td>
+<td align="right">5.1</td>
+<td align="left">identical log-likelihood</td>
+</tr>
+<tr class="even">
+<td align="left">R. genomic BLUP, 10,000 individuals x 3,000
+markers</td>
+<td align="right">10000</td>
+<td align="right">65.200</td>
+<td align="right">1996.000</td>
+<td align="right">30.6</td>
+<td align="left">genomic variance within 1e-8</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>Read each row on its own: the claim is per problem class and size, on
+that computer, with those versions (0.9.84, 0.9.86, 0.9.87 of pnuraMM,
+4.2.0.482 of ASReml-R, MacBook Air M-series, R 4.6.1). Where both
+packages fitted a model they reached the same estimates; on the spatial
+models pnuraMM reached a higher REML likelihood (ASReml-R stopped at its
+correlation bound, and pnuraMM’s likelihood evaluated at ASReml-R’s
+estimates equals ASReml-R’s), and on the largest genotype-by-environment
+problems ASReml-R stopped with singular-information errors. Every domain
+manual also fits its own models with both packages, on real data, in its
+ASReml-R sections.</p>
+</div>
+</div>
+<div id="part-5.-speed-on-this-computer" class="section level1">
+<h1>Part 5. Speed on this computer</h1>
+<p>Times for typical problems, measured while this manual was built.
+They depend on the computer and its linear algebra library; they are
+stated per problem, never as one headline number.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">problem</th>
+<th align="right">seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">single trial, 400 plots, genotypes and incomplete
+blocks</td>
+<td align="right">0.17</td>
+</tr>
+<tr class="even">
+<td align="left">single trial, 400 plots, AR1 x AR1 field</td>
+<td align="right">0.32</td>
+</tr>
+<tr class="odd">
+<td align="left">7 environments, 2,800 plots, factor-analytic (1
+factor)</td>
+<td align="right">0.24</td>
+</tr>
+<tr class="even">
+<td align="left">genomic BLUP, 504 records, 844 lines x 5,000 SNPs</td>
+<td align="right">0.33</td>
+</tr>
+<tr class="odd">
+<td align="left">genome scan, 5,000 SNPs on that model</td>
+<td align="right">0.43</td>
+</tr>
+</tbody>
+</table>
+<pre><code>#&gt; Computer: macOS Tahoe 26.6; R version 4.6.1 (2026-06-24); 10 cores; linear algebra: libRblas.0.dylib.</code></pre>
+</div>
+<div id="part-6.-known-truth-simulations-run-now" class="section level1">
+<h1>Part 6. Known truth: simulations run now</h1>
+<p>The checks above compare pnuraMM with other software. The checks
+below compare it with the <strong>truth</strong>: data simulated with
+known variances, fitted again and again, and the estimates, intervals
+and tests judged against what the theory says they should do. Every
+number is computed while this manual is built.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>sim_trial <span class="ot">&lt;-</span> <span class="cf">function</span>(seed, <span class="at">vg =</span> <span class="dv">1</span>, <span class="at">vb =</span> <span class="fl">0.3</span>, <span class="at">ve =</span> <span class="dv">1</span>, <span class="at">ng =</span> <span class="dv">60</span>, <span class="at">nrep =</span> <span class="dv">3</span>, <span class="at">nb =</span> <span class="dv">6</span>) {</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>nrep, <span class="cf">function</span>(r) <span class="fu">data.frame</span>(<span class="at">rep =</span> r, <span class="at">block =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>nb, <span class="at">each =</span> ng <span class="sc">/</span> nb), <span class="at">genotype =</span> <span class="fu">sample</span>(ng))))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  d<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>rep); d<span class="sc">$</span>block <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>block); d<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;G%02d&quot;</span>, d<span class="sc">$</span>genotype))</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(ng, <span class="dv">0</span>, <span class="fu">sqrt</span>(vg)); b <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(nrep <span class="sc">*</span> nb, <span class="dv">0</span>, <span class="fu">sqrt</span>(vb))</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fu">as.integer</span>(d<span class="sc">$</span>rep) <span class="sc">*</span> <span class="fl">0.5</span> <span class="sc">+</span> g[<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype)] <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    b[(<span class="fu">as.integer</span>(d<span class="sc">$</span>rep) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> nb <span class="sc">+</span> <span class="fu">as.integer</span>(d<span class="sc">$</span>block)] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(d), <span class="dv">0</span>, <span class="fu">sqrt</span>(ve))</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>) <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">setNames</span>(g, <span class="fu">sprintf</span>(<span class="st">&quot;G%02d&quot;</span>, <span class="fu">seq_len</span>(ng)))     <span class="co"># the true genetic values, for the checks</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  d</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>}</span></code></pre></div>
+<div class="readit">
+<p>A trial of 60 genotypes in 3 replicates of 6 incomplete blocks (180
+plots), with genetic variance 1, block variance 0.3 and error variance
+1: a small trial, where estimation is hardest.</p>
+</div>
+<div id="are-the-variance-estimates-unbiased-and-do-the-intervals-cover-the-truth" class="section level2">
+<h2>Are the variance estimates unbiased, and do the intervals cover the
+truth?</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>sb <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> <span class="fu">sim_trial</span>(s), <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate; ci <span class="ot">&lt;-</span> <span class="fu">pn_intervals</span>(m, <span class="at">which =</span> <span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">genotype =</span> v[<span class="dv">1</span>], <span class="at">block =</span> v[<span class="dv">2</span>], <span class="at">error =</span> v[<span class="dv">3</span>], <span class="at">covered =</span> ci<span class="sc">$</span>lower <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">&amp;&amp;</span> ci<span class="sc">$</span>upper <span class="sc">&gt;=</span> <span class="dv">1</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>}))</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genetic variance&quot;</span>, <span class="st">&quot;block variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>), <span class="at">truth =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.3</span>, <span class="dv">1</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>           <span class="at">mean_of_100_estimates =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(sb[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]), <span class="dv">3</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>           <span class="at">sd_of_estimates =</span> <span class="fu">round</span>(<span class="fu">apply</span>(sb[, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">2</span>, sd), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                 parameter truth mean_of_100_estimates sd_of_estimates
+#&gt; genotype genetic variance   1.0                 1.001           0.254
+#&gt; block      block variance   0.3                 0.295           0.156
+#&gt; error      error variance   1.0                 1.004           0.138</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">coverage_of_95pct_profile_intervals_for_genetic_variance =</span> <span class="fu">mean</span>(sb<span class="sc">$</span>covered))</span></code></pre></div>
+<pre><code>#&gt; coverage_of_95pct_profile_intervals_for_genetic_variance 
+#&gt;                                                     0.95</code></pre>
+<div class="readit">
+<p><strong>Bias.</strong> The average of 100 estimates sits on the true
+value for each variance (REML is unbiased in this sense for balanced
+designs and nearly so otherwise); the standard deviation of the
+estimates shows how much one trial’s estimate can miss.
+<strong>Coverage.</strong> A 95% interval should contain the truth in
+95% of trials; with 100 trials, anything between about 90% and 99% is
+consistent with that.</p>
+</div>
+</div>
+<div id="does-the-test-of-a-variance-reject-at-its-stated-rate" class="section level2">
+<h2>Does the test of a variance reject at its stated rate?</h2>
+<p>The same trials with <strong>no</strong> block variance: a test at 5%
+should reject in about 5% of them (the mixture distribution is right in
+the limit; in small trials REML tests of a variance are known to be
+slightly conservative).</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>pl <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> <span class="fu">sim_trial</span>(<span class="dv">1000</span> <span class="sc">+</span> s, <span class="at">vb =</span> <span class="dv">0</span>), <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="fu">pn_lrt</span>(m, <span class="at">terms =</span> <span class="st">&quot;block&quot;</span>)<span class="sc">$</span>p_value })</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">trials =</span> <span class="fu">length</span>(pl), <span class="at">rejected_at_5pct =</span> <span class="fu">mean</span>(pl <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span></code></pre></div>
+<pre><code>#&gt;           trials rejected_at_5pct 
+#&gt;          200.000            0.025</code></pre>
+</div>
+<div id="do-the-f-tests-of-fixed-effects-reject-at-their-stated-rate" class="section level2">
+<h2>Do the F tests of fixed effects reject at their stated rate?</h2>
+<p>A treatment with no effect added to the same trials; the
+Kenward-Roger F test at 5%:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>pf <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_trial</span>(<span class="dv">5000</span> <span class="sc">+</span> s); d<span class="sc">$</span>trt <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>), <span class="at">length.out =</span> <span class="fu">nrow</span>(d)))</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep, trt),</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;ftest&quot;</span>); f<span class="sc">$</span>p_value[f<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;trt&quot;</span>] })</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">trials =</span> <span class="fu">length</span>(pf), <span class="at">rejected_at_5pct =</span> <span class="fu">mean</span>(pf <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span></code></pre></div>
+<pre><code>#&gt;           trials rejected_at_5pct 
+#&gt;           200.00             0.07</code></pre>
+<div class="readit">
+<p>With 200 simulated trials the rejection rate has a standard error of
+about 1.5 percentage points, so rates between about 2% and 8% agree with
+5%.</p>
+</div>
+</div>
+<div id="is-the-standard-error-of-a-heritability-honest" class="section level2">
+<h2>Is the standard error of a heritability honest?</h2>
+<p>The heritability of a genotype mean over three replicates,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>g</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mi>g</mi></msub><mo>+</mo><msub><mi>V</mi><mi>e</mi></msub><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_g / (V_g + V_e / 3)</annotation></semantics></math>,
+is 0.75 in the simulated trials. <code>pn_derive()</code> gives it with
+a delta-method standard error; over 100 trials:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>hs <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> <span class="fu">sim_trial</span>(s), <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">pn_derive</span>(m, <span class="at">h2 =</span> V1 <span class="sc">/</span> (V1 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">3</span>))</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">estimate =</span> h<span class="sc">$</span>estimate, <span class="at">se =</span> h<span class="sc">$</span>se)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>}))</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">truth =</span> <span class="fl">0.75</span>, <span class="at">mean_of_100_estimates =</span> <span class="fu">round</span>(<span class="fu">mean</span>(hs[, <span class="dv">1</span>]), <span class="dv">3</span>), <span class="at">sd_of_estimates =</span> <span class="fu">round</span>(<span class="fu">sd</span>(hs[, <span class="dv">1</span>]), <span class="dv">3</span>),</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>           <span class="at">mean_reported_se =</span> <span class="fu">round</span>(<span class="fu">mean</span>(hs[, <span class="dv">2</span>]), <span class="dv">3</span>), <span class="at">coverage_of_estimate_pm_1.96_se =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(hs[, <span class="dv">1</span>] <span class="sc">-</span> <span class="fl">0.75</span>) <span class="sc">&lt;=</span> <span class="fl">1.96</span> <span class="sc">*</span> hs[, <span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>#&gt;   truth mean_of_100_estimates sd_of_estimates mean_reported_se
+#&gt; 1  0.75                  0.74           0.066            0.061
+#&gt;   coverage_of_estimate_pm_1.96_se
+#&gt; 1                            0.91</code></pre>
+<div class="readit">
+<p>The heritability is nearly unbiased (a ratio of estimates is a little
+low on average in small trials), and the reported standard error is
+close to the real spread of the estimates, 8% smaller. The interval
+estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1.96</mn></mrow><annotation encoding="application/x-tex">\pm 1.96</annotation></semantics></math>
+SE covered the truth in 91% of trials: the delta method assumes a
+symmetric spread, and a heritability is bounded by 1. For a careful
+interval of a variance use <code>pn_intervals()</code> (profile
+likelihood, above); for a heritability, report the SE as
+approximate.</p>
+</div>
+</div>
+<div id="do-random-genotypes-predict-the-truth-better-than-fixed-ones" class="section level2">
+<h2>Do random genotypes predict the truth better than fixed ones?</h2>
+<p>The same simulated trials, genotypes fitted as random (BLUP) and as
+fixed (BLUE, centred), each against the true genetic values, once with
+every plot and once after losing 40% of the plots at random (so some
+genotypes have one plot and others three):</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>blup_vs_blue <span class="ot">&lt;-</span> <span class="cf">function</span>(s, <span class="at">keep =</span> <span class="dv">1</span>) {</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_trial</span>(s); tr <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="cf">if</span> (keep <span class="sc">&lt;</span> <span class="dv">1</span>) { <span class="fu">set.seed</span>(<span class="dv">1000</span> <span class="sc">+</span> s); d <span class="ot">&lt;-</span> d[<span class="fu">sort</span>(<span class="fu">sample</span>(<span class="fu">nrow</span>(d), <span class="fu">round</span>(keep <span class="sc">*</span> <span class="fu">nrow</span>(d)))), ] }</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  mr <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  mf <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  br <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(mr, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>); bf <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(mf, <span class="at">of =</span> genotype)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">names</span>(tr), bf<span class="sc">$</span>genotype); t <span class="ot">&lt;-</span> tr[g]</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  u <span class="ot">&lt;-</span> br<span class="sc">$</span>value[<span class="fu">match</span>(g, br<span class="sc">$</span>level)]; f <span class="ot">&lt;-</span> bf<span class="sc">$</span>mean[<span class="fu">match</span>(g, bf<span class="sc">$</span>genotype)]; f <span class="ot">&lt;-</span> f <span class="sc">-</span> <span class="fu">mean</span>(f)</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">genetic_variance =</span> <span class="fu">pn_get</span>(mr, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">1</span>], <span class="at">cor_blup =</span> <span class="fu">cor</span>(u, t), <span class="at">cor_blue =</span> <span class="fu">cor</span>(f, t),</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>    <span class="at">mse_blup =</span> <span class="fu">mean</span>((u <span class="sc">-</span> t)<span class="sc">^</span><span class="dv">2</span>), <span class="at">mse_blue =</span> <span class="fu">mean</span>((f <span class="sc">-</span> t)<span class="sc">^</span><span class="dv">2</span>), <span class="at">slope_blup =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(t <span class="sc">~</span> u))[<span class="dv">2</span>]),</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>    <span class="at">slope_blue =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(t <span class="sc">~</span> f))[<span class="dv">2</span>]), <span class="at">blup_ranks_better =</span> <span class="fu">cor</span>(u, t) <span class="sc">&gt;</span> <span class="fu">cor</span>(f, t))</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>}</span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a>full <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>, blup_vs_blue)); lost <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>, blup_vs_blue, <span class="at">keep =</span> <span class="fl">0.6</span>))</span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;genetic variance (truth 1)&quot;</span>, <span class="st">&quot;correlation with truth, random&quot;</span>, <span class="st">&quot;correlation with truth, fixed&quot;</span>,</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>                        <span class="st">&quot;mean squared error, random&quot;</span>, <span class="st">&quot;mean squared error, fixed&quot;</span>, <span class="st">&quot;slope of truth on prediction, random&quot;</span>,</span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a>                        <span class="st">&quot;slope of truth on prediction, fixed&quot;</span>, <span class="st">&quot;share of trials where random ranks better&quot;</span>),</span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a>           <span class="at">all_plots =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(full), <span class="dv">3</span>), <span class="at">plots_lost =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(lost), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                                                    quantity all_plots plots_lost
+#&gt; genetic_variance                 genetic variance (truth 1)     1.044      0.983
+#&gt; cor_blup                     correlation with truth, random     0.857      0.773
+#&gt; cor_blue                      correlation with truth, fixed     0.856      0.761
+#&gt; mse_blup                         mean squared error, random     0.289      0.442
+#&gt; mse_blue                          mean squared error, fixed     0.388      0.724
+#&gt; slope_blup             slope of truth on prediction, random     0.997      1.087
+#&gt; slope_blue              slope of truth on prediction, fixed     0.729      0.592
+#&gt; blup_ranks_better share of trials where random ranks better     0.560      0.700</code></pre>
+<div class="readit">
+<p><strong>Order.</strong> With every plot, both rank the genotypes
+almost alike (in a balanced trial a BLUP is the fixed mean shrunk by the
+same factor for all). With lost plots the random model ranks better in
+70% of trials, since it shrinks the genotypes with one plot more than
+those with three. <strong>Scale.</strong> Fixed means are too spread out
+(slope well below 1: a high mean is partly luck), BLUPs are not (slope
+near 1), so their mean squared error is 26% smaller with every plot and
+39% smaller with lost plots. <strong>Lost plots.</strong> The REML
+variances stay unbiased when plots are missing at random. Fixed
+genotypes are right when genotypes are the treatments of an experiment
+and their means are the answer; for selection, use random genotypes.</p>
+</div>
+</div>
+<div id="are-genetic-correlations-estimated-without-bias-and-do-their-intervals-cover-the-truth" class="section level2">
+<h2>Are genetic correlations estimated without bias, and do their
+intervals cover the truth?</h2>
+<p>Two traits on 100 genotypes in 2 replicates, simulated with a genetic
+correlation of 0.5 (error correlation 0.2), fitted 40 times with free
+genetic and error matrices; each time a profile-likelihood interval for
+the genetic correlation:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>sim_two <span class="ot">&lt;-</span> <span class="cf">function</span>(seed, <span class="at">rg =</span> <span class="fl">0.5</span>, <span class="at">ng =</span> <span class="dv">100</span>) {</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(ng <span class="sc">*</span> <span class="dv">2</span>), ng) <span class="sc">%*%</span> <span class="fu">chol</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, rg, rg, <span class="dv">1</span>), <span class="dv">2</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">genotype =</span> <span class="fu">sprintf</span>(<span class="st">&quot;G%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>ng), <span class="at">rep =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  e <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="fu">nrow</span>(d) <span class="sc">*</span> <span class="dv">2</span>), <span class="fu">nrow</span>(d)) <span class="sc">%*%</span> <span class="fu">chol</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="dv">1</span>), <span class="dv">2</span>))</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  d<span class="sc">$</span>y1 <span class="ot">&lt;-</span> g[<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype), <span class="dv">1</span>] <span class="sc">+</span> e[, <span class="dv">1</span>]; d<span class="sc">$</span>y2 <span class="ot">&lt;-</span> g[<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype), <span class="dv">2</span>] <span class="sc">+</span> e[, <span class="dv">2</span>]</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  d<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>genotype); d</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>}</span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>rgs <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">40</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> <span class="fu">sim_two</span>(s), <span class="at">trait =</span> <span class="fu">c</span>(y1, y2), <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)),</span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>             <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))</span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> <span class="fu">pn_intervals</span>(m, <span class="at">rg =</span> V3 <span class="sc">/</span> <span class="fu">sqrt</span>(V1 <span class="sc">*</span> V2))</span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">estimate =</span> ci<span class="sc">$</span>estimate, <span class="at">covered =</span> ci<span class="sc">$</span>lower <span class="sc">&lt;=</span> <span class="fl">0.5</span> <span class="sc">&amp;&amp;</span> ci<span class="sc">$</span>upper <span class="sc">&gt;=</span> <span class="fl">0.5</span>)</span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>}))</span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="fu">c</span>(<span class="at">truth =</span> <span class="fl">0.5</span>, <span class="at">mean_of_40_estimates =</span> <span class="fu">round</span>(<span class="fu">mean</span>(rgs<span class="sc">$</span>estimate), <span class="dv">3</span>), <span class="at">sd_of_estimates =</span> <span class="fu">round</span>(<span class="fu">sd</span>(rgs<span class="sc">$</span>estimate), <span class="dv">3</span>),</span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a>  <span class="at">coverage_of_95pct_intervals =</span> <span class="fu">mean</span>(rgs<span class="sc">$</span>covered))</span></code></pre></div>
+<pre><code>#&gt;                       truth        mean_of_40_estimates             sd_of_estimates 
+#&gt;                       0.500                       0.480                       0.137 
+#&gt; coverage_of_95pct_intervals 
+#&gt;                       0.950</code></pre>
+<div class="readit">
+<p>The estimates centre on the truth, and the profile intervals contain
+it in 95% of trials (with 40 trials, anything from about 85% to 100%
+agrees with 95%). The spread of the estimates (0.14 with 100 genotypes)
+is the honest message: one trial’s genetic correlation is uncertain, so
+report its interval.</p>
+</div>
+</div>
+<div id="does-pnuramm-find-the-right-number-of-factors" class="section level2">
+<h2>Does pnuraMM find the right number of factors?</h2>
+<p>Six environments whose genetic covariance has two factors (simulated
+loadings and specific variances), 80 genotypes in 2 replicates;
+<code>pn_choose_rank()</code> compares the patterns up to rank 3 by
+BIC:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>sim_fa <span class="ot">&lt;-</span> <span class="cf">function</span>(seed, <span class="at">ne =</span> <span class="dv">6</span>, <span class="at">ng =</span> <span class="dv">80</span>) {</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  L <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(ne <span class="sc">*</span> <span class="dv">2</span>, <span class="fl">0.4</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>), ne <span class="sc">*</span> <span class="dv">2</span>, <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.2</span>)), ne); L[<span class="dv">1</span>, <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(ng <span class="sc">*</span> <span class="dv">2</span>), ng) <span class="sc">%*%</span> <span class="fu">t</span>(L) <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(ng <span class="sc">*</span> ne), ng) <span class="sc">%*%</span> <span class="fu">diag</span>(<span class="fu">sqrt</span>(psi <span class="ot">&lt;-</span> <span class="fu">runif</span>(ne, <span class="fl">0.1</span>, <span class="fl">0.3</span>)))</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">genotype =</span> <span class="fu">sprintf</span>(<span class="st">&quot;G%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>ng), <span class="at">env =</span> <span class="fu">sprintf</span>(<span class="st">&quot;E%d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>ne), <span class="at">rep =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>))</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> g[<span class="fu">cbind</span>(<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype), <span class="fu">as.integer</span>(d<span class="sc">$</span>env))] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(d), <span class="dv">0</span>, <span class="fl">0.7</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>  d<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>genotype); d<span class="sc">$</span>env <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>env)</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>  <span class="fu">attr</span>(d, <span class="st">&quot;G&quot;</span>) <span class="ot">&lt;-</span> L <span class="sc">%*%</span> <span class="fu">t</span>(L) <span class="sc">+</span> <span class="fu">diag</span>(psi)                                   <span class="co"># the true genetic covariance, for the checks</span></span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>  <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>) <span class="ot">&lt;-</span> g                                                     <span class="co"># the true genetic values (genotypes x environments)</span></span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>  d</span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>}</span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>rank_chosen <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  ct <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pn_choose_rank</span>(<span class="fu">sim_fa</span>(s), <span class="at">trait =</span> y, <span class="at">geno =</span> genotype, <span class="at">env =</span> env, <span class="at">rep =</span> rep, <span class="at">max_rank =</span> <span class="dv">3</span>), <span class="st">&quot;choice&quot;</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>  ct<span class="sc">$</span>candidate[ct<span class="sc">$</span>chosen]</span>
+<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a>})</span>
+<span id="cb18-16"><a href="#cb18-16" tabindex="-1"></a><span class="fu">table</span>(rank_chosen)</span></code></pre></div>
+<pre><code>#&gt; rank_chosen
+#&gt; factor_2 
+#&gt;        6</code></pre>
+<div class="readit">
+<p>The two-factor pattern, the simulated one, is chosen in 6 of 6
+series: BIC does not stop at one factor when two are there, nor add a
+third that is not. With weaker second factors or fewer genotypes the
+choice becomes harder; the choice table shows how close the candidates
+were.</p>
+</div>
+</div>
+<div id="does-the-factor-analytic-model-recover-the-genetic-correlations-between-environments" class="section level2">
+<h2>Does the factor-analytic model recover the genetic correlations
+between environments?</h2>
+<p>The same simulated series of six environments with a two-factor
+genetic covariance (<code>sim_fa()</code> above), now fitted with the
+two-factor model, and the estimated correlation of every pair of
+environments compared with the true one:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>fa_rec <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_fa</span>(s); Rt <span class="ot">&lt;-</span> <span class="fu">cov2cor</span>(<span class="fu">attr</span>(d, <span class="st">&quot;G&quot;</span>))                              <span class="co"># the true genetic correlations</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">2</span>)))</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  cv <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;covariance&quot;</span>); cv <span class="ot">&lt;-</span> cv[cv<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>, ]</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>  Re <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">levels</span>(d<span class="sc">$</span>env), <span class="fu">levels</span>(d<span class="sc">$</span>env))); Re[<span class="fu">cbind</span>(cv<span class="sc">$</span>level_1, cv<span class="sc">$</span>level_2)] <span class="ot">&lt;-</span> cv<span class="sc">$</span>correlation</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>  lt <span class="ot">&lt;-</span> <span class="fu">lower.tri</span>(Rt)</span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">mean_absolute_error =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(Re[lt] <span class="sc">-</span> Rt[lt])), <span class="at">correlation_with_truth =</span> <span class="fu">cor</span>(Re[lt], Rt[lt]))</span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>}))</span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(fa_rec), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;    mean_absolute_error correlation_with_truth 
+#&gt;                  0.073                  0.984</code></pre>
+<div class="readit">
+<p>Over 10 simulated series, the 15 estimated genetic correlations
+between environments follow the true ones closely (correlation 0.984),
+and miss them by 0.07 on average with 80 genotypes. The factor-analytic
+model is not only a good fit: its correlations, the basis of decisions
+about target environments, are the real ones.</p>
+</div>
+</div>
+<div id="can-untested-genotype-environment-combinations-be-predicted" class="section level2">
+<h2>Can untested genotype-environment combinations be predicted?</h2>
+<p>Sparse testing: each genotype grown in only three of the six
+environments (chosen at random), and its value in the other three
+predicted from the genetic correlations. The factor-analytic model
+against one common genetic correlation for all pairs
+(<code>pattern = &quot;uniform&quot;</code>), 10 series of 80 genotypes, each
+prediction judged against the true value of the untested combination;
+then the factor-analytic model with 400 genotypes:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>sparse_test <span class="ot">&lt;-</span> <span class="cf">function</span>(s, <span class="at">ng =</span> <span class="dv">80</span>, <span class="at">patterns =</span> <span class="fu">c</span>(<span class="at">factor =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">uniform =</span> <span class="st">&quot;uniform&quot;</span>)) {</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_fa</span>(s, <span class="at">ng =</span> ng); g <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">2000</span> <span class="sc">+</span> s); tested <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span>ng, <span class="cf">function</span>(i) <span class="fu">sample</span>(<span class="dv">6</span>) <span class="sc">&lt;=</span> <span class="dv">3</span>))</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  dk <span class="ot">&lt;-</span> d[tested[<span class="fu">cbind</span>(<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype), <span class="fu">as.integer</span>(d<span class="sc">$</span>env))], ]</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="fu">unlist</span>(<span class="fu">lapply</span>(patterns, <span class="cf">function</span>(pat) {</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> dk, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="cf">if</span> (pat <span class="sc">==</span> <span class="st">&quot;factor&quot;</span>) <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">2</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>                                        <span class="cf">else</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> pat)))</span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>    b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>); i <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">match</span>(b<span class="sc">$</span>level, <span class="fu">levels</span>(d<span class="sc">$</span>genotype)), <span class="fu">match</span>(b<span class="sc">$</span>across, <span class="fu">levels</span>(d<span class="sc">$</span>env)))</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>    un <span class="ot">&lt;-</span> <span class="sc">!</span>tested[i]</span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>    acc <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="cf">function</span>(e) { k <span class="ot">&lt;-</span> un <span class="sc">&amp;</span> i[, <span class="dv">2</span>] <span class="sc">==</span> e; <span class="fu">cor</span>(b<span class="sc">$</span>value[k], g[i[k, , <span class="at">drop =</span> <span class="cn">FALSE</span>]]) })</span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">accuracy =</span> <span class="fu">mean</span>(acc), <span class="at">realised_reliability =</span> <span class="fu">mean</span>(acc<span class="sc">^</span><span class="dv">2</span>), <span class="at">reported_reliability =</span> <span class="fu">mean</span>(b<span class="sc">$</span>reliability[un]))</span>
+<span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a>  }))</span>
+<span id="cb22-14"><a href="#cb22-14" tabindex="-1"></a>}</span>
+<span id="cb22-15"><a href="#cb22-15" tabindex="-1"></a>st80 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, sparse_test)); st400 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, sparse_test, <span class="at">ng =</span> <span class="dv">400</span>, <span class="at">patterns =</span> <span class="fu">c</span>(<span class="at">factor =</span> <span class="st">&quot;factor&quot;</span>)))</span>
+<span id="cb22-16"><a href="#cb22-16" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;factor analytic, 80 genotypes&quot;</span>, <span class="st">&quot;one correlation (uniform), 80 genotypes&quot;</span>, <span class="st">&quot;factor analytic, 400 genotypes&quot;</span>),</span>
+<span id="cb22-17"><a href="#cb22-17" tabindex="-1"></a>           <span class="at">accuracy =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(st80[, <span class="dv">1</span>]), <span class="fu">mean</span>(st80[, <span class="dv">4</span>]), <span class="fu">mean</span>(st400[, <span class="dv">1</span>])), <span class="dv">3</span>),</span>
+<span id="cb22-18"><a href="#cb22-18" tabindex="-1"></a>           <span class="at">realised_reliability =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(st80[, <span class="dv">2</span>]), <span class="fu">mean</span>(st80[, <span class="dv">5</span>]), <span class="fu">mean</span>(st400[, <span class="dv">2</span>])), <span class="dv">3</span>),</span>
+<span id="cb22-19"><a href="#cb22-19" tabindex="-1"></a>           <span class="at">reported_reliability =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(st80[, <span class="dv">3</span>]), <span class="fu">mean</span>(st80[, <span class="dv">6</span>]), <span class="fu">mean</span>(st400[, <span class="dv">3</span>])), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                                     model accuracy realised_reliability
+#&gt; 1           factor analytic, 80 genotypes    0.633                0.435
+#&gt; 2 one correlation (uniform), 80 genotypes    0.275                0.230
+#&gt; 3          factor analytic, 400 genotypes    0.687                0.497
+#&gt;   reported_reliability
+#&gt; 1                0.558
+#&gt; 2                0.085
+#&gt; 3                0.523</code></pre>
+<div class="readit">
+<p><strong>Accuracy.</strong> In every series the factor-analytic model
+predicts the untested combinations far better (0.63 against 0.28): the
+environments differ in how they relate, and one common correlation
+cannot say which environment informs which. <strong>Reported
+reliability.</strong> With 80 genotypes the factor-analytic
+reliabilities of untested combinations are optimistic (0.56 reported
+against 0.43 realised): they take the estimated loadings as exact, and
+17 genetic parameters from 80 genotypes are not. With 400 genotypes the
+gap nearly closes. The uniform model’s reliabilities are too low,
+because the model is wrong for these data. For sparse testing, read
+reliabilities of untested combinations as an upper bound unless the
+series is large, and check them by cross-validation
+(<code>pn_cv()</code>).</p>
+</div>
+</div>
+<div id="does-single-step-help-lines-without-markers" class="section level2">
+<h2>Does single step help lines without markers?</h2>
+<p>The 60 lines of the <code>met</code> example with their pedigree and
+markers; traits simulated from the markers (heritability 0.5), 20 lines
+without phenotypes <strong>and</strong> without markers. Their
+predictions from the pedigree alone, from single step (markers on the
+other 40), and, for reference, with markers on all 60:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>ped_s <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;pedigree&quot;</span>); Mk_s <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">pn_example</span>(<span class="st">&quot;markers&quot;</span>))</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>Kt_s <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Mk_s); Lt_s <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Kt_s <span class="sc">+</span> <span class="fu">diag</span>(<span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span>, <span class="fu">nrow</span>(Kt_s))))</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>ss_acc <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">2000</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">drop</span>(Lt_s <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Mk_s))), <span class="fu">rownames</span>(Mk_s))</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Mk_s)), <span class="at">y =</span> g <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Mk_s), <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">diag</span>(Kt_s)))))</span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  hide <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rownames</span>(Mk_s), <span class="dv">20</span>); d<span class="sc">$</span>y[d<span class="sc">$</span>line <span class="sc">%in%</span> hide] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  acc <span class="ot">&lt;-</span> <span class="cf">function</span>(m) { b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>); b <span class="ot">&lt;-</span> b[b<span class="sc">$</span>level <span class="sc">%in%</span> hide, ]; <span class="fu">cor</span>(b<span class="sc">$</span>value, g[b<span class="sc">$</span>level]) }</span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">pedigree =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">pedigree =</span> ped_s)))),</span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>    <span class="at">single_step =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s[<span class="fu">setdiff</span>(<span class="fu">rownames</span>(Mk_s), hide), ], <span class="at">pedigree =</span> ped_s)),</span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>    <span class="at">all_genotyped =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s)))</span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a>}))</span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">colnames</span>(ss_acc), <span class="at">accuracy =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(ss_acc), <span class="dv">3</span>),</span>
+<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a>           <span class="at">better_than_pedigree_in =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">sum</span>(ss_acc[, <span class="dv">2</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>]), <span class="fu">sum</span>(ss_acc[, <span class="dv">3</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>])))</span></code></pre></div>
+<pre><code>#&gt;                       model accuracy better_than_pedigree_in
+#&gt; pedigree           pedigree    0.488                      NA
+#&gt; single_step     single_step    0.496                      19
+#&gt; all_genotyped all_genotyped    0.519                      19</code></pre>
+<div class="readit">
+<p>For lines that have neither records nor markers, single step adds
+little to the pedigree here (0.496 against 0.488): in this shallow
+pedigree (one generation from the founders) the pedigree already says
+how related they are to the genotyped lines. Markers on the lines
+<strong>themselves</strong> help more (0.519): they show which half of
+their parents’ genomes each line inherited. Single step pays most where
+pedigrees are deep and many relatives are genotyped; to rank untested
+candidates well, genotype them.</p>
+</div>
+</div>
+<div id="does-a-genome-scan-find-genes-that-are-not-there" class="section level2">
+<h2>Does a genome scan find genes that are not there?</h2>
+<p>A polygenic trait (no single gene) simulated on the real drought
+markers, scanned 30 times:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>Md <span class="ot">&lt;-</span> <span class="fu">pn_impute</span>(<span class="fu">as.matrix</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought_markers&quot;</span>)), <span class="at">method =</span> <span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>Kd <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Md); Ld <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Kd <span class="sc">+</span> <span class="fu">diag</span>(<span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span>, <span class="fu">nrow</span>(Kd))))</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>gw <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">9000</span> <span class="sc">+</span> s)</span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>  sd_ <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Md)), <span class="at">y =</span> <span class="fu">drop</span>(Ld <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md))) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md)))</span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>  sc <span class="ot">&lt;-</span> <span class="fu">pn_gwas</span>(<span class="fu">pn_gs</span>(sd_, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Md), <span class="at">markers =</span> Md)</span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">lambda =</span> <span class="fu">median</span>(sc<span class="sc">$</span>statistic<span class="sc">^</span><span class="dv">2</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">qchisq</span>(<span class="fl">0.5</span>, <span class="dv">1</span>),</span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a>             <span class="at">any_bonferroni_hit =</span> <span class="fu">any</span>(sc<span class="sc">$</span>p_value <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">is.finite</span>(sc<span class="sc">$</span>p_value)), <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a>}))</span>
+<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_inflation =</span> <span class="fu">round</span>(<span class="fu">mean</span>(gw<span class="sc">$</span>lambda), <span class="dv">3</span>), <span class="at">scans_with_a_false_hit =</span> <span class="fu">mean</span>(gw<span class="sc">$</span>any_bonferroni_hit))</span></code></pre></div>
+<pre><code>#&gt;         mean_inflation scans_with_a_false_hit 
+#&gt;                  1.025                  0.000</code></pre>
+<div class="readit">
+<p><strong>Inflation</strong> near 1: the relationship matrix removes
+the false signal from relatedness. <strong>Scans with a false
+hit</strong>: Bonferroni allows a false hit in at most 5% of scans of a
+trait with no genes; in 30 scans that is about 1 or 2.</p>
+</div>
+</div>
+<div id="do-the-standard-errors-of-means-tell-the-truth" class="section level2">
+<h2>Do the standard errors of means tell the truth?</h2>
+<p>A standard error is a promise: the estimated mean should miss the
+true value by about that much. With genotypes fixed, each genotype’s
+true value is known in the simulation, so the promise can be
+checked:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_trial</span>(s); g <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)                  <span class="co"># the true genetic values of this trial</span></span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>  mm <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m, <span class="at">of =</span> genotype)</span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>  truth <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span> g[<span class="fu">as.character</span>(mm<span class="sc">$</span>genotype)]</span>
+<span id="cb28-6"><a href="#cb28-6" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">mean_se =</span> <span class="fu">mean</span>(mm<span class="sc">$</span>se), <span class="at">actual_error =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((mm<span class="sc">$</span>mean <span class="sc">-</span> truth)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb28-7"><a href="#cb28-7" tabindex="-1"></a>             <span class="at">covered =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(mm<span class="sc">$</span>mean <span class="sc">-</span> truth) <span class="sc">&lt;=</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> mm<span class="sc">$</span>se))</span>
+<span id="cb28-8"><a href="#cb28-8" tabindex="-1"></a>}))</span>
+<span id="cb28-9"><a href="#cb28-9" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(se), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt;      mean_se actual_error      covered 
+#&gt;        0.614        0.621        0.945</code></pre>
+<div class="readit">
+<p><code>mean_se</code>: the standard error pnuraMM reports, averaged;
+<code>actual_error</code>: how far the estimated means really were from
+the true values (root mean square, over 6,000 genotype means). They
+agree, and the 95% intervals (mean plus or minus 1.96 standard errors)
+contain the truth in 94.5% of cases. The standard errors include the
+uncertainty of the block variance through the information of the
+model.</p>
+</div>
+</div>
+<div id="is-the-reliability-of-a-prediction-honest" class="section level2">
+<h2>Is the reliability of a prediction honest?</h2>
+<p>With genotypes random, pnuraMM reports a reliability for each
+prediction: the squared correlation it expects between predictions and
+true values. Over 100 trials, the expected and the realised value:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>rl <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_trial</span>(<span class="dv">200</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">reported_reliability =</span> <span class="fu">mean</span>(b<span class="sc">$</span>reliability), <span class="at">realised =</span> <span class="fu">cor</span>(b<span class="sc">$</span>value, g[b<span class="sc">$</span>level])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb30-6"><a href="#cb30-6" tabindex="-1"></a>}))</span>
+<span id="cb30-7"><a href="#cb30-7" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(rl), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt; reported_reliability             realised 
+#&gt;                0.722                0.736</code></pre>
+<div class="readit">
+<p>The reliability pnuraMM reports (0.722) is close to the squared
+correlation the predictions actually reached with the true genetic
+values (0.736). Reliability is what a breeder uses to decide how many
+replicates a trial needs; it can be trusted.</p>
+</div>
+</div>
+<div id="does-pnuramm-choose-the-right-field-model" class="section level2">
+<h2>Does pnuraMM choose the right field model?</h2>
+<p><code>pn_choose_spatial()</code> fits seven field models and keeps
+the best by BIC. Twenty trials simulated with AR1 x AR1 errors
+(correlation 0.6 along rows and columns), and twenty with no field
+pattern at all:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>sim_field <span class="ot">&lt;-</span> <span class="cf">function</span>(seed, <span class="at">rho =</span> <span class="fl">0.6</span>, <span class="at">spatial =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed); nr <span class="ot">&lt;-</span> <span class="dv">12</span>; nc <span class="ot">&lt;-</span> <span class="dv">15</span>; ng <span class="ot">&lt;-</span> <span class="dv">60</span></span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span>nr, <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span>nc); d<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>((d<span class="sc">$</span>col <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> <span class="dv">5</span> <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>  d<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(d)), d<span class="sc">$</span>rep), <span class="cf">function</span>(ix) <span class="fu">sprintf</span>(<span class="st">&quot;G%02d&quot;</span>, <span class="fu">sample</span>(ng)))))</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>  Rr <span class="ot">&lt;-</span> rho<span class="sc">^</span><span class="fu">abs</span>(<span class="fu">outer</span>(<span class="dv">1</span><span class="sc">:</span>nr, <span class="dv">1</span><span class="sc">:</span>nr, <span class="st">&quot;-&quot;</span>)); Rc <span class="ot">&lt;-</span> rho<span class="sc">^</span><span class="fu">abs</span>(<span class="fu">outer</span>(<span class="dv">1</span><span class="sc">:</span>nc, <span class="dv">1</span><span class="sc">:</span>nc, <span class="st">&quot;-&quot;</span>))</span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a>  e <span class="ot">&lt;-</span> <span class="cf">if</span> (spatial) <span class="fu">drop</span>(<span class="fu">t</span>(<span class="fu">chol</span>(<span class="fu">kronecker</span>(Rc, Rr))) <span class="sc">%*%</span> <span class="fu">rnorm</span>(nr <span class="sc">*</span> nc)) <span class="cf">else</span> <span class="fu">rnorm</span>(nr <span class="sc">*</span> nc)</span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(ng); d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> g[<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype)] <span class="sc">+</span> e</span>
+<span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a>  <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>) <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">setNames</span>(g, <span class="fu">levels</span>(d<span class="sc">$</span>genotype))     <span class="co"># the true genetic values, for the checks</span></span>
+<span id="cb32-9"><a href="#cb32-9" tabindex="-1"></a>  d</span>
+<span id="cb32-10"><a href="#cb32-10" tabindex="-1"></a>}</span>
+<span id="cb32-11"><a href="#cb32-11" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb32-12"><a href="#cb32-12" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pn_choose_spatial</span>(<span class="fu">sim_field</span>(s), <span class="at">trait =</span> y, <span class="at">geno =</span> genotype, <span class="at">row =</span> row, <span class="at">col =</span> col, <span class="at">rep =</span> rep), <span class="st">&quot;choice&quot;</span>)</span>
+<span id="cb32-13"><a href="#cb32-13" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pn_choose_spatial</span>(<span class="fu">sim_field</span>(<span class="dv">500</span> <span class="sc">+</span> s, <span class="at">spatial =</span> <span class="cn">FALSE</span>), <span class="at">trait =</span> y, <span class="at">geno =</span> genotype, <span class="at">row =</span> row, <span class="at">col =</span> col, <span class="at">rep =</span> rep), <span class="st">&quot;choice&quot;</span>)</span>
+<span id="cb32-14"><a href="#cb32-14" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">field_trend =</span> a<span class="sc">$</span>candidate[a<span class="sc">$</span>chosen], <span class="at">no_field_trend =</span> b<span class="sc">$</span>candidate[b<span class="sc">$</span>chosen])</span>
+<span id="cb32-15"><a href="#cb32-15" tabindex="-1"></a>}))</span>
+<span id="cb32-16"><a href="#cb32-16" tabindex="-1"></a><span class="fu">list</span>(<span class="at">trials_with_AR1_errors =</span> <span class="fu">table</span>(chosen<span class="sc">$</span>field_trend), <span class="at">trials_without =</span> <span class="fu">table</span>(chosen<span class="sc">$</span>no_field_trend))</span></code></pre></div>
+<pre><code>#&gt; $trials_with_AR1_errors
+#&gt; 
+#&gt; ar1 
+#&gt;  20 
+#&gt; 
+#&gt; $trials_without
+#&gt; 
+#&gt; independent 
+#&gt;          20</code></pre>
+<div class="readit">
+<p>When the field has AR1 x AR1 errors, the choice is <code>ar1</code>
+(the simulated model); when it has none, <code>independent</code>. BIC
+does not add a field model the data do not need, and does not miss one
+that is there. With weaker correlations or smaller trials the choice is
+harder; the choice table (<code>pn_get(x, &quot;choice&quot;)</code>) shows how
+close the runners-up were.</p>
+</div>
+</div>
+<div id="does-the-field-model-recover-the-field" class="section level2">
+<h2>Does the field model recover the field?</h2>
+<p>The same simulated trials with AR1 x AR1 errors (correlation 0.6
+along rows and along columns, error variance 1, genetic variance 1),
+fitted 30 times with the field model:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>fe <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pnura</span>(<span class="at">data =</span> <span class="fu">sim_field</span>(s), <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)),</span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>                    <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col)), <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">correlation_rows =</span> v<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;rows&quot;</span>, v<span class="sc">$</span>parameter)], <span class="at">correlation_columns =</span> v<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;columns&quot;</span>, v<span class="sc">$</span>parameter)],</span>
+<span id="cb34-5"><a href="#cb34-5" tabindex="-1"></a>    <span class="at">genetic_variance =</span> v<span class="sc">$</span>estimate[v<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>], <span class="at">error_variance =</span> v<span class="sc">$</span>estimate[v<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;error&quot;</span> <span class="sc">&amp;</span> v<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;variance&quot;</span>])</span>
+<span id="cb34-6"><a href="#cb34-6" tabindex="-1"></a>}))</span>
+<span id="cb34-7"><a href="#cb34-7" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">colnames</span>(fe), <span class="at">truth =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fl">0.6</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">mean_of_30 =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(fe), <span class="dv">3</span>),</span>
+<span id="cb34-8"><a href="#cb34-8" tabindex="-1"></a>           <span class="at">sd =</span> <span class="fu">round</span>(<span class="fu">apply</span>(fe, <span class="dv">2</span>, sd), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                               parameter truth mean_of_30    sd
+#&gt; correlation_rows       correlation_rows   0.6      0.595 0.075
+#&gt; correlation_columns correlation_columns   0.6      0.576 0.058
+#&gt; genetic_variance       genetic_variance   1.0      0.989 0.225
+#&gt; error_variance           error_variance   1.0      0.970 0.199</code></pre>
+<div class="readit">
+<p>The correlations along rows and columns and both variances are
+recovered on average. With 180 plots one trial’s correlation estimate
+can miss by about 0.07 (the standard deviation of the estimates), which
+is why <code>pn_choose_spatial()</code> compares whole models rather
+than reading one correlation.</p>
+</div>
+</div>
+<div id="does-the-field-model-pick-better-genotypes" class="section level2">
+<h2>Does the field model pick better genotypes?</h2>
+<p>The same 30 trials, genotypes predicted with and without the field
+model, against the true genetic values:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>fr <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_field</span>(s); tr <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)))</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)), <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>  ua <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(a, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>); ub <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(b, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">accuracy_without =</span> <span class="fu">cor</span>(ua<span class="sc">$</span>value[<span class="fu">match</span>(<span class="fu">names</span>(tr), ua<span class="sc">$</span>level)], tr), <span class="at">accuracy_with =</span> <span class="fu">cor</span>(ub<span class="sc">$</span>value[<span class="fu">match</span>(<span class="fu">names</span>(tr), ub<span class="sc">$</span>level)], tr),</span>
+<span id="cb36-7"><a href="#cb36-7" tabindex="-1"></a>    <span class="at">reported_reliability_without =</span> <span class="fu">mean</span>(ua<span class="sc">$</span>reliability), <span class="at">reported_reliability_with =</span> <span class="fu">mean</span>(ub<span class="sc">$</span>reliability))</span>
+<span id="cb36-8"><a href="#cb36-8" tabindex="-1"></a>}))</span>
+<span id="cb36-9"><a href="#cb36-9" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;replicates only&quot;</span>, <span class="st">&quot;field model (AR1 x AR1)&quot;</span>),</span>
+<span id="cb36-10"><a href="#cb36-10" tabindex="-1"></a>           <span class="at">correlation_with_truth =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(fr[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]), <span class="dv">3</span>), <span class="at">squared =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(fr[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>), <span class="dv">3</span>),</span>
+<span id="cb36-11"><a href="#cb36-11" tabindex="-1"></a>           <span class="at">reported_reliability =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(fr[, <span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>]), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                                    model correlation_with_truth squared
+#&gt; accuracy_without         replicates only                  0.876   0.768
+#&gt; accuracy_with    field model (AR1 x AR1)                  0.942   0.888
+#&gt;                  reported_reliability
+#&gt; accuracy_without                0.757
+#&gt; accuracy_with                   0.883</code></pre>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">trials_where_the_field_model_was_more_accurate =</span> <span class="fu">sum</span>(fr[, <span class="dv">2</span>] <span class="sc">&gt;</span> fr[, <span class="dv">1</span>]))</span></code></pre></div>
+<pre><code>#&gt; trials_where_the_field_model_was_more_accurate 
+#&gt;                                             30</code></pre>
+<div class="readit">
+<p>On a field with a pattern, the field model raises the accuracy of the
+genotype predictions in 30 of 30 trials, from 0.88 to 0.94: much of what
+the plain model calls error is the neighbourhood of a plot, and the
+field model removes it. Each model’s reported reliability (mean of
+<code>reliability</code> in <code>pn_get(m, &quot;blup&quot;)</code>) is close to
+its realised squared accuracy, so the reported number can be trusted to
+say how much a model gained.</p>
+</div>
+</div>
+<div id="variances-of-a-disease-pql-against-laplace" class="section level2">
+<h2>Variances of a disease: PQL against Laplace</h2>
+<p>Line effects with a true variance of 0.5 on the logit scale,
+simulated on the <code>met</code> design (60 lines, 4 sites, 2
+replicates), fitted by both approximations; first as counts out of 20
+plants per plot, then as one yes/no record per plot:</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a>met_s <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>); <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>)) met_s[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(met_s[[v]])</span>
+<span id="cb40-2"><a href="#cb40-2" tabindex="-1"></a>glmm_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(binary) <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb40-3"><a href="#cb40-3" tabindex="-1"></a>  <span class="fu">set.seed</span>(s); u <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fl">0.5</span>)), <span class="fu">levels</span>(met_s<span class="sc">$</span>line)); d <span class="ot">&lt;-</span> met_s</span>
+<span id="cb40-4"><a href="#cb40-4" tabindex="-1"></a>  <span class="cf">if</span> (binary) d<span class="sc">$</span>plants <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb40-5"><a href="#cb40-5" tabindex="-1"></a>  d<span class="sc">$</span>diseased <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">nrow</span>(d), d<span class="sc">$</span>plants, <span class="fu">plogis</span>(<span class="sc">-</span><span class="fl">1.5</span> <span class="sc">+</span> u[<span class="fu">as.character</span>(d<span class="sc">$</span>line)]))</span>
+<span id="cb40-6"><a href="#cb40-6" tabindex="-1"></a>  fit_a <span class="ot">&lt;-</span> <span class="cf">function</span>(a) <span class="fu">pn_par</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site),</span>
+<span id="cb40-7"><a href="#cb40-7" tabindex="-1"></a>                                    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)), <span class="at">approximation =</span> a), <span class="st">&quot;line&quot;</span>)</span>
+<span id="cb40-8"><a href="#cb40-8" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">pql =</span> <span class="fu">fit_a</span>(<span class="st">&quot;pql&quot;</span>), <span class="at">laplace =</span> <span class="fu">fit_a</span>(<span class="st">&quot;laplace&quot;</span>))</span>
+<span id="cb40-9"><a href="#cb40-9" tabindex="-1"></a>}))</span>
+<span id="cb40-10"><a href="#cb40-10" tabindex="-1"></a>g20 <span class="ot">&lt;-</span> <span class="fu">glmm_sim</span>(<span class="cn">FALSE</span>); g1 <span class="ot">&lt;-</span> <span class="fu">glmm_sim</span>(<span class="cn">TRUE</span>)</span>
+<span id="cb40-11"><a href="#cb40-11" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">records =</span> <span class="fu">c</span>(<span class="st">&quot;20 plants per plot&quot;</span>, <span class="st">&quot;one yes/no per plot&quot;</span>), <span class="at">truth =</span> <span class="fl">0.5</span>,</span>
+<span id="cb40-12"><a href="#cb40-12" tabindex="-1"></a>           <span class="at">pql =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(g20[, <span class="dv">1</span>]), <span class="fu">mean</span>(g1[, <span class="dv">1</span>])), <span class="dv">3</span>), <span class="at">laplace =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(g20[, <span class="dv">2</span>]), <span class="fu">mean</span>(g1[, <span class="dv">2</span>])), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;               records truth   pql laplace
+#&gt; 1  20 plants per plot   0.5 0.473   0.477
+#&gt; 2 one yes/no per plot   0.5 0.330   0.383</code></pre>
+<div class="readit">
+<p>With 20 plants per plot both approximations are close to the truth.
+With one yes/no record per plot (8 records per line) both fall short,
+PQL more (0.33) than Laplace (0.38): a binary record carries little
+information, and the approximations shrink the variance. For binary
+traits with few records per genotype use
+<code>approximation = &quot;laplace&quot;</code>, and read the variance as a lower
+estimate; the rankings of the lines are much less affected than the
+variance (manual <em>Non-normal traits</em>, Part 10).</p>
+</div>
+</div>
+<div id="is-the-reliability-of-an-untested-line-honest" class="section level2">
+<h2>Is the reliability of an untested line honest?</h2>
+<p>Genomic prediction promises a reliability for lines that were never
+phenotyped. Traits simulated on the real drought markers (heritability
+0.5), 40 lines hidden each time; the reliability pnuraMM reports for the
+hidden lines against the squared correlation of their predictions with
+the true genetic values:</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a>gs_rel <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb42-2"><a href="#cb42-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">900</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">drop</span>(Ld <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md))), <span class="fu">rownames</span>(Md))</span>
+<span id="cb42-3"><a href="#cb42-3" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Md)), <span class="at">y =</span> g <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md), <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">diag</span>(Kd)))))</span>
+<span id="cb42-4"><a href="#cb42-4" tabindex="-1"></a>  hide <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rownames</span>(Md), <span class="dv">40</span>); d<span class="sc">$</span>y[d<span class="sc">$</span>line <span class="sc">%in%</span> hide] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb42-5"><a href="#cb42-5" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Md), <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>); b <span class="ot">&lt;-</span> b[b<span class="sc">$</span>level <span class="sc">%in%</span> hide, ]</span>
+<span id="cb42-6"><a href="#cb42-6" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">reported =</span> <span class="fu">mean</span>(b<span class="sc">$</span>reliability), <span class="at">realised =</span> <span class="fu">cor</span>(b<span class="sc">$</span>value, g[b<span class="sc">$</span>level])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb42-7"><a href="#cb42-7" tabindex="-1"></a>}))</span>
+<span id="cb42-8"><a href="#cb42-8" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(gs_rel), <span class="dv">3</span>)</span></code></pre></div>
+<pre><code>#&gt; reported realised 
+#&gt;    0.520    0.503</code></pre>
+<div class="readit">
+<p>The reliability reported for lines without phenotypes (0.52) matches
+the squared accuracy their predictions really reached (0.50), averaged
+over 15 simulated traits. Reliability can be used to decide which
+untested lines are known well enough to select, and which need a field
+test first.</p>
+</div>
+</div>
+<div id="is-the-genomic-heritability-estimated-without-bias" class="section level2">
+<h2>Is the genomic heritability estimated without bias?</h2>
+<p>The same simulated traits on the real drought markers (198 lines,
+true genomic heritability 0.5), fitted 100 times with the genomic
+relationship matrix; the heritability computed with
+<code>pn_derive()</code> (the genomic variance scaled by the mean
+diagonal of the matrix) and its standard error:</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a>md_ <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">diag</span>(Kd))</span>
+<span id="cb44-2"><a href="#cb44-2" tabindex="-1"></a>gh <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb44-3"><a href="#cb44-3" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">1200</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">drop</span>(Ld <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md)))</span>
+<span id="cb44-4"><a href="#cb44-4" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Md)), <span class="at">y =</span> g <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md), <span class="dv">0</span>, <span class="fu">sqrt</span>(md_)))</span>
+<span id="cb44-5"><a href="#cb44-5" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genomic =</span> <span class="fu">effect</span>(line, <span class="at">kin =</span> Kd)))</span>
+<span id="cb44-6"><a href="#cb44-6" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">pn_derive</span>(m, <span class="at">h2 =</span> V1 <span class="sc">*</span> md_ <span class="sc">/</span> (V1 <span class="sc">*</span> md_ <span class="sc">+</span> V2)); <span class="fu">c</span>(<span class="at">estimate =</span> h<span class="sc">$</span>estimate, <span class="at">se =</span> h<span class="sc">$</span>se)</span>
+<span id="cb44-7"><a href="#cb44-7" tabindex="-1"></a>}))</span>
+<span id="cb44-8"><a href="#cb44-8" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">truth =</span> <span class="fl">0.5</span>, <span class="at">mean_of_100_estimates =</span> <span class="fu">round</span>(<span class="fu">mean</span>(gh[, <span class="dv">1</span>]), <span class="dv">3</span>), <span class="at">sd_of_estimates =</span> <span class="fu">round</span>(<span class="fu">sd</span>(gh[, <span class="dv">1</span>]), <span class="dv">3</span>),</span>
+<span id="cb44-9"><a href="#cb44-9" tabindex="-1"></a>           <span class="at">mean_reported_se =</span> <span class="fu">round</span>(<span class="fu">mean</span>(gh[, <span class="dv">2</span>]), <span class="dv">3</span>), <span class="at">coverage_of_estimate_pm_1.96_se =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(gh[, <span class="dv">1</span>] <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">&lt;=</span> <span class="fl">1.96</span> <span class="sc">*</span> gh[, <span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>#&gt;   truth mean_of_100_estimates sd_of_estimates mean_reported_se
+#&gt; 1   0.5                 0.514           0.105            0.095
+#&gt;   coverage_of_estimate_pm_1.96_se
+#&gt; 1                             0.9</code></pre>
+<div class="readit">
+<p>With 198 lines one estimate can miss by about 0.10, but the average
+sits on the truth (0.514), and the reported standard error is close to
+the real spread (10% smaller, as for the trial heritability above; the
+interval covered the truth in 90% of traits). A genomic heritability
+from a few hundred lines is a rough number: report it with its standard
+error.</p>
+</div>
+</div>
+<div id="are-the-predictions-inflated" class="section level2">
+<h2>Are the predictions inflated?</h2>
+<p>A breeder selects on predictions, so their scale matters: if the best
+predictions are too high, selection promises more than it delivers. The
+standard check regresses the true genetic values on the predictions; a
+slope of 1 means no inflation (below 1: predictions spread too widely;
+above 1: shrunk too much). For trial BLUPs (100 simulated trials) and
+for genomic predictions of lines without phenotypes (80 simulated traits
+on the drought markers):</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" tabindex="-1"></a>slope_trial <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb46-2"><a href="#cb46-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_trial</span>(<span class="dv">300</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">attr</span>(d, <span class="st">&quot;truth&quot;</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb46-4"><a href="#cb46-4" tabindex="-1"></a>                    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block)))), <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb46-5"><a href="#cb46-5" tabindex="-1"></a>  <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(g[b<span class="sc">$</span>level] <span class="sc">~</span> b<span class="sc">$</span>value))[<span class="dv">2</span>])</span>
+<span id="cb46-6"><a href="#cb46-6" tabindex="-1"></a>})</span>
+<span id="cb46-7"><a href="#cb46-7" tabindex="-1"></a>slope_gs <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">80</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb46-8"><a href="#cb46-8" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">900</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">drop</span>(Ld <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md))), <span class="fu">rownames</span>(Md))</span>
+<span id="cb46-9"><a href="#cb46-9" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Md)), <span class="at">y =</span> g <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md), <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">diag</span>(Kd)))))</span>
+<span id="cb46-10"><a href="#cb46-10" tabindex="-1"></a>  hide <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rownames</span>(Md), <span class="dv">40</span>); d<span class="sc">$</span>y[d<span class="sc">$</span>line <span class="sc">%in%</span> hide] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb46-11"><a href="#cb46-11" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Md), <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>); b <span class="ot">&lt;-</span> b[b<span class="sc">$</span>level <span class="sc">%in%</span> hide, ]</span>
+<span id="cb46-12"><a href="#cb46-12" tabindex="-1"></a>  <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(g[b<span class="sc">$</span>level] <span class="sc">~</span> b<span class="sc">$</span>value))[<span class="dv">2</span>])</span>
+<span id="cb46-13"><a href="#cb46-13" tabindex="-1"></a>})</span>
+<span id="cb46-14"><a href="#cb46-14" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">predictions =</span> <span class="fu">c</span>(<span class="st">&quot;trial BLUPs&quot;</span>, <span class="st">&quot;genomic predictions of untested lines&quot;</span>), <span class="at">replicates =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">80</span>),</span>
+<span id="cb46-15"><a href="#cb46-15" tabindex="-1"></a>           <span class="at">mean_slope =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(slope_trial), <span class="fu">mean</span>(slope_gs)), <span class="dv">3</span>),</span>
+<span id="cb46-16"><a href="#cb46-16" tabindex="-1"></a>           <span class="at">standard_error =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">sd</span>(slope_trial) <span class="sc">/</span> <span class="dv">10</span>, <span class="fu">sd</span>(slope_gs) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">80</span>)), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                             predictions replicates mean_slope standard_error
+#&gt; 1                           trial BLUPs        100      1.020          0.013
+#&gt; 2 genomic predictions of untested lines         80      1.061          0.042</code></pre>
+<div class="readit">
+<p>Both slopes are within their sampling error of 1: the predictions are
+on the right scale, neither inflated nor shrunk too much. A single
+trial’s slope can be far from 1 (the genomic slopes vary from trait to
+trait by about 0.37), which is why the check uses many replicates.</p>
+</div>
+</div>
+<div id="does-the-fit-reach-the-same-answer-from-any-start" class="section level2">
+<h2>Does the fit reach the same answer from any start?</h2>
+<p>REML can stop at a local maximum if it starts badly. Four drought
+trials with every genetic variance and covariance free (10 genetic and 4
+error parameters), started eight times from random values: each variance
+between a tenth and ten times its estimate, every covariance at
+zero:</p>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a>d4s <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>, <span class="st">&quot;Env10&quot;</span>)))</span>
+<span id="cb48-2"><a href="#cb48-2" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;environment&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;genotype&quot;</span>)) d4s[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(d4s[[v]])</span>
+<span id="cb48-3"><a href="#cb48-3" tabindex="-1"></a>fit_free <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">start =</span> <span class="cn">NULL</span>) <span class="fu">pnura</span>(<span class="at">data =</span> d4s, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb48-4"><a href="#cb48-4" tabindex="-1"></a>  <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment), <span class="at">start =</span> start)</span>
+<span id="cb48-5"><a href="#cb48-5" tabindex="-1"></a>m_ref <span class="ot">&lt;-</span> <span class="fu">fit_free</span>(); v_ref <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_ref, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb48-6"><a href="#cb48-6" tabindex="-1"></a>is_var <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">&quot;^variance&quot;</span>, v_ref<span class="sc">$</span>parameter)</span>
+<span id="cb48-7"><a href="#cb48-7" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
+<span id="cb48-8"><a href="#cb48-8" tabindex="-1"></a>starts <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="cf">function</span>(i) {</span>
+<span id="cb48-9"><a href="#cb48-9" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(is_var, v_ref<span class="sc">$</span>estimate <span class="sc">*</span> <span class="fu">exp</span>(<span class="fu">runif</span>(<span class="fu">nrow</span>(v_ref), <span class="fu">log</span>(<span class="fl">0.1</span>), <span class="fu">log</span>(<span class="dv">10</span>))), <span class="dv">0</span>)</span>
+<span id="cb48-10"><a href="#cb48-10" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">fit_free</span>(<span class="at">start =</span> <span class="fu">list</span>(<span class="at">genotype =</span> st[v_ref<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>], <span class="at">error =</span> st[v_ref<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;error&quot;</span>]))</span>
+<span id="cb48-11"><a href="#cb48-11" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">loglik =</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="at">largest_relative_difference =</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">pn_get</span>(m, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate <span class="sc">-</span> v_ref<span class="sc">$</span>estimate) <span class="sc">/</span> <span class="fu">abs</span>(v_ref<span class="sc">$</span>estimate)),</span>
+<span id="cb48-12"><a href="#cb48-12" tabindex="-1"></a>    <span class="at">converged =</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>converged)</span>
+<span id="cb48-13"><a href="#cb48-13" tabindex="-1"></a>}))</span>
+<span id="cb48-14"><a href="#cb48-14" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">start =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM&#39;s own&quot;</span>, <span class="fu">paste</span>(<span class="st">&quot;random&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>)), <span class="at">loglik =</span> <span class="fu">sprintf</span>(<span class="st">&quot;%.3f&quot;</span>, <span class="fu">c</span>(<span class="fu">pn_get</span>(m_ref, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, starts[, <span class="dv">1</span>])),</span>
+<span id="cb48-15"><a href="#cb48-15" tabindex="-1"></a>           <span class="at">largest_relative_difference =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="dv">0</span>, starts[, <span class="dv">2</span>]), <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;           start     loglik largest_relative_difference
+#&gt; 1 pnuraMM&#39;s own -12630.395                  0.00000000
+#&gt; 2      random 1 -12630.395                  0.00003400
+#&gt; 3      random 2 -12630.395                  0.00000035
+#&gt; 4      random 3 -12630.395                  0.00000460
+#&gt; 5      random 4 -12630.395                  0.00000023
+#&gt; 6      random 5 -12630.395                  0.00000027
+#&gt; 7      random 6 -12630.395                  0.00000026
+#&gt; 8      random 7 -12630.395                  0.00000023
+#&gt; 9      random 8 -12630.395                  0.00000022</code></pre>
+<div class="readit">
+<p>Every start reaches the same log-likelihood and the same estimates
+(relative differences of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math>
+or less). Without a start, pnuraMM begins with a few EM rounds, which
+move steadily towards the maximum from anywhere, and then takes the fast
+average-information steps; when every start is given, as here, the EM
+rounds are skipped and the steps (halved or damped when a full step
+would lose likelihood) still reach the same point. A fit that has not
+converged is restarted from other points before it is reported
+(<code>pnuramm.restarts</code>). For hard models (many parameters, weak
+information) the check is the same: refit with <code>start =</code> from
+another point and compare.</p>
+</div>
+</div>
+<div id="how-often-does-a-genome-scan-find-a-real-gene" class="section level2">
+<h2>How often does a genome scan find a real gene?</h2>
+<p>The same polygenic background on the drought markers, now with one
+real gene added at a random marker, explaining 15% or 30% of the
+variance. A gene counts as found when its marker passes the Bonferroni
+threshold:</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a>Mok <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">colMeans</span>(Md) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">&gt;</span> <span class="fl">0.2</span> <span class="sc">&amp;</span> <span class="fu">colMeans</span>(Md) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">&lt;</span> <span class="fl">0.8</span>)    <span class="co"># markers with a common allele</span></span>
+<span id="cb50-2"><a href="#cb50-2" tabindex="-1"></a>power <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="fl">0.15</span>, <span class="fl">0.30</span>), <span class="cf">function</span>(share) <span class="fu">mean</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="cf">function</span>(s) {</span>
+<span id="cb50-3"><a href="#cb50-3" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">9500</span> <span class="sc">+</span> s); j <span class="ot">&lt;-</span> <span class="fu">sample</span>(Mok, <span class="dv">1</span>)</span>
+<span id="cb50-4"><a href="#cb50-4" tabindex="-1"></a>  q <span class="ot">&lt;-</span> (Md[, j] <span class="sc">-</span> <span class="fu">mean</span>(Md[, j])) <span class="sc">/</span> <span class="fu">sd</span>(Md[, j]) <span class="sc">*</span> <span class="fu">sqrt</span>(share)</span>
+<span id="cb50-5"><a href="#cb50-5" tabindex="-1"></a>  sd_ <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Md)), <span class="at">y =</span> <span class="fu">drop</span>(Ld <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md))) <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fl">0.5</span>) <span class="sc">+</span> q <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Md), <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fl">0.5</span> <span class="sc">-</span> share)))</span>
+<span id="cb50-6"><a href="#cb50-6" tabindex="-1"></a>  sc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">pn_gwas</span>(<span class="fu">pn_gs</span>(sd_, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Md), <span class="at">markers =</span> Md))</span>
+<span id="cb50-7"><a href="#cb50-7" tabindex="-1"></a>  sc<span class="sc">$</span>p_value[sc<span class="sc">$</span>marker <span class="sc">==</span> <span class="fu">colnames</span>(Md)[j]] <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">is.finite</span>(sc<span class="sc">$</span>p_value))</span>
+<span id="cb50-8"><a href="#cb50-8" tabindex="-1"></a>})))</span>
+<span id="cb50-9"><a href="#cb50-9" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">share_of_variance =</span> <span class="fu">c</span>(<span class="st">&quot;15%&quot;</span>, <span class="st">&quot;30%&quot;</span>), <span class="at">lines =</span> <span class="fu">nrow</span>(Md), <span class="at">scans =</span> <span class="dv">30</span>, <span class="at">found =</span> power)</span></code></pre></div>
+<pre><code>#&gt;   share_of_variance lines scans  found
+#&gt; 1               15%   198    30 0.2333
+#&gt; 2               30%   198    30 0.8000</code></pre>
+<div class="readit">
+<p>With 198 lines, a gene explaining 15% of the variance passes the
+strict Bonferroni threshold in 23% of scans, one explaining 30% in 80%.
+This is the price of avoiding false hits (previous section): detection
+needs large genes or many lines. Use these numbers to plan, and
+<code>pn_gwas(method = &quot;farmcpu&quot;)</code> or <code>&quot;blink&quot;</code>
+(multi-locus scans) when several genes act together (manual <em>GWAS and
+haplotypes</em>).</p>
+</div>
+</div>
+</div>
+<div id="part-7.-the-same-answer-whatever-the-route" class="section level1">
+<h1>Part 7. The same answer, whatever the route</h1>
+<p>A result should not depend on how it was computed. Four kinds of
+model are fitted three ways: by the dense reference engine, by the
+sparse engine, and with the rows of the data shuffled (engine chosen
+automatically). The table gives the differences in REML log-likelihood
+from the dense fit, and the largest relative difference of any variance
+parameter between the two engines:</p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a>Kr <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Md) <span class="sc">+</span> <span class="fu">diag</span>(<span class="fl">0.01</span>, <span class="fu">nrow</span>(Md))</span>
+<span id="cb52-2"><a href="#cb52-2" tabindex="-1"></a>e1r <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span> <span class="sc">&amp;</span> genotype <span class="sc">%in%</span> <span class="fu">rownames</span>(Kr)))</span>
+<span id="cb52-3"><a href="#cb52-3" tabindex="-1"></a>d3r <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>)))</span>
+<span id="cb52-4"><a href="#cb52-4" tabindex="-1"></a><span class="cf">for</span> (dd <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;e1r&quot;</span>, <span class="st">&quot;d3r&quot;</span>)) { z <span class="ot">&lt;-</span> <span class="fu">get</span>(dd); <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;environment&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;genotype&quot;</span>)) z[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(z[[v]]); <span class="fu">assign</span>(dd, z) }</span>
+<span id="cb52-5"><a href="#cb52-5" tabindex="-1"></a>routes <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb52-6"><a href="#cb52-6" tabindex="-1"></a>  <span class="st">&quot;genotypes and incomplete blocks&quot;</span> <span class="ot">=</span> <span class="cf">function</span>(d, eng) <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb52-7"><a href="#cb52-7" tabindex="-1"></a>    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))), <span class="at">engine =</span> eng),</span>
+<span id="cb52-8"><a href="#cb52-8" tabindex="-1"></a>  <span class="st">&quot;field model (AR1 x AR1)&quot;</span> <span class="ot">=</span> <span class="cf">function</span>(d, eng) <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb52-9"><a href="#cb52-9" tabindex="-1"></a>    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)), <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col), <span class="at">engine =</span> eng),</span>
+<span id="cb52-10"><a href="#cb52-10" tabindex="-1"></a>  <span class="st">&quot;genomic relationship matrix&quot;</span> <span class="ot">=</span> <span class="cf">function</span>(d, eng) <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb52-11"><a href="#cb52-11" tabindex="-1"></a>    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> Kr)), <span class="at">engine =</span> eng),</span>
+<span id="cb52-12"><a href="#cb52-12" tabindex="-1"></a>  <span class="st">&quot;three trials, free genetic covariance&quot;</span> <span class="ot">=</span> <span class="cf">function</span>(d, eng) <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb52-13"><a href="#cb52-13" tabindex="-1"></a>    <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment), <span class="at">engine =</span> eng))</span>
+<span id="cb52-14"><a href="#cb52-14" tabindex="-1"></a>rob <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(routes), <span class="cf">function</span>(n) {</span>
+<span id="cb52-15"><a href="#cb52-15" tabindex="-1"></a>  dd <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">grepl</span>(<span class="st">&quot;three&quot;</span>, n)) d3r <span class="cf">else</span> e1r; f <span class="ot">&lt;-</span> routes[[n]]</span>
+<span id="cb52-16"><a href="#cb52-16" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">f</span>(dd, <span class="st">&quot;dense&quot;</span>); b <span class="ot">&lt;-</span> <span class="fu">f</span>(dd, <span class="st">&quot;sparse&quot;</span>); <span class="fu">set.seed</span>(<span class="dv">1</span>); s <span class="ot">&lt;-</span> <span class="fu">f</span>(dd[<span class="fu">sample</span>(<span class="fu">nrow</span>(dd)), ], <span class="st">&quot;auto&quot;</span>)</span>
+<span id="cb52-17"><a href="#cb52-17" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> n, <span class="at">loglik =</span> <span class="fu">round</span>(<span class="fu">pn_get</span>(a, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="dv">3</span>),</span>
+<span id="cb52-18"><a href="#cb52-18" tabindex="-1"></a>             <span class="at">sparse_minus_dense =</span> <span class="fu">signif</span>(<span class="fu">pn_get</span>(b, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik <span class="sc">-</span> <span class="fu">pn_get</span>(a, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="dv">2</span>),</span>
+<span id="cb52-19"><a href="#cb52-19" tabindex="-1"></a>             <span class="at">shuffled_minus_dense =</span> <span class="fu">signif</span>(<span class="fu">pn_get</span>(s, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik <span class="sc">-</span> <span class="fu">pn_get</span>(a, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="dv">2</span>),</span>
+<span id="cb52-20"><a href="#cb52-20" tabindex="-1"></a>             <span class="at">largest_variance_difference =</span> <span class="fu">signif</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">pn_get</span>(b, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate <span class="sc">-</span> <span class="fu">pn_get</span>(a, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate) <span class="sc">/</span></span>
+<span id="cb52-21"><a href="#cb52-21" tabindex="-1"></a>                                                      <span class="fu">pmax</span>(<span class="fu">abs</span>(<span class="fu">pn_get</span>(a, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate), <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>)), <span class="dv">2</span>))</span>
+<span id="cb52-22"><a href="#cb52-22" tabindex="-1"></a>}))</span>
+<span id="cb52-23"><a href="#cb52-23" tabindex="-1"></a>rob</span></code></pre></div>
+<pre><code>#&gt;                                   model loglik sparse_minus_dense shuffled_minus_dense
+#&gt; 1       genotypes and incomplete blocks  -3084     0.000000000056              6.4e-12
+#&gt; 2               field model (AR1 x AR1)  -3078     0.000000005000              9.1e-13
+#&gt; 3           genomic relationship matrix  -3125     0.000000000900              1.2e-11
+#&gt; 4 three trials, free genetic covariance  -9388    -0.000000000260             -2.5e-10
+#&gt;   largest_variance_difference
+#&gt; 1                     1.7e-14
+#&gt; 2                     1.8e-11
+#&gt; 3                     1.8e-06
+#&gt; 4                     3.6e-13</code></pre>
+<div class="readit">
+<p>The engines agree to the last digits that matter (differences of
+order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>
+or smaller in the log-likelihood, and relative differences of variance
+parameters far below rounding), and the order of the rows plays no role.
+This is the rule behind every engine in pnuraMM: a fast engine is
+accepted only where it reproduces the dense reference, and the test
+suite checks it model class by model class. (The genomic model uses the
+198 genotypes with markers.)</p>
+</div>
+<p>The number of threads does not change a result either. The same model
+fitted in two fresh R sessions, one with one thread and one with four
+(<code>PNURAMM_THREADS</code>, read when pnuraMM’s compiled code first
+runs):</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a>code <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&#39;suppressMessages(library(pnuraMM))&#39;</span>,</span>
+<span id="cb54-2"><a href="#cb54-2" tabindex="-1"></a>  <span class="st">&#39;d &lt;- droplevels(subset(pn_example(&quot;drought&quot;), environment %in% c(&quot;Env1&quot;, &quot;Env3&quot;, &quot;Env6&quot;)))&#39;</span>,</span>
+<span id="cb54-3"><a href="#cb54-3" tabindex="-1"></a>  <span class="st">&#39;for (v in c(&quot;environment&quot;, &quot;rep&quot;, &quot;genotype&quot;)) d[[v]] &lt;- factor(d[[v]])&#39;</span>,</span>
+<span id="cb54-4"><a href="#cb54-4" tabindex="-1"></a>  <span class="st">&#39;m &lt;- pnura(data = d, trait = yield, fixed = list(environment, cross(environment, rep)), engine = &quot;sparse&quot;,&#39;</span>,</span>
+<span id="cb54-5"><a href="#cb54-5" tabindex="-1"></a>  <span class="st">&#39;  random = list(genotype = effect(genotype, across = environment, pattern = &quot;free&quot;)), error = units(by = environment))&#39;</span>,</span>
+<span id="cb54-6"><a href="#cb54-6" tabindex="-1"></a>  <span class="st">&#39;saveRDS(list(ll = pn_get(m, &quot;fit&quot;)$loglik, v = pn_get(m, &quot;varcomp&quot;)$estimate, b = pn_get(m, &quot;blup&quot;, term = &quot;genotype&quot;)$value), commandArgs(TRUE)[1])&#39;</span>)</span>
+<span id="cb54-7"><a href="#cb54-7" tabindex="-1"></a>script <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.R&quot;</span>); <span class="fu">writeLines</span>(code, script)</span>
+<span id="cb54-8"><a href="#cb54-8" tabindex="-1"></a>in_session <span class="ot">&lt;-</span> <span class="cf">function</span>(threads) {</span>
+<span id="cb54-9"><a href="#cb54-9" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.rds&quot;</span>)</span>
+<span id="cb54-10"><a href="#cb54-10" tabindex="-1"></a>  <span class="fu">system2</span>(<span class="fu">file.path</span>(<span class="fu">R.home</span>(<span class="st">&quot;bin&quot;</span>), <span class="st">&quot;Rscript&quot;</span>), <span class="fu">c</span>(script, out), <span class="at">env =</span> <span class="fu">paste0</span>(<span class="st">&quot;PNURAMM_THREADS=&quot;</span>, threads), <span class="at">stdout =</span> <span class="cn">FALSE</span>, <span class="at">stderr =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb54-11"><a href="#cb54-11" tabindex="-1"></a>  <span class="fu">readRDS</span>(out)</span>
+<span id="cb54-12"><a href="#cb54-12" tabindex="-1"></a>}</span>
+<span id="cb54-13"><a href="#cb54-13" tabindex="-1"></a>t1 <span class="ot">&lt;-</span> <span class="fu">in_session</span>(<span class="dv">1</span>); t4 <span class="ot">&lt;-</span> <span class="fu">in_session</span>(<span class="dv">4</span>)</span>
+<span id="cb54-14"><a href="#cb54-14" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;REML log-likelihood&quot;</span>, <span class="st">&quot;largest relative difference of a variance parameter&quot;</span>, <span class="st">&quot;largest difference of a BLUP (kg/ha)&quot;</span>),</span>
+<span id="cb54-15"><a href="#cb54-15" tabindex="-1"></a>           <span class="at">one_thread =</span> <span class="fu">c</span>(t1<span class="sc">$</span>ll, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">four_threads_minus_one =</span> <span class="fu">c</span>(t4<span class="sc">$</span>ll <span class="sc">-</span> t1<span class="sc">$</span>ll, <span class="fu">max</span>(<span class="fu">abs</span>(t4<span class="sc">$</span>v <span class="sc">-</span> t1<span class="sc">$</span>v) <span class="sc">/</span> <span class="fu">abs</span>(t1<span class="sc">$</span>v)), <span class="fu">max</span>(<span class="fu">abs</span>(t4<span class="sc">$</span>b <span class="sc">-</span> t1<span class="sc">$</span>b))))</span></code></pre></div>
+<pre><code>#&gt;                                              quantity one_thread four_threads_minus_one
+#&gt; 1                                 REML log-likelihood      -9388                      0
+#&gt; 2 largest relative difference of a variance parameter          0                      0
+#&gt; 3                largest difference of a BLUP (kg/ha)          0                      0</code></pre>
+<div class="readit">
+<p>Each thread works on its own columns in the order a single thread
+would, so the answer is the same on a laptop and on a server
+(differences, if any, are of rounding size).</p>
+</div>
+</div>
+<div id="part-8.-limits" class="section level1">
+<h1>Part 8. Limits</h1>
+<p>pnuraMM tells you when a model is beyond what this version can fit,
+and what to do instead. The main limits:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">Limit in this version</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Ordered scores (<code>type = &quot;ordinal&quot;</code>)</td>
+<td align="left">dense: records x cuts up to 6,000; slow above ~1,000
+records</td>
+<td align="left">fit environments separately, or collapse classes</td>
+</tr>
+<tr class="even">
+<td align="left">Matern fields, competition between neighbours</td>
+<td align="left">dense engine: a few thousand plots</td>
+<td align="left">AR1 x AR1 (<code>field(row, col)</code>) runs on the
+fast engine</td>
+</tr>
+<tr class="odd">
+<td align="left">A full relationship matrix (<code>kin =</code>)</td>
+<td align="left">5,000 individuals on the fast engine</td>
+<td align="left">give <code>markers =</code> or <code>pedigree =</code>
+instead</td>
+</tr>
+<tr class="even">
+<td align="left">Very large spatial single trials</td>
+<td align="left">memory grows fast above ~10,000 plots</td>
+<td align="left">split by replicate blocks, or the iterative engine</td>
+</tr>
+<tr class="odd">
+<td align="left">Heritability, F tests</td>
+<td align="left">normal traits; latent-scale heritability for binary and
+count traits</td>
+<td align="left">intervals and LRTs for the others</td>
+</tr>
+</tbody>
+</table>
+<p><code>pnura(..., fit = FALSE)</code> always checks and describes a
+model, whatever its size.</p>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 44 checks passed.</strong></p>
+<ul>
+<li>115 test files with 2422 expectations</li>
+<li>variance estimates agree with lme4, nlme and sommer within 0.1%</li>
+<li>REML log-likelihoods agree with lme4 and nlme within 0.01</li>
+<li>pnuraMM was faster on every problem of the benchmark both packages
+fitted</li>
+<li>every benchmark problem fits in under two minutes</li>
+<li>REML variance estimates are unbiased over 100 simulated trials</li>
+<li>profile intervals cover the true genetic variance in 95% of
+trials</li>
+<li>the likelihood-ratio test of a zero variance does not reject too
+often</li>
+<li>the Kenward-Roger F test holds its level</li>
+<li>heritability estimates are close to the truth on average</li>
+<li>the reported standard error of a heritability is close to the spread
+of the estimates</li>
+<li>random genotype effects are closer to the true values than fixed
+ones, with and without lost plots</li>
+<li>BLUPs are on the scale of the truth (slope near 1)</li>
+<li>the genetic variance stays unbiased when 40% of plots are lost at
+random</li>
+<li>genetic correlations are estimated without clear bias</li>
+<li>profile intervals of the genetic correlation cover the truth in 95%
+of trials</li>
+<li>the true rank (2) is chosen in most simulated series</li>
+<li>the factor-analytic model recovers the pattern of genetic
+correlations between environments</li>
+<li>the factor-analytic model predicts untested combinations better than
+one common correlation in every series</li>
+<li>the gap between reported and realised reliability of untested
+combinations shrinks with more genotypes</li>
+<li>markers on the lines themselves predict them better than the
+pedigree</li>
+<li>genome scans of polygenic traits are not inflated</li>
+<li>standard errors of genotype means match their actual error within
+5%</li>
+<li>intervals of genotype means cover the truth in 94.5% of cases</li>
+<li>reported reliabilities match the realised squared correlation with
+the truth</li>
+<li>AR1 x AR1 errors are recognised in most simulated trials</li>
+<li>trials without a field pattern get the independent model in most
+cases</li>
+<li>the field model recovers the simulated correlations and
+variances</li>
+<li>the field model predicts the true genetic values better on fields
+with AR1 errors</li>
+<li>each model’s reported reliability matches its realised squared
+accuracy</li>
+<li>with 20 plants per plot both approximations are close to the true
+variance</li>
+<li>with binary records Laplace is closer to the truth than PQL</li>
+<li>the reliability reported for untested lines matches the realised
+accuracy</li>
+<li>the genomic heritability is estimated without material bias</li>
+<li>the reported standard error of the genomic heritability is close to
+the spread of the estimates</li>
+<li>trial BLUPs are not inflated (slope of truth on prediction near
+1)</li>
+<li>genomic predictions of untested lines are not inflated</li>
+<li>fits started from eight random points reach the same maximum</li>
+<li>a larger gene is found more often</li>
+<li>a gene explaining 30% of the variance is found in at least half of
+the scans</li>
+<li>the sparse engine reaches the dense engine’s log-likelihood in every
+model</li>
+<li>shuffling the rows of the data changes no log-likelihood</li>
+<li>the two engines give the same variance parameters</li>
+<li>one and four threads give the same fit</li>
+</ul>
+</div>
+</div>
+
+<p><a href="../pdf/pnuraMM_evidence.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

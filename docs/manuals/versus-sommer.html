@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>pnuraMM and sommer, side by side - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAt
+MTIgNTQyIDYyNCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48ZGVm
+cz48bGluZWFyR3JhZGllbnQgaWQ9InBubS1yaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHky
+PSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwRjhGODIiLz48c3RvcCBvZmZz
+ZXQ9IjEiIHN0b3AtY29sb3I9IiM1QjM1OTYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJH
+cmFkaWVudCBpZD0icG5tLWxlYWZMIiB4MT0iMSIgeTE9IjEiIHgyPSIwIiB5Mj0iMCI+PHN0
+b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNEEyQTg1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBz
+dG9wLWNvbG9yPSIjOEE1Q0QwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQg
+aWQ9InBubS1sZWFmUiIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNl
+dD0iMCIgc3RvcC1jb2xvcj0iIzBCNzU2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xv
+cj0iIzJCQzJCMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwbm0t
+c3RlbSIgeDE9IjAiIHkxPSIxIiB4Mj0iMCIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3Rv
+cC1jb2xvcj0iIzFGMjMyOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJFNEY0
+OSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwb2x5Z29uIHBvaW50cz0iMjU5LDEwIDUw
+OCwxNTQgNTA4LDQ0NiAyNTksNTkwIDEwLDQ0NiAxMCwxNTQiIGZpbGw9IiNGRkZGRkYiIHN0
+cm9rZT0idXJsKCNwbm0tcmltKSIgc3Ryb2tlLXdpZHRoPSI0MCIgc3Ryb2tlLWxpbmVqb2lu
+PSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAzMTgpIHNjYWxlKDEuOCkg
+dHJhbnNsYXRlKC0yNjUgLTIxNSkiPjxwYXRoIGQ9Ik0xOTYgMzAwIFEyNTkgMjg4IDMzNCAz
+MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFGMjMyOCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJv
+a2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTkgMzAwKSBz
+Y2FsZSgwLjg2KSB0cmFuc2xhdGUoLTI1OSAtMzAwKSI+PHBhdGggZD0iTTI1MyAzMDEgQzI1
+MiAyNzAgMjU0IDIzOCAyNjIgMjA1IEMyNjYgMTkwIDI3MCAxODAgMjczIDE3MiBMMjc3IDE3
+NCBDMjc0IDE4MyAyNzEgMTkzIDI2OCAyMDcgQzI2MiAyNDAgMjYyIDI3MSAyNjUgMzAxIFoi
+IGZpbGw9InVybCgjcG5tLXN0ZW0pIi8+PHBhdGggZD0iTTI1OCAyMzYgQzIzOCAyMzggMjIy
+IDIyNiAyMDYgMjA0IEMxOTAgMTgyIDE3MCAxNjYgMTQwIDE2OCBDMTU4IDE4NiAxNjggMjEy
+IDE4NiAyMzIgQzIwNiAyNTIgMjM0IDI1MiAyNTggMjQyIFoiIGZpbGw9InVybCgjcG5tLWxl
+YWZMKSIvPjxwYXRoIGQ9Ik0yNTYgMjM5IEMyMjYgMjM2IDIwMCAyMTIgMTYwIDE3NiIgZmls
+bD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tl
+LXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNjggMTk2
+IEMyOTAgMTk2IDMwNCAxNzYgMzE4IDE0OCBDMzMyIDEyMCAzNTIgOTggMzkyIDk4IEMzNzAg
+MTIwIDM2MiAxNTIgMzQ0IDE3OCBDMzI0IDIwNiAyOTYgMjEyIDI2OCAyMDQgWiIgZmlsbD0i
+dXJsKCNwbm0tbGVhZlIpIi8+PHBhdGggZD0iTTI3MCAyMDAgQzMwNiAxOTIgMzMyIDE1MCAz
+NzYgMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIw
+LjQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwv
+Zz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dF
+QUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJB
+QkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG81WmpjMU5tVTJNQzB4TXpVMkxUUTBabVl0T0dZ
+eE1pMDNOVGcxWVRneVpHVTBPRElBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFn
+QUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldS
+alltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZ
+ekp6YVBGYmNxU2tnS0kzN2k2UkQ3RHZUN0lBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYlds
+dFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG81TldZMU56UTFN
+aTAwTmpRMExUUmxOek10T1RZelpDMDBNRFJpTlRCak1XVmtNV05zY21Wc1lYUnBiMjV6YUds
+d2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRt
+M0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9LMitjZjA5Mmg2SWRNZTFub3Fy
+M0ZnQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmth
+bkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldK
+bVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnph
+RmdnNURyNjNWazk0Yyt4c3l2UUxNdWx0anlqdWJTWTNzSlpoa0xEYUFFVTF4Q2tabUZqZEds
+dmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxk
+R1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1
+cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWda
+bWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVha
+bElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXVi
+WE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1O
+c2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpN
+bkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU9WcUpFZ1RmNVUwcnpkR2FUZ0pnSThBQUFD
+QVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJ
+TWlramMwT29JcmhKUWhZZkNwcVpLRXczMHNSYTZXam0wL2x0dU93NWhLa1pHNWhiV1Z1YW5W
+dFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUWRIWm14bGJtZDBh
+QmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dF
+dVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxl
+RTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPamxtTnpVMlpUWXdMVEV6TlRZ
+dE5EUm1aaTA0WmpFeUxUYzFPRFZoT0RKa1pUUTRNaTlqTW5CaExuTnBaMjVoZEhWeVpXcHBi
+bk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakJtWW1aak9XVTRMVE5oTVRrdE5ESTBaQzA0TkRs
+aUxURXdOV0kwWVRCbE5UTTFNbkpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRM
+WE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdW
+dWRDNTJNMlJvWVhOb1dDRGtPdnJkV1QzaHo3R3pLOUFzeTZXMlBLTzV0Smpld2xtR1FzTm9B
+UlRYRUtKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5C
+aExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZzZMeng1RWlWV2VzWENWYlB5M3lyQlRTNlgvTzg3
+T2JsYUk0a2FWeFZPRENpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEds
+dmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnd2N3Nlh2NXBWYXB4dzltNnlValVx
+a0pXU0xka3JuUUwrK0tVMlQ5czlFSjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1
+aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxj
+bk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURp
+YmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dn
+Z0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtq
+T1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVB
+eE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRB
+ZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZC
+QW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4
+aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlB
+d0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNk
+a2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWRE
+d0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdF
+Qi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdD
+Z1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4v
+YUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0Zx
+dzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZr
+Tm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBUFpZUVBQeGI5TDJ5VmdGc2F6ODdDclVwdmdNV2V0SXFwVVVCSUtCN2dORys3TkxZ
+T203TkF0ZHc3R1NvMEkva2xMTGdySTBqWkdnSTE1S2RZT2hZMHozWFRZPTwvYzJwYTptYW5p
+ZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" rel="icon" type="image/svg+xml">
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand .pn-mark { height: 28px; width: auto; flex: none; }
+.pn-brand b:first-of-type { color: var(--purple); } .pn-brand b:last-of-type { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><svg class="pn-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 542 624" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="pnm-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F8F82"></stop><stop offset="1" stop-color="#5B3596"></stop></linearGradient><linearGradient id="pnm-leafL" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4A2A85"></stop><stop offset="1" stop-color="#8A5CD0"></stop></linearGradient><linearGradient id="pnm-leafR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0B7569"></stop><stop offset="1" stop-color="#2BC2B0"></stop></linearGradient><linearGradient id="pnm-stem" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1F2328"></stop><stop offset="1" stop-color="#2E4F49"></stop></linearGradient></defs><polygon points="259,10 508,154 508,446 259,590 10,446 10,154" fill="#FFFFFF" stroke="url(#pnm-rim)" stroke-width="40" stroke-linejoin="round"></polygon><g transform="translate(256 318) scale(1.8) translate(-265 -215)"><path d="M196 300 Q259 288 334 300" fill="none" stroke="#1F2328" stroke-width="5" stroke-linecap="round" /><g transform="translate(259 300) scale(0.86) translate(-259 -300)"><path d="M253 301 C252 270 254 238 262 205 C266 190 270 180 273 172 L277 174 C274 183 271 193 268 207 C262 240 262 271 265 301 Z" fill="url(#pnm-stem)" /><path d="M258 236 C238 238 222 226 206 204 C190 182 170 166 140 168 C158 186 168 212 186 232 C206 252 234 252 258 242 Z" fill="url(#pnm-leafL)" /><path d="M256 239 C226 236 200 212 160 176" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" /><path d="M268 196 C290 196 304 176 318 148 C332 120 352 98 392 98 C370 120 362 152 344 178 C324 206 296 212 268 204 Z" fill="url(#pnm-leafR)" /><path d="M270 200 C306 192 332 150 376 108" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" /></g></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5Zjc1NmU2MC0xMzU2LTQ0ZmYtOGYxMi03NTg1YTgyZGU0ODIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPFbcqSkgKI37i6RD7DvT7IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NWY1NzQ1Mi00NjQ0LTRlNzMtOTYzZC00MDRiNTBjMWVkMWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoK2+cf092h6IdMe1noqr3FgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5Dr63Vk94c+xsyvQLMultjyjubSY3sJZhkLDaAEU1xCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOVqJEgTf5U0rzdGaTgJgI8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMikjc0OoIrhJQhYfCpqZKEw30sRa6Wjm0/ltuOw5hKkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQdHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlmNzU2ZTYwLTEzNTYtNDRmZi04ZjEyLTc1ODVhODJkZTQ4Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBmYmZjOWU4LTNhMTktNDI0ZC04NDliLTEwNWI0YTBlNTM1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDkOvrdWT3hz7GzK9Asy6W2PKO5tJjewlmGQsNoARTXEKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6Lzx5EiVWesXCVbPy3yrBTS6X/O87OblaI4kaVxVODCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwcw6Xv5pVapxw9m6yUjUqkJWSLdkrnQL++KU2T9s9EJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPPxb9L2yVgFsaz87CrUpvgMWetIqpUUBIKB7gNG+7NLYOm7NAtdw7GSo0I/klLLgrI0jZGgI15KdYOhY0z3XTY=</c2pa:manifest></metadata></svg><span><b>pnura</b><b>MM</b></span></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">pnuraMM and sommer, side by side</h1>
+<h3 class="subtitle">The same analyses with both packages: the code and
+the estimates</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#part-1.-a-trial-with-incomplete-blocks" id="toc-part-1.-a-trial-with-incomplete-blocks">Part 1. A trial with
+incomplete blocks</a></li>
+<li><a href="#part-2.-four-environments-every-genetic-covariance-free" id="toc-part-2.-four-environments-every-genetic-covariance-free">Part 2.
+Four environments, every genetic covariance free</a></li>
+<li><a href="#part-3.-genomic-blup-with-a-relationship-matrix" id="toc-part-3.-genomic-blup-with-a-relationship-matrix">Part 3. Genomic
+BLUP with a relationship matrix</a></li>
+<li><a href="#part-4.-separate-genetic-variances" id="toc-part-4.-separate-genetic-variances">Part 4. Separate genetic
+variances</a></li>
+<li><a href="#part-5.-a-main-effect-plus-g-x-e" id="toc-part-5.-a-main-effect-plus-g-x-e">Part 5. A main effect plus G x
+E</a></li>
+<li><a href="#part-6.-a-block-variance-in-each-environment" id="toc-part-6.-a-block-variance-in-each-environment">Part 6. A block
+variance in each environment</a></li>
+<li><a href="#part-7.-random-regression-a-growth-curve-for-every-line" id="toc-part-7.-random-regression-a-growth-curve-for-every-line">Part 7.
+Random regression: a growth curve for every line</a></li>
+<li><a href="#part-8.-two-traits-together" id="toc-part-8.-two-traits-together">Part 8. Two traits
+together</a></li>
+<li><a href="#part-9.-genomic-g-x-e-free-covariances-with-a-relationship-matrix" id="toc-part-9.-genomic-g-x-e-free-covariances-with-a-relationship-matrix">Part
+9. Genomic G x E: free covariances with a relationship matrix</a></li>
+<li><a href="#part-10.-relationship-matrices-a.mat-and-d.mat" id="toc-part-10.-relationship-matrices-a.mat-and-d.mat">Part 10.
+Relationship matrices: A.mat() and D.mat()</a></li>
+<li><a href="#part-11.-a-heritability-and-its-standard-error-vcdelta" id="toc-part-11.-a-heritability-and-its-standard-error-vcdelta">Part 11.
+A heritability and its standard error: vcDelta()</a></li>
+<li><a href="#part-12.-three-habits-to-change-when-moving-from-sommer" id="toc-part-12.-three-habits-to-change-when-moving-from-sommer">Part
+12. Three habits to change when moving from sommer</a></li>
+<li><a href="#part-13.-f-tests-with-kenward-roger-degrees-of-freedom-wald_mmes" id="toc-part-13.-f-tests-with-kenward-roger-degrees-of-freedom-wald_mmes">Part
+13. F tests with Kenward-Roger degrees of freedom: wald_mmes()</a></li>
+<li><a href="#part-14.-errors-correlated-along-rows-and-columns-ar1m" id="toc-part-14.-errors-correlated-along-rows-and-columns-ar1m">Part 14.
+Errors correlated along rows and columns: ar1m()</a></li>
+<li><a href="#part-15.-repeated-measures-with-ar1-errors" id="toc-part-15.-repeated-measures-with-ar1-errors">Part 15. Repeated
+measures with AR1 errors</a></li>
+<li><a href="#part-16.-factor-analytic-models-fam" id="toc-part-16.-factor-analytic-models-fam">Part 16. Factor-analytic
+models: fam()</a></li>
+<li><a href="#part-17.-counts-out-of-a-total-binm" id="toc-part-17.-counts-out-of-a-total-binm">Part 17. Counts out of a
+total: binm()</a></li>
+<li><a href="#part-18.-antedependence-antem" id="toc-part-18.-antedependence-antem">Part 18. Antedependence:
+antem()</a></li>
+<li><a href="#part-19.-counts-poisson-and-negative-binomial" id="toc-part-19.-counts-poisson-and-negative-binomial">Part 19. Counts:
+Poisson and negative binomial</a></li>
+<li><a href="#part-20.-genome-scans-gwas" id="toc-part-20.-genome-scans-gwas">Part 20. Genome scans:
+GWAS()</a></li>
+<li><a href="#part-21.-time" id="toc-part-21.-time">Part 21.
+Time</a></li>
+<li><a href="#part-22.-what-pnuramm-adds" id="toc-part-22.-what-pnuramm-adds">Part 22. What pnuraMM adds</a></li>
+<li><a href="#part-23.-writing-what-you-know-in-pnuramm" id="toc-part-23.-writing-what-you-know-in-pnuramm">Part 23. Writing what
+you know in pnuraMM</a></li>
+<li><a href="#part-24.-exercises" id="toc-part-24.-exercises">Part 24.
+Exercises</a>
+<ul>
+<li><a href="#solutions" id="toc-solutions">Solutions</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>Do pnuraMM and sommer give the same answers on the same model?</li>
+<li>How do I write a model I know from sommer in pnuraMM?</li>
+<li>Which models does each package fit that the other does not?</li>
+<li>Are the relationship matrices, heritabilities, F tests, field and
+repeated-measures models, factor-analytic and binomial models the
+same?</li>
+</ul>
+</div>
+<p>sommer is an open-source R package for mixed models in plant
+breeding. On models both packages fit, REML should give the same
+estimates; this manual fits each model with both, on the same data, and
+puts the numbers side by side. The comparisons are re-run and checked
+every time the manual is built (versions at the end).</p>
+<div id="part-1.-a-trial-with-incomplete-blocks" class="section level1">
+<h1>Part 1. A trial with incomplete blocks</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(yield))</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>e1<span class="sc">$</span>rep_block <span class="ot">&lt;-</span> <span class="fu">paste</span>(e1<span class="sc">$</span>rep, e1<span class="sc">$</span>block)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>e1f <span class="ot">&lt;-</span> <span class="fu">transform</span>(e1, <span class="at">rep =</span> <span class="fu">factor</span>(rep), <span class="at">genotype =</span> <span class="fu">factor</span>(genotype), <span class="at">rep_block =</span> <span class="fu">factor</span>(rep_block))</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>           <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(rep_block)))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> rep_block, <span class="at">data =</span> e1f)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>vs <span class="ot">&lt;-</span> <span class="fu">summary</span>(s)<span class="sc">$</span>varcomp</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genotype variance&quot;</span>, <span class="st">&quot;block variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> vs<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;           parameter pnuraMM sommer
+#&gt; 1 genotype variance  431861 431849
+#&gt; 2    block variance   28499  28493
+#&gt; 3    error variance  193255 193260</code></pre>
+</div>
+<div id="part-2.-four-environments-every-genetic-covariance-free" class="section level1">
+<h1>Part 2. Four environments, every genetic covariance free</h1>
+<p>Genotype effects in four environments with all variances and
+covariances estimated (unstructured), and an error variance for each
+environment.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>, <span class="st">&quot;Env10&quot;</span>) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(yield))</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>d<span class="sc">$</span>env_rep <span class="ot">&lt;-</span> <span class="fu">paste</span>(d<span class="sc">$</span>environment, d<span class="sc">$</span>rep)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">transform</span>(d, <span class="at">environment =</span> <span class="fu">factor</span>(environment), <span class="at">genotype =</span> <span class="fu">factor</span>(genotype), <span class="at">env_rep =</span> <span class="fu">factor</span>(env_rep))</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)),</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">usm</span>(environment), <span class="fu">ism</span>(genotype)),</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>vp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p2, <span class="st">&quot;varcomp&quot;</span>); vs2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(s2)<span class="sc">$</span>varcomp</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>gv <span class="ot">&lt;-</span> vp<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;^variance&quot;</span>, vp<span class="sc">$</span>parameter) <span class="sc">&amp;</span> vp<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>sv <span class="ot">&lt;-</span> vs2<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;^variance&quot;</span>, vs2<span class="sc">$</span>parameter) <span class="sc">&amp;</span> <span class="fu">grepl</span>(<span class="st">&quot;usm&quot;</span>, vs2<span class="sc">$</span>term)]</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">environment =</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env10&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>), <span class="at">pnuraMM =</span> gv, <span class="at">sommer =</span> sv)</span></code></pre></div>
+<pre><code>#&gt;   environment pnuraMM  sommer
+#&gt; 1        Env1  413074  413067
+#&gt; 2       Env10 1203772 1203295
+#&gt; 3        Env3  367933  367955
+#&gt; 4        Env6 2054119 2054074</code></pre>
+<p>The genetic variances (above), the six covariances and the four error
+variances agree to within 0.023%.</p>
+</div>
+<div id="part-3.-genomic-blup-with-a-relationship-matrix" class="section level1">
+<h1>Part 3. Genomic BLUP with a relationship matrix</h1>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>r5 <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;rainfed&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;ENV5&quot;</span> <span class="sc">&amp;</span> type <span class="sc">==</span> <span class="st">&quot;entry&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(yield))</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;rainfed_markers&quot;</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>K <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(M[<span class="fu">unique</span>(r5<span class="sc">$</span>genotype), ])                  <span class="co"># the same matrix for both packages</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>K <span class="ot">&lt;-</span> K <span class="sc">+</span> <span class="fu">diag</span>(<span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span>, <span class="fu">nrow</span>(K))</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>Kinv <span class="ot">&lt;-</span> <span class="fu">solve</span>(K); <span class="fu">attr</span>(Kinv, <span class="st">&quot;inverse&quot;</span>) <span class="ot">&lt;-</span> <span class="cn">TRUE</span>        <span class="co"># sommer&#39;s solver takes the inverse</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>r5f <span class="ot">&lt;-</span> <span class="fu">transform</span>(r5, <span class="at">rep =</span> <span class="fu">factor</span>(rep), <span class="at">genotype =</span> <span class="fu">factor</span>(genotype))</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> r5, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> K)))</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>s3 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ism</span>(genotype), <span class="at">Gu =</span> Kinv), <span class="at">data =</span> r5f)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genomic variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>),</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">summary</span>(s3)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;          parameter pnuraMM sommer
+#&gt; 1 genomic variance  434265 434022
+#&gt; 2   error variance  516726 516847</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>bs <span class="ot">&lt;-</span> s3<span class="sc">$</span>uList[[<span class="dv">1</span>]]</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">cor</span>(bp<span class="sc">$</span>value, bs[<span class="fu">match</span>(bp<span class="sc">$</span>level, <span class="fu">rownames</span>(bs)), <span class="dv">1</span>])     <span class="co"># the genomic predictions of the two packages</span></span></code></pre></div>
+<pre><code>#&gt; [1] 1</code></pre>
+</div>
+<div id="part-4.-separate-genetic-variances" class="section level1">
+<h1>Part 4. Separate genetic variances</h1>
+<p>The four environments again, now with a separate genetic variance in
+each environment and no covariances:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)),</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>s4 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(genotype)),</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>vp4 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p4, <span class="st">&quot;varcomp&quot;</span>); vs4 <span class="ot">&lt;-</span> <span class="fu">summary</span>(s4)<span class="sc">$</span>varcomp</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pnuraMM =</span> vp4<span class="sc">$</span>estimate, <span class="at">sommer =</span> vs4<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;   pnuraMM  sommer
+#&gt; 1  413178  413178
+#&gt; 2 1203772 1203873
+#&gt; 3  367935  367957
+#&gt; 4 2054119 2054203
+#&gt; 5  221046  221046
+#&gt; 6  236720  236623
+#&gt; 7   82316   82295
+#&gt; 8  199702  199621</code></pre>
+</div>
+<div id="part-5.-a-main-effect-plus-g-x-e" class="section level1">
+<h1>Part 5. A main effect plus G x E</h1>
+<p>The simplest multi-environment model: one genetic variance for the
+genotypes’ average and one for their interaction with environments
+(compound symmetry), with an error variance for each environment.</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">gxe =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(genotype, environment))),</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>s5 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> environment<span class="sc">:</span>genotype,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;genotype x environment&quot;</span>, <span class="fu">paste</span>(<span class="st">&quot;error&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env10&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>))),</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p5, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">summary</span>(s5)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;                parameter pnuraMM sommer
+#&gt; 1               genotype  175598 175609
+#&gt; 2 genotype x environment  817148 817190
+#&gt; 3             error Env1  210972 210985
+#&gt; 4            error Env10  239137 239133
+#&gt; 5             error Env3   80684  80686
+#&gt; 6             error Env6  220268 220214</code></pre>
+<div class="readit">
+<p>pnuraMM’s <code>cross(genotype, environment)</code> is sommer’s
+<code>environment:genotype</code>. The genetic correlation between
+environments implied by this model is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>g</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>σ</mi><mi>g</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mrow><mi>g</mi><mi>e</mi></mrow><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2_g/(\sigma^2_g + \sigma^2_{ge})</annotation></semantics></math>,
+the same for every pair: a <code>&quot;uniform&quot;</code> pattern, which pnuraMM
+can also fit directly as
+<code>effect(genotype, across = environment, pattern = &quot;uniform&quot;)</code>.</p>
+</div>
+</div>
+<div id="part-6.-a-block-variance-in-each-environment" class="section level1">
+<h1>Part 6. A block variance in each environment</h1>
+<p>Incomplete blocks differ in how much they vary from one environment
+to another. sommer writes a diagonal structure over environments for the
+blocks; pnuraMM nests the blocks <code>within</code> environments, which
+gives a variance for each:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>d<span class="sc">$</span>env_block <span class="ot">&lt;-</span> <span class="fu">paste</span>(d<span class="sc">$</span>environment, d<span class="sc">$</span>rep, d<span class="sc">$</span>block); df<span class="sc">$</span>env_block <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>env_block)</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>p6 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(env_block, <span class="at">within =</span> environment)),</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>s6 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(env_block)),</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p6, <span class="st">&quot;varcomp&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;term&quot;</span>, <span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)], <span class="at">sommer =</span> <span class="fu">summary</span>(s6)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;   pnuraMM.term pnuraMM.parameter pnuraMM.estimate         sommer
+#&gt; 1     genotype          variance           134867  134874.502358
+#&gt; 2        block     variance Env1             8102    8107.943628
+#&gt; 3        block    variance Env10            10825   10824.789426
+#&gt; 4        block     variance Env3                0       0.008108
+#&gt; 5        block     variance Env6                0       0.008108
+#&gt; 6        error     variance Env1           535047  534900.442528
+#&gt; 7        error    variance Env10          1213154 1212941.918222
+#&gt; 8        error     variance Env3           340080  340292.503992
+#&gt; 9        error     variance Env6          1965411 1965573.704592</code></pre>
+<div class="readit">
+<p>Where a block variance is at zero, pnuraMM reports exactly 0
+(<code>at_boundary</code>) and sommer a tiny positive number: the same
+estimate on the boundary, stated two ways.</p>
+</div>
+</div>
+<div id="part-7.-random-regression-a-growth-curve-for-every-line" class="section level1">
+<h1>Part 7. Random regression: a growth curve for every line</h1>
+<p>The growth example data (60 lines measured on five days): each line
+gets its own straight line over time (Legendre polynomials of degree 1),
+with a free covariance between intercept and slope.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;growth&quot;</span>); gr<span class="sc">$</span>line <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>line); gr<span class="sc">$</span>dayf <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>day)</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>p7 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(dayf),</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">across =</span> day, <span class="at">pattern =</span> <span class="st">&quot;curve&quot;</span>, <span class="at">degree =</span> <span class="dv">1</span>)))</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>s7 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(height <span class="sc">~</span> dayf, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">usm</span>(<span class="fu">leg</span>(day, <span class="dv">1</span>)), <span class="fu">ism</span>(line)), <span class="at">data =</span> gr)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">pn_get</span>(p7, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term                   parameter estimate     se at_boundary
+#&gt; 1  line          variance intercept   13.767 2.6288       FALSE
+#&gt; 2  line              variance slope    4.317 0.9836       FALSE
+#&gt; 3  line covariance intercept, slope    4.549 1.2886       FALSE
+#&gt; 4 error                    variance    4.940 0.3199       FALSE</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">summary</span>(s7)<span class="sc">$</span>varcomp</span></code></pre></div>
+<pre><code>#&gt;                               term             parameter estimate StdError Zratio
+#&gt; 1 vsm(usm(leg(day, 1)), ism(line))        variance[leg0]   27.530   5.2564  5.237
+#&gt; 2 vsm(usm(leg(day, 1)), ism(line)) covariance[leg1,leg0]    5.252   1.4877  3.530
+#&gt; 3 vsm(usm(leg(day, 1)), ism(line))        variance[leg1]    2.878   0.6557  4.389
+#&gt; 4                  vsm(ism(units))                sigma2    4.940   0.3199 15.443</code></pre>
+<div class="readit">
+<p>The <strong>error variances agree</strong>: the two packages fit the
+same model. The genetic variances of the intercept and slope differ
+because the two scale the Legendre polynomials differently (sommer
+normalises them, pnuraMM uses them as defined on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1, 1]</annotation></semantics></math>);
+the covariance function, the genetic variance at each day and every
+prediction are the same.</p>
+</div>
+</div>
+<div id="part-8.-two-traits-together" class="section level1">
+<h1>Part 8. Two traits together</h1>
+<p>sommer’s <code>mmer()</code> fits several traits as columns; pnuraMM
+takes <code>trait = c(a, b)</code>. Yield in tonnes and days to
+flowering in Env1, with free genetic and error covariances:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>e1t <span class="ot">&lt;-</span> e1f[<span class="fu">complete.cases</span>(e1f[<span class="fu">c</span>(<span class="st">&quot;yield&quot;</span>, <span class="st">&quot;flowering&quot;</span>)]), ]; e1t<span class="sc">$</span>yield_t <span class="ot">&lt;-</span> e1t<span class="sc">$</span>yield <span class="sc">/</span> <span class="dv">1000</span></span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>p8 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1t, <span class="at">trait =</span> <span class="fu">c</span>(yield_t, flowering), <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)),</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>s8 <span class="ot">&lt;-</span> <span class="fu">mmer</span>(<span class="fu">cbind</span>(yield_t, flowering) <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsr</span>(genotype, <span class="at">Gtc =</span> <span class="fu">unsm</span>(<span class="dv">2</span>)),</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsr</span>(units, <span class="at">Gtc =</span> <span class="fu">unsm</span>(<span class="dv">2</span>)), <span class="at">data =</span> e1t)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>v8 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p8, <span class="st">&quot;varcomp&quot;</span>)[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">5</span>), <span class="fu">c</span>(<span class="st">&quot;term&quot;</span>, <span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)]   <span class="co"># in sommer&#39;s order</span></span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a><span class="fu">data.frame</span>(v8, <span class="at">sommer =</span> <span class="fu">summary</span>(s8)<span class="sc">$</span>varcomp<span class="sc">$</span>VarComp, <span class="at">row.names =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<pre><code>#&gt;       term                     parameter estimate   sommer
+#&gt; 1 genotype              variance yield_t  0.41318  0.41318
+#&gt; 2 genotype covariance yield_t, flowering  1.14204  1.14203
+#&gt; 3 genotype            variance flowering 40.68383 40.68362
+#&gt; 4    error              variance yield_t  0.22105  0.22105
+#&gt; 5    error covariance yield_t, flowering -0.01312 -0.01311
+#&gt; 6    error            variance flowering  3.14081  3.14085</code></pre>
+<div class="readit">
+<p>pnuraMM’s rows are put in sommer’s order (variance of yield,
+covariance, variance of flowering; genetic, then error); pnuraMM itself
+lists the two variances before the covariance. The genetic correlation
+follows as covariance over the square root of the product of the
+variances (manual <em>Several traits together</em>).</p>
+</div>
+</div>
+<div id="part-9.-genomic-g-x-e-free-covariances-with-a-relationship-matrix" class="section level1">
+<h1>Part 9. Genomic G x E: free covariances with a relationship
+matrix</h1>
+<p>The genomic relationship and the unstructured covariance across
+environments together: sommer’s <code>Gu =</code> inside
+<code>vsm(usm(environment), ism(genotype), Gu = )</code>; pnuraMM’s
+<code>kin =</code> inside the <code>across</code> term. Two environments
+of the rainfed population:</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;rainfed&quot;</span>), environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;ENV3&quot;</span>, <span class="st">&quot;ENV5&quot;</span>) <span class="sc">&amp;</span> type <span class="sc">==</span> <span class="st">&quot;entry&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(yield))</span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>K2 <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(M[<span class="fu">unique</span>(r2<span class="sc">$</span>genotype), ]); K2 <span class="ot">&lt;-</span> K2 <span class="sc">+</span> <span class="fu">diag</span>(<span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span>, <span class="fu">nrow</span>(K2))</span>
+<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>K2inv <span class="ot">&lt;-</span> <span class="fu">solve</span>(K2); <span class="fu">attr</span>(K2inv, <span class="st">&quot;inverse&quot;</span>) <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb35-4"><a href="#cb35-4" tabindex="-1"></a>r2<span class="sc">$</span>env_rep <span class="ot">&lt;-</span> <span class="fu">paste</span>(r2<span class="sc">$</span>environment, r2<span class="sc">$</span>rep)</span>
+<span id="cb35-5"><a href="#cb35-5" tabindex="-1"></a>r2f <span class="ot">&lt;-</span> <span class="fu">transform</span>(r2, <span class="at">environment =</span> <span class="fu">factor</span>(environment), <span class="at">genotype =</span> <span class="fu">factor</span>(genotype), <span class="at">env_rep =</span> <span class="fu">factor</span>(env_rep))</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>p9 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> r2, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>, <span class="at">kin =</span> K2)),</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>s9 <span class="ot">&lt;-</span> <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">usm</span>(environment), <span class="fu">ism</span>(genotype), <span class="at">Gu =</span> K2inv),</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>           <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> r2f)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p9, <span class="st">&quot;varcomp&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;term&quot;</span>, <span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)], <span class="at">sommer =</span> <span class="fu">summary</span>(s9)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;   pnuraMM.term     pnuraMM.parameter pnuraMM.estimate sommer
+#&gt; 1     genotype         variance ENV3            58098  58136
+#&gt; 2     genotype         variance ENV5           442922 -46575
+#&gt; 3     genotype covariance ENV3, ENV5           -46544 442933
+#&gt; 4        error         variance ENV3           931118 931073
+#&gt; 5        error         variance ENV5           512511 512506</code></pre>
+</div>
+<div id="part-10.-relationship-matrices-a.mat-and-d.mat" class="section level1">
+<h1>Part 10. Relationship matrices: A.mat() and D.mat()</h1>
+<p>sommer builds marker relationship matrices with <code>A.mat()</code>
+(additive) and <code>D.mat()</code> (dominance), from markers coded -1,
+0, 1. pnuraMM’s <code>pn_kin()</code> takes allele counts 0, 1, 2. On
+the same markers:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>Md <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought_markers&quot;</span>))</span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a>Md <span class="ot">&lt;-</span> Md[, <span class="fu">colSums</span>(<span class="fu">is.na</span>(Md)) <span class="sc">==</span> <span class="dv">0</span>]                       <span class="co"># markers without missing calls, for both</span></span>
+<span id="cb39-3"><a href="#cb39-3" tabindex="-1"></a>A_s <span class="ot">&lt;-</span> <span class="fu">A.mat</span>(Md <span class="sc">-</span> <span class="dv">1</span>); A_p <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Md)</span>
+<span id="cb39-4"><a href="#cb39-4" tabindex="-1"></a>D_s <span class="ot">&lt;-</span> <span class="fu">D.mat</span>(Md <span class="sc">-</span> <span class="dv">1</span>); D_p <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Md, <span class="at">type =</span> <span class="st">&quot;dominance&quot;</span>)</span>
+<span id="cb39-5"><a href="#cb39-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">matrix =</span> <span class="fu">c</span>(<span class="st">&quot;additive&quot;</span>, <span class="st">&quot;dominance&quot;</span>),</span>
+<span id="cb39-6"><a href="#cb39-6" tabindex="-1"></a>           <span class="at">largest_difference =</span> <span class="fu">c</span>(<span class="fu">max</span>(<span class="fu">abs</span>(A_s <span class="sc">-</span> A_p[<span class="fu">rownames</span>(A_s), <span class="fu">colnames</span>(A_s)])), <span class="fu">max</span>(<span class="fu">abs</span>(D_s <span class="sc">-</span> D_p[<span class="fu">rownames</span>(D_s), <span class="fu">colnames</span>(D_s)]))),</span>
+<span id="cb39-7"><a href="#cb39-7" tabindex="-1"></a>           <span class="at">mean_diagonal_pnuraMM =</span> <span class="fu">c</span>(<span class="fu">mean</span>(<span class="fu">diag</span>(A_p)), <span class="fu">mean</span>(<span class="fu">diag</span>(D_p))))</span></code></pre></div>
+<pre><code>#&gt;      matrix largest_difference mean_diagonal_pnuraMM
+#&gt; 1  additive          0.000e+00                 1.927
+#&gt; 2 dominance          4.441e-16                 1.738</code></pre>
+<div class="readit">
+<p>The matrices are the same to rounding: both are VanRaden’s additive
+matrix and the matching dominance matrix, centred on the allele
+frequencies of these lines. Only the coding differs: subtract 1 from
+pnuraMM’s 0/1/2 counts to get sommer’s -1/0/1 (and add 1 going the other
+way). The mean diagonal near 2 says these rice lines are nearly fully
+inbred (1 + inbreeding). <code>pn_kin()</code> has more kinds:
+epistatic, Gaussian kernels, LDAK weights, shrunk estimates, polyploid
+dosages, and single step with a pedigree (<code>pedigree =</code>).</p>
+</div>
+</div>
+<div id="part-11.-a-heritability-and-its-standard-error-vcdelta" class="section level1">
+<h1>Part 11. A heritability and its standard error: vcDelta()</h1>
+<p>sommer computes a function of the variances with a delta-method
+standard error with <code>vcDelta()</code> (it replaced
+<code>vpredict()</code> in recent sommer versions); pnuraMM’s
+<code>pn_derive()</code> does the same, with <code>V1</code>,
+<code>V2</code>, … the variances in the order of
+<code>pn_get(m, &quot;varcomp&quot;)</code>:</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>h_p <span class="ot">&lt;-</span> <span class="fu">pn_derive</span>(p, <span class="at">h2 =</span> V1 <span class="sc">/</span> (V1 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a>h_s <span class="ot">&lt;-</span> <span class="fu">vcDelta</span>(s, h2 <span class="sc">~</span> V1 <span class="sc">/</span> (V1 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">program =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM, pn_derive()&quot;</span>, <span class="st">&quot;sommer, vcDelta()&quot;</span>),</span>
+<span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>           <span class="at">heritability =</span> <span class="fu">c</span>(h_p<span class="sc">$</span>estimate, h_s[<span class="dv">1</span>, <span class="dv">1</span>]), <span class="at">se =</span> <span class="fu">c</span>(h_p<span class="sc">$</span>se, h_s[<span class="dv">1</span>, <span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>#&gt;                program heritability      se
+#&gt; 1 pnuraMM, pn_derive()       0.8172 0.02654
+#&gt; 2    sommer, vcDelta()       0.8172 0.02655</code></pre>
+<div class="readit">
+<p>The heritability of a genotype mean over two replicates
+(<code>V1</code> genotype, <code>V3</code> error; <code>V2</code> is the
+block variance) and its delta-method standard error agree. pnuraMM adds
+a profile-likelihood interval for the same expression,
+<code>pn_intervals(p, h2 = V1 / (V1 + V3 / 2))</code>, which stays
+between 0 and 1, and <code>pn_get(p, &quot;heritability&quot;)</code>, which
+computes the heritability from the prediction errors (better for
+unbalanced trials).</p>
+</div>
+</div>
+<div id="part-12.-three-habits-to-change-when-moving-from-sommer" class="section level1">
+<h1>Part 12. Three habits to change when moving from sommer</h1>
+<div class="caution" title="1. The relationship matrix, not its inverse">
+<p><code>effect(genotype, kin = K)</code> takes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>
+itself. Passing sommer’s <code>Kinv</code> would fit the wrong model,
+without an error, since both are valid matrices:</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a>Kinv_plain <span class="ot">&lt;-</span> Kinv; <span class="fu">attr</span>(Kinv_plain, <span class="st">&quot;inverse&quot;</span>) <span class="ot">&lt;-</span> <span class="cn">NULL</span>       <span class="co"># the bare inverse, as it would come from solve()</span></span>
+<span id="cb43-2"><a href="#cb43-2" tabindex="-1"></a>p_wrong <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> r5, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> Kinv_plain)))</span>
+<span id="cb43-3"><a href="#cb43-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">with_K =</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="at">with_Kinv =</span> <span class="fu">pn_get</span>(p_wrong, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik)</span></code></pre></div>
+<pre><code>#&gt;    with_K with_Kinv 
+#&gt;     -4158     -4260</code></pre>
+<p>The model with the inverse fits worse: its “relatives” are the wrong
+ones. sommer’s own <code>Kinv</code> carries the mark
+<code>attr(Kinv, &quot;inverse&quot;) &lt;- TRUE</code>; given that object,
+pnuraMM recognises it and stops with a message:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="fu">tryCatch</span>(<span class="fu">pnura</span>(<span class="at">data =</span> r5, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> Kinv)), <span class="at">fit =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb45-2"><a href="#cb45-2" tabindex="-1"></a>         <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">conditionMessage</span>(e))</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;This `kin` matrix is marked as an inverse (its attribute \&quot;inverse\&quot; is TRUE, as sommer marks the inverses it takes). pnuraMM takes the relationship matrix itself: give `kin = K`, or give this matrix as `kin_inverse =`.&quot;</code></pre>
+<p>A relationship you only have as its inverse (from other software)
+goes in <code>effect(genotype, kin_inverse = Kinv_plain)</code>.</p>
+</div>
+<div class="caution" title="2. Marker coding">
+<p>pnuraMM counts alleles 0, 1, 2; sommer’s matrices expect -1, 0, 1
+(Part 10). <code>A.mat(M)</code> on 0/1/2 counts gives another matrix;
+<code>pn_kin(M - 1)</code> likewise.</p>
+</div>
+<div class="caution" title="3. Factors">
+<p>sommer needs factors made by hand
+(<code>transform(d, genotype = factor(genotype))</code>, Part 1).
+pnuraMM turns character columns into factors itself, but numbers stay
+numbers (covariates): <code>rep</code> coded 1, 2 must still be made a
+factor, or written <code>each(rep)</code> in <code>fixed</code>.</p>
+</div>
+</div>
+<div id="part-13.-f-tests-with-kenward-roger-degrees-of-freedom-wald_mmes" class="section level1">
+<h1>Part 13. F tests with Kenward-Roger degrees of freedom:
+wald_mmes()</h1>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="fu">pn_get</span>(p, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;   term df den_df f_value p_value
+#&gt; 1  rep  1   6.58  0.2728  0.6186</code></pre>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="fu">wald_mmes</span>(s, <span class="at">ssType =</span> <span class="st">&quot;conditional&quot;</span>, <span class="at">denDF =</span> <span class="st">&quot;kr&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt; Wald tests for fixed effects (conditional, denDF = kr)
+#&gt;     Df denDF     Wald  F.value p.value    
+#&gt; 1    1  17.3 5007.548 5007.494  &lt;2e-16 ***
+#&gt; rep  1   6.5    0.273    0.273    0.62    
+#&gt; ---
+#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<div class="readit">
+<p>The F value of the replicates is the same in both; the denominator
+degrees of freedom are close (Kenward-Roger degrees of freedom are
+computed from the second derivatives of the likelihood, and the two
+programs approximate them a little differently).
+<code>ssType = &quot;conditional&quot;</code> tests each term given all others, as
+<code>pn_get(m, &quot;ftest&quot;)</code> does.</p>
+</div>
+</div>
+<div id="part-14.-errors-correlated-along-rows-and-columns-ar1m" class="section level1">
+<h1>Part 14. Errors correlated along rows and columns: ar1m()</h1>
+<p>A field trial with every plot measured (Env6 of the drought series).
+sommer writes the AR1 x AR1 error as a Kronecker product of two
+<code>ar1m()</code> shapes with <code>ism(units)</code> for the scale;
+pnuraMM as <code>field(row, col)</code>:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a>fd <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env6&quot;</span>)</span>
+<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a>fd <span class="ot">&lt;-</span> <span class="fu">transform</span>(fd, <span class="at">rep =</span> <span class="fu">factor</span>(rep), <span class="at">genotype =</span> <span class="fu">factor</span>(genotype), <span class="at">rowf =</span> <span class="fu">factor</span>(row), <span class="at">colf =</span> <span class="fu">factor</span>(col))</span>
+<span id="cb51-3"><a href="#cb51-3" tabindex="-1"></a>fd <span class="ot">&lt;-</span> fd[<span class="fu">order</span>(fd<span class="sc">$</span>col, fd<span class="sc">$</span>row), ]</span>
+<span id="cb51-4"><a href="#cb51-4" tabindex="-1"></a>p_ar <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> fd, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)),</span>
+<span id="cb51-5"><a href="#cb51-5" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col))</span>
+<span id="cb51-6"><a href="#cb51-6" tabindex="-1"></a>s_ar <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype, <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ar1m</span>(colf), <span class="fu">ar1m</span>(rowf), <span class="fu">ism</span>(units)), <span class="at">data =</span> fd))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a>va <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_ar, <span class="st">&quot;varcomp&quot;</span>); vsa <span class="ot">&lt;-</span> <span class="fu">summary</span>(s_ar)<span class="sc">$</span>varcomp</span>
+<span id="cb52-2"><a href="#cb52-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;genotype variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;correlation along columns&quot;</span>, <span class="st">&quot;correlation along rows&quot;</span>),</span>
+<span id="cb52-3"><a href="#cb52-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(va<span class="sc">$</span>estimate[va<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>], va<span class="sc">$</span>estimate[va<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;variance&quot;</span> <span class="sc">&amp;</span> va<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;error&quot;</span>],</span>
+<span id="cb52-4"><a href="#cb52-4" tabindex="-1"></a>                       va<span class="sc">$</span>estimate[va<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;correlation along columns&quot;</span>], va<span class="sc">$</span>estimate[va<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;correlation along rows&quot;</span>]),</span>
+<span id="cb52-5"><a href="#cb52-5" tabindex="-1"></a>           <span class="at">sommer =</span> <span class="fu">c</span>(vsa<span class="sc">$</span>estimate[<span class="dv">1</span>], vsa<span class="sc">$</span>estimate[<span class="dv">2</span>], vsa<span class="sc">$</span>estimate[<span class="dv">3</span>], vsa<span class="sc">$</span>estimate[<span class="dv">4</span>]))</span></code></pre></div>
+<pre><code>#&gt;                    quantity       pnuraMM        sommer
+#&gt; 1         genotype variance 2018576.70578 2018843.02410
+#&gt; 2            error variance  202178.19403  202136.13142
+#&gt; 3 correlation along columns       0.27520       0.27504
+#&gt; 4    correlation along rows       0.09319       0.09293</code></pre>
+<div class="caution" title="Keep ism(units) in sommer&#39;s residual">
+<p>Without <code>ism(units)</code>,
+<code>rcov = ~ vsm(ar1m(colf), ar1m(rowf))</code> runs without a
+message, but the correlation stays at its starting value (0.3 by
+default, with a standard error of 0): it is not estimated.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a>s_trap <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype, <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ar1m</span>(colf), <span class="fu">ar1m</span>(rowf)), <span class="at">data =</span> fd))</span></code></pre></div>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a><span class="fu">summary</span>(s_trap)<span class="sc">$</span>varcomp[, <span class="fu">c</span>(<span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;StdError&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   parameter  estimate StdError
+#&gt; 1    sigma2 2054141.4   216171
+#&gt; 2  variance  199681.0    20017
+#&gt; 3       rho       0.3        0</code></pre>
+<p>pnuraMM’s <code>field()</code> always estimates both correlations,
+and <code>pn_choose_spatial()</code> compares the field models for you.
+Plots without a yield are no problem for either program: with 15 yields
+of this trial removed at random, the two fits still agree (checked when
+this manual is built).</p>
+</div>
+</div>
+<div id="part-15.-repeated-measures-with-ar1-errors" class="section level1">
+<h1>Part 15. Repeated measures with AR1 errors</h1>
+<p>Height of 14 grass plants measured five times; errors of the same
+plant correlated over time (AR1):</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;grass&quot;</span>); gr<span class="sc">$</span>week_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>week); gr<span class="sc">$</span>plant_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>plant); gr <span class="ot">&lt;-</span> gr[<span class="fu">order</span>(gr<span class="sc">$</span>plant, gr<span class="sc">$</span>week), ]</span>
+<span id="cb57-2"><a href="#cb57-2" tabindex="-1"></a>p_rm <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)),</span>
+<span id="cb57-3"><a href="#cb57-3" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>))</span>
+<span id="cb57-4"><a href="#cb57-4" tabindex="-1"></a>s_rm <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ism</span>(plant_f), <span class="fu">ar1m</span>(week_f), <span class="fu">ism</span>(units)), <span class="at">data =</span> gr))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;correlation between successive weeks&quot;</span>),</span>
+<span id="cb58-2"><a href="#cb58-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p_rm, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">summary</span>(s_rm)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
+<pre><code>#&gt;                               quantity pnuraMM  sommer
+#&gt; 1                       error variance 23.3079 23.3032
+#&gt; 2 correlation between successive weeks  0.5805  0.5804</code></pre>
+<div class="readit">
+<p>The same estimates. Here the measurements are 1, 3, 5, 7 and 10 weeks
+apart: both programs treat them as equally spaced steps. pnuraMM’s
+<code>units(..., distance = &quot;value&quot;)</code> uses the real gaps instead
+(manual <em>Repeated measures and growth</em>).</p>
+</div>
+</div>
+<div id="part-16.-factor-analytic-models-fam" class="section level1">
+<h1>Part 16. Factor-analytic models: fam()</h1>
+<p>Four drought trials with a one-factor model for the genotypes across
+trials and an error variance in each trial:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a>p_fa <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb60-2"><a href="#cb60-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb60-3"><a href="#cb60-3" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb60-4"><a href="#cb60-4" tabindex="-1"></a>s_fa <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">fam</span>(environment, <span class="at">k =</span> <span class="dv">1</span>), <span class="fu">ism</span>(genotype)),</span>
+<span id="cb60-5"><a href="#cb60-5" tabindex="-1"></a>                   <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_fa, <span class="st">&quot;varcomp&quot;</span>); vsf <span class="ot">&lt;-</span> <span class="fu">summary</span>(s_fa)<span class="sc">$</span>varcomp</span>
+<span id="cb61-2"><a href="#cb61-2" tabindex="-1"></a>envs <span class="ot">&lt;-</span> <span class="fu">levels</span>(df<span class="sc">$</span>environment)</span>
+<span id="cb61-3"><a href="#cb61-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">environment =</span> envs,</span>
+<span id="cb61-4"><a href="#cb61-4" tabindex="-1"></a>           <span class="at">specific_pnuraMM =</span> vf<span class="sc">$</span>estimate[<span class="fu">match</span>(<span class="fu">paste</span>(<span class="st">&quot;specific variance&quot;</span>, envs), vf<span class="sc">$</span>parameter)],</span>
+<span id="cb61-5"><a href="#cb61-5" tabindex="-1"></a>           <span class="at">specific_sommer =</span> vsf<span class="sc">$</span>estimate[<span class="fu">match</span>(<span class="fu">paste0</span>(<span class="st">&quot;specific_variance[&quot;</span>, envs, <span class="st">&quot;]&quot;</span>), vsf<span class="sc">$</span>parameter)],</span>
+<span id="cb61-6"><a href="#cb61-6" tabindex="-1"></a>           <span class="at">loading_pnuraMM =</span> <span class="fu">abs</span>(vf<span class="sc">$</span>estimate[<span class="fu">match</span>(<span class="fu">paste0</span>(<span class="st">&quot;loading &quot;</span>, envs, <span class="st">&quot; (factor 1)&quot;</span>), vf<span class="sc">$</span>parameter)]),</span>
+<span id="cb61-7"><a href="#cb61-7" tabindex="-1"></a>           <span class="at">loading_sommer =</span> <span class="fu">abs</span>(vsf<span class="sc">$</span>estimate[<span class="fu">match</span>(<span class="fu">paste0</span>(<span class="st">&quot;loading[&quot;</span>, envs, <span class="st">&quot;,F1]&quot;</span>), vsf<span class="sc">$</span>parameter)]))</span></code></pre></div>
+<pre><code>#&gt;   environment specific_pnuraMM specific_sommer loading_pnuraMM loading_sommer
+#&gt; 1        Env1           396847          396844         127.312        127.312
+#&gt; 2       Env10           541596          541600         813.742        813.621
+#&gt; 3        Env3           367882          367874           7.275          7.235
+#&gt; 4        Env6           949140          949096        1051.180       1051.043</code></pre>
+<div class="readit">
+<p>Loadings are defined up to their sign (a factor and its mirror image
+fit equally), so the table compares their sizes. pnuraMM’s
+<code>pn_fa()</code> turns the loadings into the summaries breeders use:
+the genetic correlation between every pair of trials, overall
+performance and stability of every genotype, and groups of trials
+(manual <em>Many environments and G x E</em>).</p>
+</div>
+</div>
+<div id="part-17.-counts-out-of-a-total-binm" class="section level1">
+<h1>Part 17. Counts out of a total: binm()</h1>
+<p>Diseased plants out of the plants in each plot. sommer 4.5 writes the
+response as <code>binm(successes, trials = n)</code>; pnuraMM as the
+successes with <code>trials =</code>. Both fit by penalised
+quasi-likelihood by default, and by the Laplace approximation on
+request:</p>
+<div class="onecall" title="The calls">
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>); <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>)) met[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(met[[v]])</span>
+<span id="cb63-2"><a href="#cb63-2" tabindex="-1"></a>p_b <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb63-3"><a href="#cb63-3" tabindex="-1"></a>s_b <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(<span class="fu">binm</span>(diseased, <span class="at">trials =</span> plants) <span class="sc">~</span> site, <span class="at">random =</span> <span class="sc">~</span> line, <span class="at">family =</span> <span class="fu">binomial</span>(), <span class="at">data =</span> met))</span>
+<span id="cb63-4"><a href="#cb63-4" tabindex="-1"></a>p_bl <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site),</span>
+<span id="cb63-5"><a href="#cb63-5" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)), <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb63-6"><a href="#cb63-6" tabindex="-1"></a>s_bl <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(<span class="fu">binm</span>(diseased, <span class="at">trials =</span> plants) <span class="sc">~</span> site, <span class="at">random =</span> <span class="sc">~</span> line, <span class="at">family =</span> <span class="fu">binomial</span>(), <span class="at">data =</span> met,</span>
+<span id="cb63-7"><a href="#cb63-7" tabindex="-1"></a>                   <span class="at">method =</span> <span class="fu">mmes_method</span>(<span class="at">objective =</span> <span class="st">&quot;ml&quot;</span>, <span class="at">integration =</span> <span class="st">&quot;laplace&quot;</span>)))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">fit =</span> <span class="fu">c</span>(<span class="st">&quot;penalised quasi-likelihood&quot;</span>, <span class="st">&quot;Laplace&quot;</span>),</span>
+<span id="cb64-2"><a href="#cb64-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p_b, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_par</span>(p_bl, <span class="st">&quot;line&quot;</span>)),</span>
+<span id="cb64-3"><a href="#cb64-3" tabindex="-1"></a>           <span class="at">sommer =</span> <span class="fu">c</span>(<span class="fu">summary</span>(s_b)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate[<span class="dv">1</span>], <span class="fu">summary</span>(s_bl)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate[<span class="dv">1</span>]))</span></code></pre></div>
+<pre><code>#&gt;                          fit pnuraMM sommer
+#&gt; 1 penalised quasi-likelihood  0.3863 0.3862
+#&gt; 2                    Laplace  0.3866 0.3866</code></pre>
+<div class="readit">
+<p>The line variance (on the logit scale) agrees by both methods.
+<code>pn_means(p_b, of = line)</code> gives each line’s expected share
+of diseased plants with its standard error
+(<code>mean_response</code>).</p>
+</div>
+</div>
+<div id="part-18.-antedependence-antem" class="section level1">
+<h1>Part 18. Antedependence: antem()</h1>
+<p>Errors of the same plant over time, with every week its own variance
+and each week depending on the one before (first-order antedependence).
+sommer parametrises it by regression coefficients and innovation
+variances, pnuraMM by variances and correlations of successive weeks;
+the two are the same model, and one converts into the other:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" tabindex="-1"></a>p_an <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)),</span>
+<span id="cb66-2"><a href="#cb66-2" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ante&quot;</span>))</span>
+<span id="cb66-3"><a href="#cb66-3" tabindex="-1"></a>s_an <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ism</span>(plant_f), <span class="fu">antem</span>(week_f), <span class="fu">ism</span>(units)), <span class="at">data =</span> gr))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a>va_s <span class="ot">&lt;-</span> <span class="fu">summary</span>(s_an)<span class="sc">$</span>varcomp; s2 <span class="ot">&lt;-</span> va_s<span class="sc">$</span>estimate[<span class="dv">1</span>]</span>
+<span id="cb67-2"><a href="#cb67-2" tabindex="-1"></a>b <span class="ot">&lt;-</span> va_s<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;^ante&quot;</span>, va_s<span class="sc">$</span>parameter)]; iv <span class="ot">&lt;-</span> va_s<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;innovation&quot;</span>, va_s<span class="sc">$</span>parameter)] <span class="sc">*</span> s2</span>
+<span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a>v_s <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">5</span>); v_s[<span class="dv">1</span>] <span class="ot">&lt;-</span> iv[<span class="dv">1</span>]; <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>) v_s[k] <span class="ot">&lt;-</span> b[k <span class="sc">-</span> <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> v_s[k <span class="sc">-</span> <span class="dv">1</span>] <span class="sc">+</span> iv[k]      <span class="co"># variances implied by sommer&#39;s</span></span>
+<span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a>r_s <span class="ot">&lt;-</span> b <span class="sc">*</span> <span class="fu">sqrt</span>(v_s[<span class="sc">-</span><span class="dv">5</span>] <span class="sc">/</span> v_s[<span class="sc">-</span><span class="dv">1</span>])                                                                 <span class="co"># successive correlations</span></span>
+<span id="cb67-5"><a href="#cb67-5" tabindex="-1"></a>va_p <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_an, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb67-6"><a href="#cb67-6" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="fu">paste</span>(<span class="st">&quot;variance, week&quot;</span>, <span class="fu">levels</span>(gr<span class="sc">$</span>week_f)), <span class="fu">paste</span>(<span class="st">&quot;correlation of weeks&quot;</span>, <span class="fu">head</span>(<span class="fu">levels</span>(gr<span class="sc">$</span>week_f), <span class="sc">-</span><span class="dv">1</span>), <span class="st">&quot;and next&quot;</span>)),</span>
+<span id="cb67-7"><a href="#cb67-7" tabindex="-1"></a>           <span class="at">pnuraMM =</span> va_p<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">c</span>(v_s, r_s))</span></code></pre></div>
+<pre><code>#&gt;                          quantity pnuraMM  sommer
+#&gt; 1                variance, week 1 21.2386 21.2288
+#&gt; 2                variance, week 3 22.4057 22.3990
+#&gt; 3                variance, week 5 29.3040 29.3005
+#&gt; 4                variance, week 7 26.0013 25.9988
+#&gt; 5               variance, week 10 20.2130 20.2046
+#&gt; 6 correlation of weeks 1 and next  0.7119  0.7118
+#&gt; 7 correlation of weeks 3 and next  0.6948  0.6947
+#&gt; 8 correlation of weeks 5 and next  0.4003  0.4001
+#&gt; 9 correlation of weeks 7 and next  0.6220  0.6218</code></pre>
+<div class="readit">
+<p>After the conversion (each variance from the previous one, its
+regression coefficient and its innovation variance) the two fits agree.
+pnuraMM reports the parameters a reader can interpret directly;
+<code>pattern = &quot;ante&quot;</code> works for errors, for genetic effects
+across time and with <code>across</code> any factor.</p>
+</div>
+</div>
+<div id="part-19.-counts-poisson-and-negative-binomial" class="section level1">
+<h1>Part 19. Counts: Poisson and negative binomial</h1>
+<p>Diseased plants counted per plot. A Poisson model by penalised
+quasi-likelihood (the default of both), and a negative binomial model,
+whose aggregation (sommer’s shape <code>theta</code>, pnuraMM’s
+<code>k</code>) is estimated by the Laplace approximation:</p>
+<div class="onecall" title="The calls">
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a>p_po <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;count&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb69-2"><a href="#cb69-2" tabindex="-1"></a>s_po <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(diseased <span class="sc">~</span> site, <span class="at">random =</span> <span class="sc">~</span> line, <span class="at">family =</span> <span class="fu">poisson</span>(), <span class="at">data =</span> met))</span>
+<span id="cb69-3"><a href="#cb69-3" tabindex="-1"></a>p_nb <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;negative_binomial&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)),</span>
+<span id="cb69-4"><a href="#cb69-4" tabindex="-1"></a>              <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb69-5"><a href="#cb69-5" tabindex="-1"></a>s_nb <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">mmes</span>(diseased <span class="sc">~</span> site, <span class="at">random =</span> <span class="sc">~</span> line, <span class="at">family =</span> <span class="fu">nbinom2</span>(), <span class="at">data =</span> met,</span>
+<span id="cb69-6"><a href="#cb69-6" tabindex="-1"></a>                   <span class="at">method =</span> <span class="fu">mmes_method</span>(<span class="at">objective =</span> <span class="st">&quot;ml&quot;</span>, <span class="at">integration =</span> <span class="st">&quot;laplace&quot;</span>)))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" tabindex="-1"></a>vnb <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_nb, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb70-2"><a href="#cb70-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;line variance, Poisson&quot;</span>, <span class="st">&quot;line variance, negative binomial&quot;</span>, <span class="st">&quot;aggregation k (theta)&quot;</span>, <span class="st">&quot;Laplace log-likelihood&quot;</span>),</span>
+<span id="cb70-3"><a href="#cb70-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p_po, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_par</span>(p_nb, <span class="st">&quot;line&quot;</span>), vnb<span class="sc">$</span>estimate[<span class="fu">grepl</span>(<span class="st">&quot;aggregation&quot;</span>, vnb<span class="sc">$</span>parameter)], <span class="fu">pn_get</span>(p_nb, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb70-4"><a href="#cb70-4" tabindex="-1"></a>           <span class="at">sommer =</span> <span class="fu">c</span>(<span class="fu">summary</span>(s_po)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate[<span class="dv">1</span>], <span class="fu">summary</span>(s_nb)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate[<span class="dv">1</span>], s_nb<span class="sc">$</span>theta.nb, <span class="fu">tail</span>(s_nb<span class="sc">$</span>llik, <span class="dv">1</span>)))</span></code></pre></div>
+<pre><code>#&gt;                           quantity    pnuraMM     sommer
+#&gt; 1           line variance, Poisson     0.1907     0.1907
+#&gt; 2 line variance, negative binomial     0.1870     0.1871
+#&gt; 3            aggregation k (theta)    38.4073    38.5220
+#&gt; 4           Laplace log-likelihood -1160.4898 -1160.5019</code></pre>
+<div class="caution" title="sommer&#39;s negative binomial under PQL">
+<p>With sommer’s default fit (PQL), <code>nbinom2()</code> keeps its
+shape at the starting value (<code>theta = 1</code>, very aggregated
+counts) unless shape estimation is switched on; the line variance then
+differs a lot. Estimate the shape (Laplace, as above) or fix it on
+purpose. pnuraMM estimates <code>k</code> under both PQL and
+Laplace.</p>
+</div>
+</div>
+<div id="part-20.-genome-scans-gwas" class="section level1">
+<h1>Part 20. Genome scans: GWAS()</h1>
+<p>sommer’s <code>GWAS()</code> (marked deprecated in sommer’s own help,
+but still shipped) fits the model once and tests every marker against
+it, as <code>pn_gwas()</code> does. Env1 of the drought trials, the
+lines with markers, markers without missing calls and with a minor
+allele frequency of at least 5%:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" tabindex="-1"></a>Mg <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought_markers&quot;</span>))</span>
+<span id="cb72-2"><a href="#cb72-2" tabindex="-1"></a>eg <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span> <span class="sc">&amp;</span> genotype <span class="sc">%in%</span> <span class="fu">rownames</span>(Mg)))</span>
+<span id="cb72-3"><a href="#cb72-3" tabindex="-1"></a>eg<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(eg<span class="sc">$</span>genotype); eg<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(eg<span class="sc">$</span>rep)</span>
+<span id="cb72-4"><a href="#cb72-4" tabindex="-1"></a>Mg <span class="ot">&lt;-</span> Mg[<span class="fu">levels</span>(eg<span class="sc">$</span>genotype), <span class="fu">colSums</span>(<span class="fu">is.na</span>(Mg)) <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb72-5"><a href="#cb72-5" tabindex="-1"></a>Mg <span class="ot">&lt;-</span> Mg[, <span class="fu">apply</span>(Mg, <span class="dv">2</span>, <span class="cf">function</span>(x) <span class="fu">min</span>(<span class="fu">mean</span>(x) <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(x) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">&gt;=</span> <span class="fl">0.05</span>)]</span>
+<span id="cb72-6"><a href="#cb72-6" tabindex="-1"></a>Kg <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(Mg) <span class="sc">+</span> <span class="fu">diag</span>(<span class="fl">0.01</span>, <span class="fu">nrow</span>(Mg))</span>
+<span id="cb72-7"><a href="#cb72-7" tabindex="-1"></a>p_gw <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> eg, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> Kg)))</span>
+<span id="cb72-8"><a href="#cb72-8" tabindex="-1"></a>scan_p <span class="ot">&lt;-</span> <span class="fu">pn_gwas</span>(p_gw, <span class="at">markers =</span> Mg)</span>
+<span id="cb72-9"><a href="#cb72-9" tabindex="-1"></a><span class="fu">assign</span>(<span class="st">&quot;Kg&quot;</span>, Kg, <span class="at">envir =</span> <span class="fu">globalenv</span>())        <span class="co"># GWAS() looks up Gu in the global environment, not where it is called</span></span>
+<span id="cb72-10"><a href="#cb72-10" tabindex="-1"></a>scan_s <span class="ot">&lt;-</span> <span class="fu">quiet</span>(<span class="fu">GWAS</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsr</span>(genotype, <span class="at">Gu =</span> Kg), <span class="at">rcov =</span> <span class="sc">~</span> units, <span class="at">data =</span> eg, <span class="at">M =</span> Mg <span class="sc">-</span> <span class="dv">1</span>,</span>
+<span id="cb72-11"><a href="#cb72-11" tabindex="-1"></a>                     <span class="at">gTerm =</span> <span class="st">&quot;u:genotype&quot;</span>, <span class="at">min.MAF =</span> <span class="fl">0.05</span>))<span class="sc">$</span>scores</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" tabindex="-1"></a>lp <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log10</span>(scan_p<span class="sc">$</span>p_value[<span class="fu">match</span>(<span class="fu">rownames</span>(scan_s), scan_p<span class="sc">$</span>marker)])</span>
+<span id="cb73-2"><a href="#cb73-2" tabindex="-1"></a>top <span class="ot">&lt;-</span> <span class="fu">order</span>(<span class="sc">-</span>lp)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb73-3"><a href="#cb73-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">marker =</span> <span class="fu">rownames</span>(scan_s)[top], <span class="at">pnuraMM_minus_log10_p =</span> <span class="fu">round</span>(lp[top], <span class="dv">3</span>), <span class="at">sommer_minus_log10_p =</span> <span class="fu">round</span>(scan_s[top, <span class="dv">1</span>], <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                  marker pnuraMM_minus_log10_p sommer_minus_log10_p
+#&gt; S8_1836529   S8_1836529                 2.209                2.239
+#&gt; S5_17012134 S5_17012134                 1.957                1.979
+#&gt; S5_6833061   S5_6833061                 1.818                1.838
+#&gt; S5_17017106 S5_17017106                 1.742                1.758
+#&gt; S1_1532281   S1_1532281                 1.703                1.718</code></pre>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">markers =</span> <span class="fu">length</span>(lp), <span class="at">correlation =</span> <span class="fu">cor</span>(lp, scan_s[, <span class="dv">1</span>]), <span class="at">largest_difference =</span> <span class="fu">max</span>(<span class="fu">abs</span>(lp <span class="sc">-</span> scan_s[, <span class="dv">1</span>])))</span></code></pre></div>
+<pre><code>#&gt;            markers        correlation largest_difference 
+#&gt;          510.00000            0.99999            0.02961</code></pre>
+<div class="readit">
+<p>The two scans agree marker by marker (correlation 0.99999, largest
+difference 0.030 on the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mi>p</mi></mrow><annotation encoding="application/x-tex">-\log_{10} p</annotation></semantics></math>
+scale, which no threshold notices). sommer wants the markers coded
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>0</mn><mi>/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1/0/1</annotation></semantics></math>
+and complete; <code>pn_gwas()</code> takes 0/1/2 counts. Beyond the
+single-marker scan, <code>pn_gwas()</code> has stepwise, FarmCPU and
+BLINK searches, haplotype windows, scans by environment and of several
+traits together (manuals <em>Association mapping</em> and
+<em>Haplotypes</em>).</p>
+</div>
+</div>
+<div id="part-21.-time" class="section level1">
+<h1>Part 21. Time</h1>
+<p>The same models, timed on the computer that built this manual (median
+of three runs):</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" tabindex="-1"></a>med <span class="ot">&lt;-</span> <span class="cf">function</span>(f) <span class="fu">median</span>(<span class="fu">replicate</span>(<span class="dv">3</span>, <span class="fu">system.time</span>(<span class="fu">quiet</span>(<span class="fu">f</span>()))[[<span class="st">&quot;elapsed&quot;</span>]]))</span>
+<span id="cb77-2"><a href="#cb77-2" tabindex="-1"></a>tt <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;trial with incomplete blocks&quot;</span>, <span class="st">&quot;four environments, free&quot;</span>, <span class="st">&quot;four environments, separate&quot;</span>, <span class="st">&quot;genomic BLUP&quot;</span>),</span>
+<span id="cb77-3"><a href="#cb77-3" tabindex="-1"></a>  <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(rep_block)))),</span>
+<span id="cb77-4"><a href="#cb77-4" tabindex="-1"></a>              <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb77-5"><a href="#cb77-5" tabindex="-1"></a>                                   <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>)), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))),</span>
+<span id="cb77-6"><a href="#cb77-6" tabindex="-1"></a>              <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb77-7"><a href="#cb77-7" tabindex="-1"></a>                                   <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))),</span>
+<span id="cb77-8"><a href="#cb77-8" tabindex="-1"></a>              <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> r5, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">kin =</span> K))))),</span>
+<span id="cb77-9"><a href="#cb77-9" tabindex="-1"></a>  <span class="at">sommer =</span> <span class="fu">c</span>(<span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> rep_block, <span class="at">data =</span> e1f)),</span>
+<span id="cb77-10"><a href="#cb77-10" tabindex="-1"></a>             <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">usm</span>(environment), <span class="fu">ism</span>(genotype)), <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)),</span>
+<span id="cb77-11"><a href="#cb77-11" tabindex="-1"></a>             <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">mmes</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(genotype)), <span class="at">rcov =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">dsm</span>(environment), <span class="fu">ism</span>(units)), <span class="at">data =</span> df)),</span>
+<span id="cb77-12"><a href="#cb77-12" tabindex="-1"></a>             <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">mmes</span>(yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vsm</span>(<span class="fu">ism</span>(genotype), <span class="at">Gu =</span> Kinv), <span class="at">data =</span> r5f))))</span>
+<span id="cb77-13"><a href="#cb77-13" tabindex="-1"></a>tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">3</span>)</span>
+<span id="cb77-14"><a href="#cb77-14" tabindex="-1"></a>tt</span></code></pre></div>
+<pre><code>#&gt;                          model pnuraMM sommer
+#&gt; 1 trial with incomplete blocks   0.175  0.017
+#&gt; 2      four environments, free   0.013  0.025
+#&gt; 3  four environments, separate   0.011  0.024
+#&gt; 4                 genomic BLUP   0.018  0.054</code></pre>
+<div class="readit">
+<p>Seconds per fit, both packages on the same computer, same data. Small
+models are fast in both.</p>
+</div>
+</div>
+<div id="part-22.-what-pnuramm-adds" class="section level1">
+<h1>Part 22. What pnuraMM adds</h1>
+<p>sommer 4.5 fits most mixed models a breeder needs, and on all of them
+the two packages agree (Parts 1 to 20). It is broad beyond them too:
+P-spline surfaces (<code>spl2Dc()</code>), Matern fields, ordinal,
+multinomial and zero-inflated traits, non-linear curves, single-marker
+genome scans (<code>GWAS()</code>, Part 20), the bootstrap
+(<code>boot_mmes()</code>), factor-analytic loadings and scores, and
+iterative solvers for large models. What pnuraMM adds beside them: field
+models and patterns across trials chosen for you with a stated reason
+(<code>pn_choose_spatial()</code>, <code>pn_choose_rank()</code>,
+<code>pn_choose_met()</code>); profile-likelihood intervals for any
+function of the variances (<code>pn_intervals()</code>); tests of a
+variance against zero with the boundary mixture of chi-squares
+(<code>pn_lrt()</code>; sommer’s <code>anova()</code> uses the plain
+chi-square, which is conservative there); genome scans with stepwise,
+FarmCPU and BLINK search, by environment and for several traits
+(<code>pn_gwas()</code>); haplotype blocks, haplotype by environment
+scans and local GEBVs; hybrids with every untested cross predicted
+(<code>pn_hybrid()</code>, <code>pn_crosses()</code>); omics kernels,
+pathways and mediation; censored and time-to-event traits
+(<code>pn_censored()</code>, <code>pn_survival()</code>); economic
+optima of response curves (<code>pn_optimum()</code>,
+<code>pn_profit()</code>); one-call reports and journal-ready figures;
+and one syntax of plain words, checked with messages that say what to
+do. The manual <em>pnuraMM and ASReml-R, side by side</em> lists the
+additions with the manual where each is shown.</p>
+</div>
+<div id="part-23.-writing-what-you-know-in-pnuramm" class="section level1">
+<h1>Part 23. Writing what you know in pnuraMM</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">In sommer (<code>mmes()</code>)</th>
+<th align="left">In pnuraMM (<code>pnura()</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>yield ~ rep</code></td>
+<td align="left"><code>trait = yield, fixed = list(rep)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>random = ~ genotype</code></td>
+<td align="left"><code>random = list(genotype = effect(genotype))</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>vsm(ism(genotype), Gu = Kinv)</code></td>
+<td align="left"><code>effect(genotype, kin = K)</code> (the matrix
+itself, not its inverse)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>vsm(usm(env), ism(genotype))</code></td>
+<td align="left"><code>effect(genotype, across = env, pattern = &quot;free&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>vsm(dsm(env), ism(genotype))</code></td>
+<td align="left"><code>effect(genotype, across = env, pattern = &quot;separate&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>rcov = ~ vsm(dsm(env), ism(units))</code></td>
+<td align="left"><code>error = units(by = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rcov = ~ units</code> (default)</td>
+<td align="left">no <code>error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>vsm(ism(x))</code> on a numeric column,
+<code>fixed = y ~ x</code></td>
+<td align="left">a covariate: <code>fixed = list(x)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>random = ~ genotype + environment:genotype</code></td>
+<td align="left"><code>effect(genotype)</code>,
+<code>effect(cross(genotype, environment))</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>vsm(dsm(env), ism(block))</code></td>
+<td align="left"><code>effect(block, within = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>vsm(usm(leg(day, 1)), ism(line))</code></td>
+<td align="left"><code>effect(line, across = day, pattern = &quot;curve&quot;, degree = 1)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>mmer(cbind(y1, y2) ~ ..., vsr(g, Gtc = unsm(2)))</code></td>
+<td align="left"><code>trait = c(y1, y2)</code>,
+<code>effect(g, across = trait, pattern = &quot;free&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>vsm(usm(env), ism(g), Gu = Kinv)</code></td>
+<td align="left"><code>effect(g, across = env, pattern = &quot;free&quot;, kin = K)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>vsm(fam(env, k = 1), ism(g))</code></td>
+<td align="left"><code>effect(g, across = env, pattern = &quot;factor&quot;, rank = 1)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rcov = ~ vsm(ar1m(col), ar1m(row), ism(units))</code></td>
+<td align="left"><code>error = field(row = row, col = col)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>rcov = ~ vsm(ism(plant), ar1m(time), ism(units))</code></td>
+<td align="left"><code>error = units(across = time, on = plant, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>binm(s, trials = n) ~ ..., family = binomial()</code></td>
+<td align="left"><code>trait = s, type = &quot;binomial&quot;, trials = n</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>rcov = ~ vsm(ism(plant), antem(time), ism(units))</code></td>
+<td align="left"><code>error = units(across = time, on = plant, pattern = &quot;ante&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>family = poisson()</code>,
+<code>family = nbinom2()</code></td>
+<td align="left"><code>type = &quot;count&quot;</code>,
+<code>type = &quot;negative_binomial&quot;</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>GWAS(..., M = M - 1, gTerm = &quot;u:g&quot;)</code></td>
+<td align="left"><code>pn_gwas(model, markers = M)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>method = mmes_method(integration = &quot;laplace&quot;)</code></td>
+<td align="left"><code>approximation = &quot;laplace&quot;</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>vcDelta(fit, h2 ~ V1 / (V1 + V2))</code></td>
+<td align="left"><code>pn_derive(m, h2 = V1 / (V1 + V2))</code>, or
+<code>pn_intervals()</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>wald_mmes(fit, ssType = &quot;conditional&quot;, denDF = &quot;kr&quot;)</code></td>
+<td align="left"><code>pn_get(m, &quot;ftest&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>predict(fit, D = &quot;genotype&quot;)</code></td>
+<td align="left"><code>pn_means(m, of = genotype)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>summary(fit)$varcomp</code></td>
+<td align="left"><code>pn_get(m, &quot;varcomp&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<p>pnuraMM names each random term and its results come by that name
+(<code>pn_get(p3, &quot;blup&quot;, term = &quot;genotype&quot;)</code>). Covariance
+patterns go by plain words (<code>&quot;free&quot;</code>,
+<code>&quot;separate&quot;</code>, <code>&quot;factor&quot;</code>, …;
+<code>pn_patterns()</code> lists them all with their statistical
+names).</p>
+</div>
+<div id="part-24.-exercises" class="section level1">
+<h1>Part 24. Exercises</h1>
+<div class="practice" title="Exercise 1">
+<p>Fit Part 2’s four environments with a factor-analytic pattern of rank
+1 in pnuraMM. How many parameters does it save compared with the free
+pattern, and how different is its log-likelihood?</p>
+</div>
+<div class="practice" title="Exercise 2">
+<p>In Part 3, what share of the genomic predictions’ variance comes from
+lines that were never tested?</p>
+</div>
+<div id="solutions" class="section level2">
+<h2>Solutions</h2>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" tabindex="-1"></a>pfa <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb79-2"><a href="#cb79-2" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb79-3"><a href="#cb79-3" tabindex="-1"></a>             <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb79-4"><a href="#cb79-4" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">free =</span> <span class="fu">pn_get</span>(p2, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>)],</span>
+<span id="cb79-5"><a href="#cb79-5" tabindex="-1"></a>      <span class="at">factor_rank_1 =</span> <span class="fu">pn_get</span>(pfa, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>)])</span></code></pre></div>
+<pre><code>#&gt;               variance_parameters loglik   aic
+#&gt; free                           14 -12630 25289
+#&gt; factor_rank_1                  12 -12630 25285</code></pre>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" tabindex="-1"></a>bp3 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb81-2"><a href="#cb81-2" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">lines_predicted =</span> <span class="fu">nrow</span>(bp3), <span class="at">tested =</span> <span class="fu">sum</span>(bp3<span class="sc">$</span>level <span class="sc">%in%</span> r5<span class="sc">$</span>genotype)), <span class="dv">0</span>)</span></code></pre></div>
+<pre><code>#&gt; lines_predicted          tested 
+#&gt;             252             252</code></pre>
+<div class="readit">
+<p><strong>Exercise 1.</strong> Rank 1 has 8 genetic parameters against
+10 for the free pattern with four environments; the log-likelihood falls
+only if the four environments need more than one common factor, and AIC
+weighs the two. <strong>Exercise 2.</strong> In this comparison the
+matrix holds only the tested lines (Part 3 builds it from them), so
+every prediction is for a tested line; to predict untested lines, give
+the matrix of all genotyped lines (manual <em>Genomic
+prediction</em>).</p>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 02 December
+2026. 27 checks passed.</strong></p>
+<ul>
+<li>trial variances agree with sommer within 0.003%</li>
+<li>genetic and error variances in four environments agree with sommer
+within 0.02%</li>
+<li>the six genetic covariances agree with sommer</li>
+<li>genomic and error variances agree with sommer within 0.05%</li>
+<li>genomic predictions correlate 1.00000 with sommer’s</li>
+<li>separate genetic variances agree with sommer within 0.00%</li>
+<li>main effect plus G x E: variances agree with sommer within
+0.01%</li>
+<li>block variances by environment agree with sommer within 0.01%
+(variances at zero excepted)</li>
+<li>random regression: the same error variance as sommer (4.9405 vs
+4.9405)</li>
+<li>two traits: variances and covariances agree with sommer</li>
+<li>genomic G x E: variances and the covariance agree with sommer</li>
+<li>pn_kin() equals sommer’s A.mat() on the same markers</li>
+<li>pn_kin(type = “dominance”) equals sommer’s D.mat()</li>
+<li>the heritability agrees with sommer’s vcDelta()</li>
+<li>its standard error agrees with sommer’s vcDelta()</li>
+<li>the relationship matrix fits better than its inverse passed by
+mistake</li>
+<li>the Kenward-Roger F value of replicates agrees with sommer’s</li>
+<li>AR1 x AR1 field: variances and correlations agree with sommer within
+1%</li>
+<li>with 15 missing yields the field model agrees with sommer’s ar1m()
+within 2%</li>
+<li>repeated measures with AR1 errors agree with sommer within 1%</li>
+<li>factor analytic: specific variances agree with sommer within 1%</li>
+<li>binomial PQL: line variance agrees with sommer</li>
+<li>binomial Laplace: line variance agrees with sommer</li>
+<li>antedependence: variances and correlations agree with sommer within
+1%</li>
+<li>Poisson: line variance agrees with sommer</li>
+<li>negative binomial by Laplace: log-likelihood agrees with sommer</li>
+<li>genome scan: -log10 p agree with sommer’s GWAS() within 0.05</li>
+</ul>
+</div>
+<p><strong>Versions compared:</strong> sommer 4.5.27, R 4.6.1.
+<strong>Data:</strong> Hussain W, et al. (2022) Plant Methods 18, <a href="https://doi.org/10.1186/s13007-022-00845-7">doi:10.1186/s13007-022-00845-7</a>
+(the drought trials and the rainfed population).</p>
+</div>
+</div>
+
+<p><a href="../pdf/pnuraMM_versus-sommer.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

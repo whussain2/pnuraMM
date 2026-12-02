@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Big data and speed - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">Big data and speed</h1>
+<h3 class="subtitle">How pnuraMM fits a model, its three engines, how
+time grows with size, and what to do when data grow</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#how-to-use-this-manual" id="toc-how-to-use-this-manual">How to use this manual</a></li>
+<li><a href="#part-1.-what-fitting-a-mixed-model-costs" id="toc-part-1.-what-fitting-a-mixed-model-costs">Part 1. What fitting a
+mixed model costs</a>
+<ul>
+<li><a href="#looking-at-a-model-before-fitting-it" id="toc-looking-at-a-model-before-fitting-it">Looking at a model before
+fitting it</a></li>
+<li><a href="#the-same-answer-from-every-engine" id="toc-the-same-answer-from-every-engine">The same answer from every
+engine</a></li>
+</ul></li>
+<li><a href="#part-2.-how-time-grows" id="toc-part-2.-how-time-grows">Part 2. How time grows</a>
+<ul>
+<li><a href="#records-a-series-of-trials" id="toc-records-a-series-of-trials">Records: a series of trials</a></li>
+<li><a href="#genotyped-individuals" id="toc-genotyped-individuals">Genotyped individuals</a></li>
+<li><a href="#pedigrees" id="toc-pedigrees">Pedigrees</a></li>
+<li><a href="#large-spatial-trials" id="toc-large-spatial-trials">Large
+spatial trials</a></li>
+<li><a href="#genome-scans" id="toc-genome-scans">Genome scans</a></li>
+</ul></li>
+<li><a href="#part-3.-head-to-head-with-asreml-r" id="toc-part-3.-head-to-head-with-asreml-r">Part 3. Head to head with
+ASReml-R</a></li>
+<li><a href="#part-4.-the-iterative-engine-up-close" id="toc-part-4.-the-iterative-engine-up-close">Part 4. The iterative
+engine up close</a>
+<ul>
+<li><a href="#how-many-probes" id="toc-how-many-probes">How many
+probes?</a></li>
+<li><a href="#reading-the-iterative-engines-notes" id="toc-reading-the-iterative-engines-notes">Reading the iterative
+engine’s notes</a></li>
+</ul></li>
+<li><a href="#part-5.-markers-build-the-relationship-matrix-or-keep-the-markers" id="toc-part-5.-markers-build-the-relationship-matrix-or-keep-the-markers">Part
+5. Markers: build the relationship matrix, or keep the markers?</a></li>
+<li><a href="#part-6.-growing-the-model-not-the-data" id="toc-part-6.-growing-the-model-not-the-data">Part 6. Growing the
+model, not the data</a>
+<ul>
+<li><a href="#the-real-series-rank-1-2-and-3" id="toc-the-real-series-rank-1-2-and-3">The real series: rank 1, 2 and
+3</a></li>
+</ul></li>
+<li><a href="#part-7.-one-stage-or-two-stages" id="toc-part-7.-one-stage-or-two-stages">Part 7. One stage or two
+stages?</a></li>
+<li><a href="#part-8.-hybrids-by-the-hundred-thousand" id="toc-part-8.-hybrids-by-the-hundred-thousand">Part 8. Hybrids by the
+hundred thousand</a></li>
+<li><a href="#part-9.-how-much-memory" id="toc-part-9.-how-much-memory">Part 9. How much memory?</a></li>
+<li><a href="#part-10.-when-data-grow" id="toc-part-10.-when-data-grow">Part 10. When data grow</a>
+<ul>
+<li><a href="#options-that-matter-for-speed" id="toc-options-that-matter-for-speed">Options that matter for
+speed</a></li>
+<li><a href="#many-fits-at-once-cores" id="toc-many-fits-at-once-cores">Many fits at once: cores</a></li>
+<li><a href="#cross-validation-a-refit-per-fold" id="toc-cross-validation-a-refit-per-fold">Cross-validation: a refit per
+fold</a></li>
+</ul></li>
+<li><a href="#part-11.-refitting-and-keeping-fits" id="toc-part-11.-refitting-and-keeping-fits">Part 11. Refitting and
+keeping fits</a>
+<ul>
+<li><a href="#start-from-the-last-estimates" id="toc-start-from-the-last-estimates">Start from the last
+estimates</a></li>
+<li><a href="#keep-the-fitted-model" id="toc-keep-the-fitted-model">Keep
+the fitted model</a></li>
+</ul></li>
+<li><a href="#part-12.-common-mistakes" id="toc-part-12.-common-mistakes">Part 12. Common mistakes</a></li>
+<li><a href="#part-13.-exercises" id="toc-part-13.-exercises">Part 13.
+Exercises</a>
+<ul>
+<li><a href="#solutions" id="toc-solutions">Solutions</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>How large can my data be, and how long will it take?</li>
+<li>Which engine does pnuraMM use, why, and can I choose?</li>
+<li>Do the engines give the same answers?</li>
+<li>How does the time grow with records, genotypes, markers, pedigrees
+and plots?</li>
+<li>What do I do when a model is slow or does not fit in memory?</li>
+<li>How do pnuraMM and ASReml-R compare in time on the same
+computer?</li>
+<li>How do I refit quickly, and keep a fitted model for later?</li>
+</ul>
+</div>
+<div id="how-to-use-this-manual" class="section level2">
+<h2>How to use this manual</h2>
+<p>This manual opens the engine room: what pnuraMM computes when it fits
+a model, how it chooses the method, and how the time grows with the size
+of the problem. Every timing in it was measured on the computer that
+built this manual (stated in the box at the end) with the code shown;
+timings on your computer will differ, the shapes of the curves will not.
+Green boxes say <strong>what to use</strong>.</p>
+</div>
+<div id="part-1.-what-fitting-a-mixed-model-costs" class="section level1">
+<h1>Part 1. What fitting a mixed model costs</h1>
+<div class="theory">
+<p>REML maximises the restricted likelihood of the variance parameters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜽</mi><annotation encoding="application/x-tex">\boldsymbol\theta</annotation></semantics></math>.
+Each step needs, at the current
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜽</mi><annotation encoding="application/x-tex">\boldsymbol\theta</annotation></semantics></math>,
+the log-determinant and solves with either</p>
+<ul>
+<li>the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math>
+covariance of the records,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑽</mi><mo>=</mo><mi mathvariant="bold-italic">𝒁</mi><mi mathvariant="bold-italic">𝑮</mi><msup><mi mathvariant="bold-italic">𝒁</mi><mo>′</mo></msup><mo>+</mo><mi mathvariant="bold-italic">𝑹</mi></mrow><annotation encoding="application/x-tex">\mathbf{V} = \mathbf{Z}\mathbf{G}\mathbf{Z}&#39; + \mathbf{R}</annotation></semantics></math>
+(dense engine), or</li>
+<li>the mixed model equations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑪</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msup><mi mathvariant="bold-italic">𝑿</mi><mo>′</mo></msup><msup><mi mathvariant="bold-italic">𝑹</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝑿</mi></mtd><mtd columnalign="center" style="text-align: center"><msup><mi mathvariant="bold-italic">𝑿</mi><mo>′</mo></msup><msup><mi mathvariant="bold-italic">𝑹</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝒁</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msup><mi mathvariant="bold-italic">𝒁</mi><mo>′</mo></msup><msup><mi mathvariant="bold-italic">𝑹</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝑿</mi></mtd><mtd columnalign="center" style="text-align: center"><msup><mi mathvariant="bold-italic">𝒁</mi><mo>′</mo></msup><msup><mi mathvariant="bold-italic">𝑹</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝒁</mi><mo>+</mo><msup><mi mathvariant="bold-italic">𝑮</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{C} = \begin{pmatrix}\mathbf{X}&#39;\mathbf{R}^{-1}\mathbf{X} &amp; \mathbf{X}&#39;\mathbf{R}^{-1}\mathbf{Z}\\
+\mathbf{Z}&#39;\mathbf{R}^{-1}\mathbf{X} &amp; \mathbf{Z}&#39;\mathbf{R}^{-1}\mathbf{Z} + \mathbf{G}^{-1}\end{pmatrix}</annotation></semantics></math>,
+one row per effect (sparse engine).</li>
+</ul>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑽</mi><annotation encoding="application/x-tex">\mathbf{V}</annotation></semantics></math>
+costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math>
+whatever the model.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑪</mi><annotation encoding="application/x-tex">\mathbf{C}</annotation></semantics></math>
+is mostly zeros for trials, pedigrees and series of trials, and a sparse
+Cholesky factorisation costs a small fraction of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>3</mn></msup><annotation encoding="application/x-tex">n^3</annotation></semantics></math>.
+The average-information algorithm then needs only a handful of
+factorisations.</p>
+</div>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Engine</th>
+<th align="left">How it works</th>
+<th align="left">Suits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>&quot;dense&quot;</code></td>
+<td align="left">the full covariance of the records</td>
+<td align="left">small data, and every model class (the reference the
+others must match)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>&quot;sparse&quot;</code></td>
+<td align="left">the mixed model equations, factorised in compiled code
+(minimum-degree ordering, supernodal Cholesky, selected inverse)</td>
+<td align="left">trials, series of trials, pedigrees, markers: most real
+data</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>&quot;iterative&quot;</code></td>
+<td align="left">the equations solved by preconditioned conjugate
+gradients; variances by Monte Carlo REML</td>
+<td align="left">very large models (hundreds of thousands of
+effects)</td>
+</tr>
+</tbody>
+</table>
+<p><code>engine = &quot;auto&quot;</code> (the default) chooses;
+<code>pn_get(m, &quot;fit&quot;)$engine</code> says which was used.</p>
+<div id="looking-at-a-model-before-fitting-it" class="section level2">
+<h2>Looking at a model before fitting it</h2>
+<p><code>fit = FALSE</code> checks a model against the data and
+describes it without fitting: instantly, whatever the size.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>dr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;environment&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;genotype&quot;</span>)) dr[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(dr[[v]])</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> dr, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>           <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>                         <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>           <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment), <span class="at">fit =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>x</span></code></pre></div>
+<pre><code>#&gt; pnuraMM model: checked, not fitted
+#&gt; 
+#&gt; Trait   yield (normal); 2,800 records, 26 missing values
+#&gt; 
+#&gt; Fixed
+#&gt;   environment      environment
+#&gt;   environment:rep  combination of environment and rep
+#&gt; 
+#&gt; Random
+#&gt;   genotype  genotype across environment (factor analytic, 1 factor)  [factor 1: 14 parameters]
+#&gt;   block     block nested in environment and rep, a variance for each environment  [separate: 7 parameters]
+#&gt; 
+#&gt; Error
+#&gt;   error  independent errors, a variance for each environment  [separate: 7 parameters]
+#&gt; 
+#&gt; Variance parameters to estimate: 28
+#&gt; Licence PMM-2026-0001</code></pre>
+<div class="readit">
+<p>The description lists every term, its pattern and how many parameters
+it costs, and the number of records. With <code>fit = FALSE</code>
+nothing is estimated; use it to check a large model’s call (and its
+parameter count) before waiting for it.</p>
+</div>
+</div>
+<div id="the-same-answer-from-every-engine" class="section level2">
+<h2>The same answer from every engine</h2>
+<p>The three engines fit the same model, so they must give the same
+answer (the iterative engine to Monte Carlo precision). One trial of the
+drought series:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(dr, environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fit_e <span class="ot">&lt;-</span> <span class="cf">function</span>(eng) <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>                             <span class="at">engine =</span> eng)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="at">dense =</span> <span class="st">&quot;dense&quot;</span>, <span class="at">sparse =</span> <span class="st">&quot;sparse&quot;</span>, <span class="at">iterative =</span> <span class="st">&quot;iterative&quot;</span>), <span class="cf">function</span>(eng) {</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">fit_e</span>(eng)); <span class="fu">list</span>(<span class="at">m =</span> m, <span class="at">t =</span> t)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>})</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">engine =</span> <span class="fu">names</span>(res),</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>           <span class="at">genotype =</span> <span class="fu">sapply</span>(res, <span class="cf">function</span>(r) <span class="fu">pn_par</span>(r<span class="sc">$</span>m, <span class="st">&quot;genotype&quot;</span>)),</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>           <span class="at">block =</span> <span class="fu">sapply</span>(res, <span class="cf">function</span>(r) <span class="fu">pn_par</span>(r<span class="sc">$</span>m, <span class="st">&quot;block&quot;</span>)),</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>           <span class="at">error =</span> <span class="fu">sapply</span>(res, <span class="cf">function</span>(r) <span class="fu">pn_par</span>(r<span class="sc">$</span>m, <span class="st">&quot;error&quot;</span>)),</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>           <span class="at">seconds =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(res, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">&quot;t&quot;</span>), <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;              engine genotype block  error seconds
+#&gt; dense         dense   431861 28499 193255    0.19
+#&gt; sparse       sparse   431861 28499 193255    0.01
+#&gt; iterative iterative   431425 27202 193641    0.02</code></pre>
+<div class="readit">
+<p>The dense and sparse engines agree to rounding: the sparse engine is
+tested against the dense one on every model class in pnuraMM’s test
+suite. The iterative engine agrees to Monte Carlo precision (its traces
+use random probes; its notes give the Monte Carlo standard errors). On a
+problem this small the dense engine is fast enough; it is the growth
+with size that matters.</p>
+</div>
+</div>
+</div>
+<div id="part-2.-how-time-grows" class="section level1">
+<h1>Part 2. How time grows</h1>
+<div id="records-a-series-of-trials" class="section level2">
+<h2>Records: a series of trials</h2>
+<p>A simulated series of trials with more and more environments (300
+genotypes, 2 replicates, a factor-analytic genetic pattern of rank 1, an
+error variance per trial):</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>sim_met <span class="ot">&lt;-</span> <span class="cf">function</span>(ne, <span class="at">ng =</span> <span class="dv">300</span>, <span class="at">seed =</span> <span class="dv">1</span>) {</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">rep =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>), <span class="at">genotype =</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;G%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>ng)), <span class="at">env =</span> <span class="fu">factor</span>(<span class="fu">sprintf</span>(<span class="st">&quot;E%02d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>ne)))</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  lam <span class="ot">&lt;-</span> <span class="fu">runif</span>(ne, <span class="fl">0.5</span>, <span class="fl">1.2</span>); f <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(ng)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">outer</span>(f, lam) <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(ng <span class="sc">*</span> ne, <span class="dv">0</span>, <span class="fl">0.5</span>), ng)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="sc">+</span> <span class="fu">as.integer</span>(d<span class="sc">$</span>env) <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span> g[<span class="fu">cbind</span>(<span class="fu">as.integer</span>(d<span class="sc">$</span>genotype), <span class="fu">as.integer</span>(d<span class="sc">$</span>env))] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(d))</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  d</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>met_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>), <span class="cf">function</span>(ne) {</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">sim_met</span>(ne)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>                     <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>                     <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> env)))</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">environments =</span> ne, <span class="at">records =</span> <span class="fu">nrow</span>(d), <span class="at">parameters =</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>variance_parameters,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>             <span class="at">engine =</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>engine, <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">2</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>}))</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>met_t</span></code></pre></div>
+<pre><code>#&gt;   environments records parameters engine seconds
+#&gt; 1            5    3000         15 sparse    0.04
+#&gt; 2           10    6000         30 sparse    0.14
+#&gt; 3           20   12000         60 sparse    0.36
+#&gt; 4           40   24000        120 sparse    1.54</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">ggplot</span>(met_t, <span class="fu">aes</span>(records, seconds)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="fu">pn_colors</span>()[[<span class="st">&quot;teal&quot;</span>]]) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Records&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Seconds to fit&quot;</span>) <span class="sc">+</span> <span class="fu">pn_theme</span>(<span class="st">&quot;publication&quot;</span>)</span></code></pre></div>
+<div class="figure">
+<img src="data:image/png;base64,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" style="width:360px;max-width:100%" alt="scale-met-plot">
+</div>
+<div class="readit">
+<p>From 3,000 to 24,000 records the time grows roughly in proportion to
+the size of the problem, not with its cube: the factor-analytic
+structure keeps the mixed-model equations sparse. For comparison, a
+dense
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>24</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">24{,}000\times 24{,}000</annotation></semantics></math>
+covariance would need about 4.6 GB of memory and on the order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>13</mn></msup><annotation encoding="application/x-tex">10^{13}</annotation></semantics></math>
+operations per factorisation.</p>
+</div>
+</div>
+<div id="genotyped-individuals" class="section level2">
+<h2>Genotyped individuals</h2>
+<p>With markers, pnuraMM does not build the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math>
+relationship matrix when it need not: <code>markers =</code> (or
+<code>pn_gs()</code>) keeps the markers as a factor of the relationship,
+and with more markers than individuals it turns them into an equivalent,
+smaller factor. Simulated populations with 2,000 markers:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>sim_gs <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">p =</span> <span class="dv">2000</span>, <span class="at">seed =</span> <span class="dv">2026</span>) {</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed); freq <span class="ot">&lt;-</span> <span class="fu">runif</span>(p, <span class="fl">0.05</span>, <span class="fl">0.5</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  M <span class="ot">&lt;-</span> <span class="fu">sapply</span>(freq, <span class="cf">function</span>(f) <span class="fu">rbinom</span>(n, <span class="dv">2</span>, f)); <span class="fu">dimnames</span>(M) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">sprintf</span>(<span class="st">&quot;I%05d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>n), <span class="fu">sprintf</span>(<span class="st">&quot;m%04d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>p))</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">scale</span>(M, <span class="at">scale =</span> <span class="cn">FALSE</span>) <span class="sc">%*%</span> <span class="fu">rnorm</span>(p, <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fu">sum</span>(<span class="dv">2</span> <span class="sc">*</span> freq <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> freq)))))</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">M =</span> M, <span class="at">d =</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">rownames</span>(M), <span class="at">y =</span> a <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fl">0.5</span>))), <span class="at">a =</span> a)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>gs_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">4000</span>, <span class="dv">6000</span>), <span class="cf">function</span>(n) {</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sim_gs</span>(n)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(g <span class="ot">&lt;-</span> <span class="fu">pn_gs</span>(s<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">geno =</span> id, <span class="at">markers =</span> s<span class="sc">$</span>M))</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(g, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">individuals =</span> n, <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">1</span>), <span class="at">genetic_variance =</span> <span class="fu">round</span>(<span class="fu">pn_par</span>(g, <span class="st">&quot;additive&quot;</span>), <span class="dv">3</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>             <span class="at">error_variance =</span> <span class="fu">round</span>(<span class="fu">pn_par</span>(g, <span class="st">&quot;error&quot;</span>), <span class="dv">3</span>), <span class="at">accuracy =</span> <span class="fu">round</span>(<span class="fu">cor</span>(b<span class="sc">$</span>value[<span class="fu">match</span>(s<span class="sc">$</span>d<span class="sc">$</span>id, b<span class="sc">$</span>level)], s<span class="sc">$</span>a), <span class="dv">2</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>}))</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>gs_t</span></code></pre></div>
+<pre><code>#&gt;   individuals seconds genetic_variance error_variance accuracy
+#&gt; 1        1000     0.8            0.402          0.521     0.73
+#&gt; 2        2000     5.9            0.541          0.484     0.81
+#&gt; 3        4000    12.3            0.484          0.499     0.85
+#&gt; 4        6000    17.4            0.460          0.513     0.88</code></pre>
+<div class="readit">
+<p>Both variances land near the 0.5 the simulation put in, and the
+predictions correlate with the true genetic values at 0.88 with 6,000
+individuals. Measured for pnuraMM 0.9.85 on a laptop, 50,000 genotyped
+individuals with 3,000 markers fit the same way in minutes
+(<code>dev/genomic_large.R</code> in the source repository).</p>
+</div>
+</div>
+<div id="pedigrees" class="section level2">
+<h2>Pedigrees</h2>
+<p>A pedigree term never builds the relationship matrix: the inverse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="bold-italic">𝑨</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\mathbf{A}^{-1}</annotation></semantics></math>
+is written directly from the pedigree (Henderson’s rules, with
+inbreeding by the Meuwissen-Luo algorithm), and it is sparse. A
+simulated population of 20,000 animals over 10 generations:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>nf <span class="ot">&lt;-</span> <span class="dv">200</span>; gen <span class="ot">&lt;-</span> <span class="dv">10</span>; per <span class="ot">&lt;-</span> <span class="dv">1980</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>ped <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">sprintf</span>(<span class="st">&quot;A%05d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>nf), <span class="at">sire =</span> <span class="cn">NA</span>, <span class="at">dam =</span> <span class="cn">NA</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="cf">for</span> (g <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>gen) {</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  prev <span class="ot">&lt;-</span> <span class="fu">tail</span>(ped<span class="sc">$</span>id, <span class="cf">if</span> (g <span class="sc">==</span> <span class="dv">1</span>) nf <span class="cf">else</span> per)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  new <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">sprintf</span>(<span class="st">&quot;A%05d&quot;</span>, <span class="fu">nrow</span>(ped) <span class="sc">+</span> <span class="dv">1</span><span class="sc">:</span>per), <span class="at">sire =</span> <span class="fu">sample</span>(prev, per, <span class="cn">TRUE</span>), <span class="at">dam =</span> <span class="fu">sample</span>(prev, per, <span class="cn">TRUE</span>))</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  ped <span class="ot">&lt;-</span> <span class="fu">rbind</span>(ped, new)</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>}</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="fu">nrow</span>(ped)</span></code></pre></div>
+<pre><code>#&gt; [1] 20000</code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>Ainv_t <span class="ot">&lt;-</span> <span class="fu">tm</span>(Fi <span class="ot">&lt;-</span> <span class="fu">pn_inbreeding</span>(ped))</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">summary</span>(Fi<span class="sc">$</span>inbreeding)</span></code></pre></div>
+<pre><code>#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#&gt; 0.00000 0.00000 0.00241 0.00372 0.00348 0.50391</code></pre>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>pd <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> ped<span class="sc">$</span>id[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span>nf)])</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">8</span>); pd<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(pd))</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>t_ped <span class="ot">&lt;-</span> <span class="fu">tm</span>(mp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> pd, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">animal =</span> <span class="fu">effect</span>(id, <span class="at">pedigree =</span> ped))))</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">seconds_inbreeding =</span> <span class="fu">round</span>(Ainv_t, <span class="dv">2</span>), <span class="at">seconds_fit =</span> <span class="fu">round</span>(t_ped, <span class="dv">1</span>), <span class="at">engine =</span> <span class="fu">pn_get</span>(mp, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>engine)</span></code></pre></div>
+<pre><code>#&gt; seconds_inbreeding        seconds_fit             engine 
+#&gt;             &quot;0.02&quot;             &quot;16.1&quot;           &quot;sparse&quot;</code></pre>
+</div>
+<div id="large-spatial-trials" class="section level2">
+<h2>Large spatial trials</h2>
+<p>A field model on a large trial: the AR1 x AR1 precision matrix is
+sparse (each plot links only to its neighbours), but genotypes
+randomised over the whole field fill the equations in. A simulated trial
+of 60 rows by 50 columns (3,000 plots, 1,500 genotypes in two
+replicates):</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>fd <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>, <span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">60</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>fd<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(fd<span class="sc">$</span>row <span class="sc">&lt;=</span> <span class="dv">30</span>, <span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>fd<span class="sc">$</span>geno <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(r) <span class="fu">sample</span>(<span class="fu">sprintf</span>(<span class="st">&quot;G%04d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>)))))</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>fd<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1500</span>)[<span class="fu">as.integer</span>(fd<span class="sc">$</span>geno)] <span class="sc">+</span> <span class="fu">sin</span>(fd<span class="sc">$</span>row <span class="sc">/</span> <span class="dv">8</span>) <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> <span class="fu">cos</span>(fd<span class="sc">$</span>col <span class="sc">/</span> <span class="dv">6</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(fd), <span class="dv">0</span>, <span class="fl">0.7</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>t_field <span class="ot">&lt;-</span> <span class="fu">tm</span>(mf <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> fd, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">geno =</span> <span class="fu">effect</span>(geno)),</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>                         <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col)))</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">plots =</span> <span class="fu">nrow</span>(fd), <span class="at">seconds =</span> <span class="fu">round</span>(t_field, <span class="dv">1</span>), <span class="at">engine =</span> <span class="fu">pn_get</span>(mf, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>engine)</span></code></pre></div>
+<pre><code>#&gt;    plots  seconds   engine 
+#&gt;   &quot;3000&quot;    &quot;0.8&quot; &quot;sparse&quot;</code></pre>
+<div class="caution">
+<p>Spatial trials are the hardest case for every direct method: with
+randomly placed genotypes the factorisation fills in, and memory, not
+time, becomes the limit above about 10,000 plots on a laptop. For very
+large fields: fit replicates as separate trials
+(<code>field(by = rep)</code>), or use
+<code>engine = &quot;iterative&quot;</code>.</p>
+</div>
+</div>
+<div id="genome-scans" class="section level2">
+<h2>Genome scans</h2>
+<p>A scan tests every marker against the background of the fitted model.
+Its cost is the fit once, then one small generalised least-squares test
+per marker, so it grows with the number of markers times the number of
+records. The simulated individuals of the genomic example above, fitted
+with <code>markers =</code>, then scanned:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>scan_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">2000</span>), <span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">8000</span>), <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2000</span>), <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">8000</span>)), <span class="cf">function</span>(np) {</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sim_gs</span>(np[<span class="dv">1</span>], <span class="at">p =</span> np[<span class="dv">2</span>])</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  t_fit <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> s<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">g =</span> <span class="fu">effect</span>(id, <span class="at">markers =</span> s<span class="sc">$</span>M))))</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  t_scan <span class="ot">&lt;-</span> <span class="fu">tm</span>(g <span class="ot">&lt;-</span> <span class="fu">pn_gwas</span>(m, <span class="at">markers =</span> s<span class="sc">$</span>M))</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">individuals =</span> np[<span class="dv">1</span>], <span class="at">markers =</span> np[<span class="dv">2</span>], <span class="at">fit_seconds =</span> <span class="fu">round</span>(t_fit, <span class="dv">1</span>), <span class="at">scan_seconds =</span> <span class="fu">round</span>(t_scan, <span class="dv">1</span>),</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>             <span class="at">scan_microseconds_per_marker_and_individual =</span> <span class="fu">round</span>(<span class="dv">1</span>e6 <span class="sc">*</span> t_scan <span class="sc">/</span> <span class="fu">prod</span>(np), <span class="dv">3</span>))</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>}))</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>scan_t</span></code></pre></div>
+<pre><code>#&gt;   individuals markers fit_seconds scan_seconds scan_microseconds_per_marker_and_individual
+#&gt; 1        1000    2000         0.8          0.8                                       0.418
+#&gt; 2        1000    8000         1.1          2.7                                       0.331
+#&gt; 3        2000    2000         7.5          4.9                                       1.220
+#&gt; 4        2000    8000         7.0         10.7                                       0.668</code></pre>
+<div class="readit">
+<p>The scan itself is the cheap part: about 0.66 microseconds per marker
+and individual on this computer, so a scan of 50,000 markers on 2,000
+individuals takes 66 seconds or so. Beyond 6,000 records the scan works
+through the mixed model equations instead of the full covariance matrix
+(<code>pnuramm.gwas_dense_max</code>), so memory stays small. Stepwise,
+FarmCPU and BLINK searches refit the model a few times (one per step),
+so their cost is a few fits plus a few scans.</p>
+</div>
+</div>
+</div>
+<div id="part-3.-head-to-head-with-asreml-r" class="section level1">
+<h1>Part 3. Head to head with ASReml-R</h1>
+<p>Timings are only comparable on the same computer. This ASReml-R chunk
+times <strong>both</strong> packages on the computer where ASReml-R
+runs, on the 40-environment series of Part 2 (24,000 records,
+factor-analytic rank 1):</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>dbig <span class="ot">&lt;-</span> <span class="fu">sim_met</span>(<span class="dv">40</span>)</span></code></pre></div>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>t_asr <span class="ot">&lt;-</span> <span class="fu">system.time</span>(fit_big <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> y <span class="sc">~</span> env <span class="sc">+</span> env<span class="sc">:</span>rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">fa</span>(env, <span class="dv">1</span>)<span class="sc">:</span>genotype,</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>                                       <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> env), <span class="at">data =</span> dbig, <span class="at">maxit =</span> <span class="dv">50</span>))[[<span class="st">&quot;elapsed&quot;</span>]]</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>t_pn <span class="ot">&lt;-</span> <span class="fu">system.time</span>(m_big <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> dbig, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>                                   <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>                                   <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> env)))[[<span class="st">&quot;elapsed&quot;</span>]]</span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>f_big <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_big, <span class="st">&quot;fit&quot;</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>asr_big <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">seconds_asreml =</span> t_asr, <span class="at">seconds_pnuramm =</span> t_pn, <span class="at">loglik_asreml =</span> fit_big<span class="sc">$</span>loglik,</span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>             <span class="at">loglik_pnuramm =</span> f_big<span class="sc">$</span>loglik <span class="sc">+</span> (f_big<span class="sc">$</span>records <span class="sc">-</span> f_big<span class="sc">$</span>fixed_effects) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi))</span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a>asr_big</span></code></pre></div>
+<pre><code>#&gt;  seconds_asreml seconds_pnuramm   loglik_asreml  loglik_pnuramm 
+#&gt;           1.547           1.365      -15184.448      -15184.448 </code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-27 (macOS Tahoe 26.6; 3.1
+s)</p>
+</div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">seconds</td>
+<td align="right">1.365</td>
+<td align="right">1.547</td>
+</tr>
+<tr class="even">
+<td align="left">REML log-likelihood (ASReml-R scale)</td>
+<td align="right">-15184.400</td>
+<td align="right">-15184.400</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>Both packages fit the same model on the same computer, in the same R
+session; the log-likelihoods must agree. Larger problems, measured the
+same way on a MacBook Air (pnuraMM 0.9.86 and 0.9.87), are reported in
+the manual <em>Benchmarks and validation</em>.</p>
+</div>
+</div>
+<div id="part-4.-the-iterative-engine-up-close" class="section level1">
+<h1>Part 4. The iterative engine up close</h1>
+<p>The iterative engine never factorises the mixed model equations. It
+solves them by preconditioned conjugate gradients (each step is one
+multiplication by the sparse matrix) and replaces the exact traces REML
+needs by Monte Carlo estimates from random <strong>probe</strong>
+vectors. Two consequences follow, and both are visible in its
+output:</p>
+<ol style="list-style-type: decimal">
+<li>its estimates carry a small <strong>Monte Carlo error</strong>,
+which the fit notes report for every variance, and which shrinks as the
+number of probes grows (roughly as one over the square root of the
+probes);</li>
+<li>it gives <strong>no log-likelihood</strong>, so likelihood-ratio
+tests and information criteria need the dense or sparse engine.</li>
+</ol>
+<div id="how-many-probes" class="section level2">
+<h2>How many probes?</h2>
+<p>The same trial as in Part 1, fitted with 20, 100 and 400 probes
+(option <code>pnuramm.mc_probes</code>):</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>probe_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>  op <span class="ot">&lt;-</span> <span class="fu">options</span>(<span class="at">pnuramm.mc_probes =</span> p); <span class="fu">on.exit</span>(<span class="fu">options</span>(op))</span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">fit_e</span>(<span class="st">&quot;iterative&quot;</span>))</span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">probes =</span> p, <span class="at">genotype =</span> <span class="fu">pn_par</span>(m, <span class="st">&quot;genotype&quot;</span>), <span class="at">block =</span> <span class="fu">pn_par</span>(m, <span class="st">&quot;block&quot;</span>),</span>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a>             <span class="at">error =</span> <span class="fu">pn_par</span>(m, <span class="st">&quot;error&quot;</span>), <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">2</span>))</span>
+<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a>}</span>
+<span id="cb27-7"><a href="#cb27-7" tabindex="-1"></a>probes_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">100</span>, <span class="dv">400</span>), probe_fit))</span>
+<span id="cb27-8"><a href="#cb27-8" tabindex="-1"></a>probes_t<span class="sc">$</span>genotype_vs_exact <span class="ot">&lt;-</span> <span class="fu">round</span>(probes_t<span class="sc">$</span>genotype <span class="sc">/</span> vd <span class="sc">-</span> <span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" tabindex="-1"></a>probes_t</span></code></pre></div>
+<pre><code>#&gt;   probes genotype block  error seconds genotype_vs_exact
+#&gt; 1     20   431387 29742 193181    0.01           -0.0011
+#&gt; 2    100   431425 27202 193641    0.02           -0.0010
+#&gt; 3    400   431613 27777 193469    0.03           -0.0006</code></pre>
+<div class="readit">
+<p><code>genotype_vs_exact</code> is the relative difference from the
+exact (sparse) estimate: all within a few parts in a thousand. The block
+variance, a small variance estimated from few blocks, moves the most
+between runs; its standard error (in <code>pn_get(m, &quot;varcomp&quot;)</code>)
+is much larger than its Monte Carlo error, so the Monte Carlo error does
+not matter for any conclusion. The default, 100 probes, is the usual
+compromise.</p>
+</div>
+</div>
+<div id="reading-the-iterative-engines-notes" class="section level2">
+<h2>Reading the iterative engine’s notes</h2>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>m_it <span class="ot">&lt;-</span> res<span class="sc">$</span>iterative<span class="sc">$</span>m</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a><span class="fu">pn_get</span>(m_it, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>notes</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;Monte Carlo REML on the iterative engine (100 probes, 8 iterations): no log-likelihood; standard errors of BLUPs and BLUEs are Monte Carlo estimates; Monte Carlo error of the estimates genotype 4.9e+02, block 1.3e+03, error 3.2e+02; 0.0 s&quot;</code></pre>
+<div class="readit">
+<p>The notes say how many probes and iterations were used, that there is
+no log-likelihood, that standard errors of predictions are Monte Carlo
+estimates too, and the <strong>Monte Carlo error of every
+variance</strong>. Compare each Monte Carlo error with the variance’s
+standard error: when it is less than about a tenth of it, the iterative
+answer is as good as the exact one for every practical purpose.</p>
+</div>
+<div class="caution">
+<p><code>pn_lrt()</code>, <code>pn_compare()</code> and AIC/BIC need a
+log-likelihood: refit the two models with <code>engine = &quot;sparse&quot;</code>
+to test them. pnuraMM says so if you try with iterative fits.</p>
+</div>
+</div>
+</div>
+<div id="part-5.-markers-build-the-relationship-matrix-or-keep-the-markers" class="section level1">
+<h1>Part 5. Markers: build the relationship matrix, or keep the
+markers?</h1>
+<p>There are two ways to fit a genomic relationship from markers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑴</mi><annotation encoding="application/x-tex">\mathbf{M}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+individuals by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+markers):</p>
+<ul>
+<li><code>effect(id, kin = pn_kin(M))</code>: build the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math>
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>
+first. It needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">8n^2</annotation></semantics></math>
+bytes and its inverse costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math>;</li>
+<li><code>effect(id, markers = M)</code>: keep the markers as the factor
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑲</mi><mo>∝</mo><mi mathvariant="bold-italic">𝑾</mi><msup><mi mathvariant="bold-italic">𝑾</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\mathbf{K}\propto\mathbf{W}\mathbf{W}&#39;</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑾</mi><annotation encoding="application/x-tex">\mathbf{W}</annotation></semantics></math>
+the centred markers). The equations then have one row per marker, or per
+individual, whichever is smaller.</li>
+</ul>
+<p>The two give the <strong>same model</strong>, so the same likelihood.
+Which is faster depends on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>s_km <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="at">small_n =</span> <span class="dv">1000</span>, <span class="at">large_n =</span> <span class="dv">4000</span>), <span class="cf">function</span>(n) <span class="fu">sim_gs</span>(n, <span class="at">p =</span> <span class="dv">1500</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>km_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(s_km), <span class="cf">function</span>(k) {</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> s_km[[k]]</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>  t1 <span class="ot">&lt;-</span> <span class="fu">tm</span>({K <span class="ot">&lt;-</span> <span class="fu">pn_kin</span>(s<span class="sc">$</span>M); m1 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> s<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">additive =</span> <span class="fu">effect</span>(id, <span class="at">kin =</span> K)))})</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>  t2 <span class="ot">&lt;-</span> <span class="fu">tm</span>(m2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> s<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">additive =</span> <span class="fu">effect</span>(id, <span class="at">markers =</span> s<span class="sc">$</span>M))))</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">individuals =</span> <span class="fu">nrow</span>(s<span class="sc">$</span>M), <span class="at">markers =</span> <span class="fu">ncol</span>(s<span class="sc">$</span>M),</span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a>             <span class="at">MB_kin =</span> <span class="fu">round</span>(<span class="dv">8</span> <span class="sc">*</span> <span class="fu">nrow</span>(s<span class="sc">$</span>M)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">20</span>), <span class="at">MB_markers =</span> <span class="fu">round</span>(<span class="dv">8</span> <span class="sc">*</span> <span class="fu">prod</span>(<span class="fu">dim</span>(s<span class="sc">$</span>M)) <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">20</span>),</span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a>             <span class="at">seconds_kin =</span> <span class="fu">round</span>(t1, <span class="dv">1</span>), <span class="at">seconds_markers =</span> <span class="fu">round</span>(t2, <span class="dv">1</span>),</span>
+<span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a>             <span class="at">loglik_difference =</span> <span class="fu">signif</span>(<span class="fu">pn_get</span>(m1, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik <span class="sc">-</span> <span class="fu">pn_get</span>(m2, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="dv">2</span>))</span>
+<span id="cb32-9"><a href="#cb32-9" tabindex="-1"></a>}))</span>
+<span id="cb32-10"><a href="#cb32-10" tabindex="-1"></a>km_t</span></code></pre></div>
+<pre><code>#&gt;   individuals markers MB_kin MB_markers seconds_kin seconds_markers loglik_difference
+#&gt; 1        1000    1500      8         11         0.8             0.8   0.0000000000045
+#&gt; 2        4000    1500    122         46        80.8             6.9  -0.0000000001500</code></pre>
+<div class="readit">
+<p><strong>Columns.</strong> <code>MB_kin</code> is the memory of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>;
+<code>MB_markers</code> that of the marker matrix;
+<code>loglik_difference</code> is zero to rounding, so both ways fit the
+same model. At these sizes both take seconds, the ready matrix a little
+less. What changes with size is <strong>memory</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>
+grows with the square of the individuals (122 MB for 4,000, 7 GB for
+30,000), the marker matrix only in proportion to them. Beyond about
+10,000 individuals the matrix no longer fits a laptop’s memory while the
+markers still do. <code>pn_gs()</code> switches to the marker form by
+itself above 3,000 individuals
+(<code>options(pnuramm.gs_markers_from = )</code>), where it also avoids
+an eigen-decomposition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑲</mi><annotation encoding="application/x-tex">\mathbf{K}</annotation></semantics></math>
+that took minutes (178 s against 7 s for 6,000 individuals in pnuraMM
+0.9.88’s tests).</p>
+</div>
+<div class="recommend" title="What to use">
+<p>Up to a few thousand individuals: either. Beyond:
+<code>markers = M</code> (or simply <code>pn_gs()</code>), never a ready
+matrix: the matrix’s memory, not the time, is what runs out.</p>
+</div>
+</div>
+<div id="part-6.-growing-the-model-not-the-data" class="section level1">
+<h1>Part 6. Growing the model, not the data</h1>
+<p>Time also grows with the number of <strong>variance
+parameters</strong>. A pattern across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+environments costs:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Pattern</th>
+<th align="left">Parameters for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+environments</th>
+<th align="right"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k = 7</annotation></semantics></math></th>
+<th align="right"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">k = 40</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>&quot;same&quot;</code></td>
+<td align="left">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left"><code>&quot;separate&quot;</code></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td align="right">7</td>
+<td align="right">40</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>&quot;uniform&quot;</code> + <code>separate_var</code></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k + 1</annotation></semantics></math></td>
+<td align="right">8</td>
+<td align="right">41</td>
+</tr>
+<tr class="even">
+<td align="left"><code>&quot;factor&quot;</code>, rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k(r+1) - r(r-1)/2</annotation></semantics></math></td>
+<td align="right">14 (r=1), 20 (r=2)</td>
+<td align="right">80 (r=1), 119 (r=2)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>&quot;free&quot;</code></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k(k+1)/2</annotation></semantics></math></td>
+<td align="right">28</td>
+<td align="right">820</td>
+</tr>
+</tbody>
+</table>
+<p><code>fit = FALSE</code> counts them for you before anything is
+fitted:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>d40 <span class="ot">&lt;-</span> <span class="fu">sim_met</span>(<span class="dv">40</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>count_par <span class="ot">&lt;-</span> <span class="cf">function</span>(g) {        <span class="co"># g: the genotype term, written as in pnura()</span></span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">eval</span>(<span class="fu">substitute</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d40, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> g),</span>
+<span id="cb34-4"><a href="#cb34-4" tabindex="-1"></a>                             <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> env), <span class="at">fit =</span> <span class="cn">FALSE</span>)))</span>
+<span id="cb34-5"><a href="#cb34-5" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">pn_get</span>(x, <span class="st">&quot;terms&quot;</span>)<span class="sc">$</span>parameters, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" tabindex="-1"></a>}</span>
+<span id="cb34-7"><a href="#cb34-7" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pattern =</span> <span class="fu">c</span>(<span class="st">&quot;same&quot;</span>, <span class="st">&quot;separate&quot;</span>, <span class="st">&quot;factor, rank 1&quot;</span>, <span class="st">&quot;factor, rank 2&quot;</span>, <span class="st">&quot;free&quot;</span>),</span>
+<span id="cb34-8"><a href="#cb34-8" tabindex="-1"></a>           <span class="at">parameters_with_40_error_variances =</span> <span class="fu">c</span>(</span>
+<span id="cb34-9"><a href="#cb34-9" tabindex="-1"></a>             <span class="fu">count_par</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;same&quot;</span>)),</span>
+<span id="cb34-10"><a href="#cb34-10" tabindex="-1"></a>             <span class="fu">count_par</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)),</span>
+<span id="cb34-11"><a href="#cb34-11" tabindex="-1"></a>             <span class="fu">count_par</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb34-12"><a href="#cb34-12" tabindex="-1"></a>             <span class="fu">count_par</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">2</span>)),</span>
+<span id="cb34-13"><a href="#cb34-13" tabindex="-1"></a>             <span class="fu">count_par</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))))</span></code></pre></div>
+<pre><code>#&gt;          pattern parameters_with_40_error_variances
+#&gt; 1           same                                 41
+#&gt; 2       separate                                 80
+#&gt; 3 factor, rank 1                                120
+#&gt; 4 factor, rank 2                                159
+#&gt; 5           free                                860</code></pre>
+<div class="readit">
+<p>The counts include the 40 error variances (one per trial). An
+unstructured (<code>&quot;free&quot;</code>) matrix of 40 trials has 820 genetic
+parameters: every iteration must update all of them, and the data rarely
+carry enough information to estimate them. A factor-analytic pattern of
+rank 1 or 2 describes the same correlations with a tenth of the
+parameters.</p>
+</div>
+<div id="the-real-series-rank-1-2-and-3" class="section level2">
+<h2>The real series: rank 1, 2 and 3</h2>
+<p>The IRRI drought series (7 trials, 200 lines, 2,800 plots), fitted
+with factor-analytic patterns of increasing rank:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>dr_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">pnura</span>(<span class="at">data =</span> dr, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>                            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> r),</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>                                          <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>                            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb36-5"><a href="#cb36-5" tabindex="-1"></a>fa_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(r) {</span>
+<span id="cb36-6"><a href="#cb36-6" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">dr_fit</span>(r)); f <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)</span>
+<span id="cb36-7"><a href="#cb36-7" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">rank =</span> r, <span class="at">parameters =</span> f<span class="sc">$</span>variance_parameters, <span class="at">iterations =</span> f<span class="sc">$</span>iterations, <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">1</span>),</span>
+<span id="cb36-8"><a href="#cb36-8" tabindex="-1"></a>             <span class="at">loglik =</span> <span class="fu">round</span>(f<span class="sc">$</span>loglik, <span class="dv">1</span>), <span class="at">aic =</span> <span class="fu">round</span>(f<span class="sc">$</span>aic, <span class="dv">1</span>), <span class="at">engine =</span> f<span class="sc">$</span>engine)</span>
+<span id="cb36-9"><a href="#cb36-9" tabindex="-1"></a>}))</span>
+<span id="cb36-10"><a href="#cb36-10" tabindex="-1"></a>fa_t</span></code></pre></div>
+<pre><code>#&gt;   rank parameters iterations seconds loglik   aic engine
+#&gt; 1    1         28          8     0.1 -22005 44061 sparse
+#&gt; 2    2         34          8     0.6 -21994 44050 sparse
+#&gt; 3    3         39          6     0.9 -21987 44046 sparse</code></pre>
+<div class="readit">
+<p>Each extra factor adds about one parameter per trial and a little
+time; the log-likelihood rises (or stays) and AIC says whether the rise
+is worth the parameters. pnuraMM starts rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+from the fit of rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math>
+(option <code>pnuramm.fa_step</code>, the note in
+<code>pn_get(m, &quot;fit&quot;)$notes</code>), which keeps the iterations few.
+Choosing the rank is taught in the manual <em>Multi-environment trials
+and G x E</em>; <code>pn_choose_rank()</code> does it for you.</p>
+</div>
+</div>
+</div>
+<div id="part-7.-one-stage-or-two-stages" class="section level1">
+<h1>Part 7. One stage or two stages?</h1>
+<p>With very many trials, a two-stage analysis is the classic way to
+save time: each trial first gives its genotype means and their errors
+(stage 1), then the means of all trials are analysed together (stage 2).
+pnuraMM’s <code>pn_stagewise()</code> carries the full error covariance
+of each trial’s means into stage 2, so the result stays close to one
+stage. On the simulated series of 10 trials (6,000 plots):</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a>d10 <span class="ot">&lt;-</span> <span class="fu">sim_met</span>(<span class="dv">10</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>t_one <span class="ot">&lt;-</span> <span class="fu">tm</span>(one <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d10, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a>                         <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>)),</span>
+<span id="cb39-3"><a href="#cb39-3" tabindex="-1"></a>                         <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> env)))</span>
+<span id="cb39-4"><a href="#cb39-4" tabindex="-1"></a>t_two <span class="ot">&lt;-</span> <span class="fu">tm</span>(two <span class="ot">&lt;-</span> <span class="fu">pn_stagewise</span>(d10, <span class="at">trait =</span> y, <span class="at">geno =</span> genotype, <span class="at">trial =</span> env, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb39-5"><a href="#cb39-5" tabindex="-1"></a>                                <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>))</span>
+<span id="cb39-6"><a href="#cb39-6" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(one, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>); b2 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(two, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;g&quot;</span>)</span>
+<span id="cb39-7"><a href="#cb39-7" tabindex="-1"></a>key <span class="ot">&lt;-</span> <span class="cf">function</span>(b) <span class="fu">paste</span>(b<span class="sc">$</span>level, b<span class="sc">$</span>across)</span>
+<span id="cb39-8"><a href="#cb39-8" tabindex="-1"></a><span class="fu">c</span>(<span class="at">seconds_one_stage =</span> <span class="fu">round</span>(t_one, <span class="dv">1</span>), <span class="at">seconds_two_stage =</span> <span class="fu">round</span>(t_two, <span class="dv">1</span>),</span>
+<span id="cb39-9"><a href="#cb39-9" tabindex="-1"></a>  <span class="at">correlation_of_predictions =</span> <span class="fu">round</span>(<span class="fu">cor</span>(b1<span class="sc">$</span>value, b2<span class="sc">$</span>value[<span class="fu">match</span>(<span class="fu">key</span>(b1), <span class="fu">key</span>(b2))]), <span class="dv">4</span>))</span></code></pre></div>
+<pre><code>#&gt;          seconds_one_stage          seconds_two_stage correlation_of_predictions 
+#&gt;                        0.1                        6.6                        1.0</code></pre>
+<div class="readit">
+<p>The two analyses rank the genotypes almost identically (0.1 seconds
+for one stage, 6.6 for two). Stage 2 carries a <strong>known</strong>
+error covariance, block by trial (the means of one trial are correlated
+through its design, those of different trials are not); pnuraMM fits it
+on the sparse engine trial by trial, as it fits field errors, so stage 2
+grows with the size of each trial’s block rather than with the square of
+all the means (since 0.9.88; earlier it was dense and stopped near 6,000
+means). Two stages pay off when each trial needs its own heavy field
+model, or when the trials were analysed by different teams; for many
+trials with simple designs, one stage is exact and much faster, as
+here.</p>
+</div>
+</div>
+<div id="part-8.-hybrids-by-the-hundred-thousand" class="section level1">
+<h1>Part 8. Hybrids by the hundred thousand</h1>
+<p>Predicting every cross of two pools of parents is the largest problem
+most breeders meet: 150 females by 100 males are 15,000 possible
+hybrids, of which a few thousand are tested. <code>pn_hybrid()</code>
+never forms the hybrid-by-hybrid matrix; it applies the product of the
+two parental relationships without writing it down (a Kronecker
+product), and with many crosses it chooses the iterative engine
+itself.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>); nf <span class="ot">&lt;-</span> <span class="dv">150</span>; nm <span class="ot">&lt;-</span> <span class="dv">100</span>; p <span class="ot">&lt;-</span> <span class="dv">600</span></span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a>Mf <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rbinom</span>(nf <span class="sc">*</span> p, <span class="dv">2</span>, <span class="fl">0.3</span>), nf, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">sprintf</span>(<span class="st">&quot;F%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>nf), <span class="fu">sprintf</span>(<span class="st">&quot;m%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>p)))</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a>Mm <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rbinom</span>(nm <span class="sc">*</span> p, <span class="dv">2</span>, <span class="fl">0.3</span>), nm, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">sprintf</span>(<span class="st">&quot;M%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>nm), <span class="fu">sprintf</span>(<span class="st">&quot;m%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span>p)))</span>
+<span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">scale</span>(Mf, <span class="at">scale =</span> <span class="cn">FALSE</span>) <span class="sc">%*%</span> <span class="fu">rnorm</span>(p, <span class="dv">0</span>, <span class="fl">0.05</span>)); gm <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">scale</span>(Mm, <span class="at">scale =</span> <span class="cn">FALSE</span>) <span class="sc">%*%</span> <span class="fu">rnorm</span>(p, <span class="dv">0</span>, <span class="fl">0.05</span>))</span>
+<span id="cb41-5"><a href="#cb41-5" tabindex="-1"></a>allc <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">female =</span> <span class="fu">rownames</span>(Mf), <span class="at">male =</span> <span class="fu">rownames</span>(Mm), <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" tabindex="-1"></a>hd <span class="ot">&lt;-</span> allc[<span class="fu">sample</span>(<span class="fu">nrow</span>(allc), <span class="dv">3000</span>), ]</span>
+<span id="cb41-7"><a href="#cb41-7" tabindex="-1"></a>hd<span class="sc">$</span>yield <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> gf[hd<span class="sc">$</span>female] <span class="sc">+</span> gm[hd<span class="sc">$</span>male] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(hd), <span class="dv">0</span>, <span class="fl">0.5</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a>t_h <span class="ot">&lt;-</span> <span class="fu">tm</span>(h <span class="ot">&lt;-</span> <span class="fu">pn_hybrid</span>(hd, <span class="at">trait =</span> yield, <span class="at">female =</span> female, <span class="at">male =</span> male,</span>
+<span id="cb42-2"><a href="#cb42-2" tabindex="-1"></a>                         <span class="at">female_markers =</span> Mf, <span class="at">male_markers =</span> Mm, <span class="at">sca =</span> <span class="st">&quot;product&quot;</span>))</span>
+<span id="cb42-3"><a href="#cb42-3" tabindex="-1"></a><span class="fu">pn_get</span>(h, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;         term parameter estimate      se at_boundary
+#&gt; 1 gca_female  variance  0.61693 0.07341       FALSE
+#&gt; 2   gca_male  variance  0.59553 0.08615       FALSE
+#&gt; 3        sca  variance  0.05424 0.02335       FALSE
+#&gt; 4      error  variance  0.20169 0.02404       FALSE</code></pre>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a>cc <span class="ot">&lt;-</span> <span class="fu">pn_crosses</span>(h)</span>
+<span id="cb44-2"><a href="#cb44-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">seconds =</span> <span class="fu">round</span>(t_h, <span class="dv">1</span>), <span class="at">engine =</span> <span class="fu">pn_get</span>(h, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>engine, <span class="at">crosses_predicted =</span> <span class="fu">nrow</span>(cc), <span class="at">tested =</span> <span class="fu">sum</span>(cc<span class="sc">$</span>tested),</span>
+<span id="cb44-3"><a href="#cb44-3" tabindex="-1"></a>           <span class="at">accuracy_untested =</span> <span class="fu">round</span>(<span class="fu">cor</span>(cc<span class="sc">$</span>predicted[<span class="sc">!</span>cc<span class="sc">$</span>tested], (gf[cc<span class="sc">$</span>female] <span class="sc">+</span> gm[cc<span class="sc">$</span>male])[<span class="sc">!</span>cc<span class="sc">$</span>tested]), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;   seconds    engine crosses_predicted tested accuracy_untested
+#&gt; 1    14.6 iterative             15000   3000              0.99</code></pre>
+<div class="readit">
+<p><strong>Messages.</strong> Marker relationships centred on the sample
+are singular (their rows sum to zero); for the Kronecker product pnuraMM
+adds a tiny ridge (one ten-thousandth of the mean diagonal) and says so.
+<strong>Variances.</strong> General combining ability of each pool
+(<code>gca_female</code>, <code>gca_male</code>), specific combining
+ability (<code>sca</code>) and error. The simulation had no specific
+combining ability; its estimate is small and its Monte Carlo REML error
+is in the notes. <strong>Accuracy.</strong> The 12,000 untested hybrids
+are predicted from their parents’ markers with a correlation of 0.990 to
+their true values.</p>
+</div>
+</div>
+<div id="part-9.-how-much-memory" class="section level1">
+<h1>Part 9. How much memory?</h1>
+<p>The dense engine holds the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math>
+covariance of the records; a ready relationship matrix holds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">8n^2</annotation></semantics></math>
+bytes. The equations engines hold only the non-zero elements. A quick
+table, so that you know before you start:</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>e3, <span class="dv">5</span>e3, <span class="dv">1</span>e4, <span class="dv">2</span>e4, <span class="dv">5</span>e4, <span class="dv">1</span>e5)</span>
+<span id="cb46-2"><a href="#cb46-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">size =</span> <span class="fu">format</span>(n, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb46-3"><a href="#cb46-3" tabindex="-1"></a>           <span class="at">dense_matrix_GB =</span> <span class="fu">signif</span>(<span class="dv">8</span> <span class="sc">*</span> n<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">30</span>, <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;      size dense_matrix_GB
+#&gt; 1   1,000          0.0075
+#&gt; 2   5,000          0.1900
+#&gt; 3  10,000          0.7500
+#&gt; 4  20,000          3.0000
+#&gt; 5  50,000         19.0000
+#&gt; 6 100,000         75.0000</code></pre>
+<div class="readit">
+<p>A dense matrix of 20,000 rows needs 3 GB, of 50,000 rows 19 GB and of
+100,000 rows 75 GB: beyond a laptop. This is why pnuraMM keeps markers
+as markers, pedigrees as their sparse inverse and spatial fields as
+sparse precision matrices, and why <code>engine = &quot;auto&quot;</code> uses the
+dense engine only for small problems.</p>
+</div>
+</div>
+<div id="part-10.-when-data-grow" class="section level1">
+<h1>Part 10. When data grow</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Symptom</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">A relationship matrix of many thousands of
+individuals</td>
+<td align="left">give <code>markers =</code> or <code>pedigree =</code>
+instead of a ready matrix (<code>kin =</code>)</td>
+</tr>
+<tr class="even">
+<td align="left">A spatial trial of tens of thousands of plots</td>
+<td align="left">fit replicates or blocks as separate trials
+(<code>field(by = )</code>), or <code>engine = &quot;iterative&quot;</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Hundreds of thousands of crosses (hybrids)</td>
+<td align="left"><code>pn_hybrid(..., engine = &quot;iterative&quot;)</code>: it
+never forms the cross-by-cross matrix</td>
+</tr>
+<tr class="even">
+<td align="left">A slow fit on a large dense block</td>
+<td align="left">an optimised BLAS (Apple Accelerate, OpenBLAS, MKL)
+speeds the dense parts several times</td>
+</tr>
+<tr class="odd">
+<td align="left">Many traits or environments with
+<code>&quot;free&quot;</code></td>
+<td align="left"><code>&quot;factor&quot;</code> with a low rank: far fewer
+parameters, faster and more stable</td>
+</tr>
+<tr class="even">
+<td align="left">Not sure a model fits at all</td>
+<td align="left"><code>pnura(..., fit = FALSE)</code> describes it and
+counts its parameters instantly</td>
+</tr>
+<tr class="odd">
+<td align="left">Two-stage instead of one</td>
+<td align="left"><code>pn_stagewise()</code>: trials analysed one by
+one, then their means together</td>
+</tr>
+</tbody>
+</table>
+<div id="options-that-matter-for-speed" class="section level2">
+<h2>Options that matter for speed</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Option</th>
+<th align="left">Default</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>pnuramm.cores</code></td>
+<td align="left">physical cores minus one, at most 4</td>
+<td align="left">parallel processes for functions that fit many models
+(haplotype scans, bootstraps)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pnuramm.mc_probes</code></td>
+<td align="left">100</td>
+<td align="left">probes of the iterative engine’s Monte Carlo REML
+(more: smaller Monte Carlo error)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pnuramm.pcg_tol</code></td>
+<td align="left">1e-10</td>
+<td align="left">tolerance of the conjugate-gradient solver</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pnuramm.fa_step</code></td>
+<td align="left">TRUE</td>
+<td align="left">factor-analytic models of rank 2 and more start from
+the fit with one factor less</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pnuramm.fa_both</code></td>
+<td align="left">TRUE</td>
+<td align="left">… and from the default warm-up too; the higher maximum
+is kept (FALSE: one start, faster)</td>
+</tr>
+<tr class="even">
+<td align="left">environment variable <code>PNURAMM_BLAS</code></td>
+<td align="left">timed once</td>
+<td align="left">1 forces the system BLAS for large dense blocks, 0
+pnuraMM’s own kernels</td>
+</tr>
+<tr class="odd">
+<td align="left">environment variable <code>PNURAMM_THREADS</code></td>
+<td align="left">the computer’s cores, at most 8</td>
+<td align="left">threads of the compiled parts (set before loading
+pnuraMM)</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p>pnuraMM uses the cores of the computer (up to 8) for its compiled
+parts; results are the same for any number of threads, up to
+rounding.</p>
+</div>
+</div>
+<div id="many-fits-at-once-cores" class="section level2">
+<h2>Many fits at once: cores</h2>
+<p>Bootstraps, simulations and haplotype scans fit the same model many
+times; pnuraMM spreads those fits over separate processes
+(<code>pnuramm.cores</code>, physical cores minus one, at most 4 by
+default; on Windows they run one after another). The same 100-refit
+bootstrap of a genomic model (1,000 individuals, 2,000 markers), with
+one process and with the default:</p>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a>s5 <span class="ot">&lt;-</span> <span class="fu">sim_gs</span>(<span class="dv">1000</span>)</span>
+<span id="cb48-2"><a href="#cb48-2" tabindex="-1"></a>m_boot <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> s5<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">g =</span> <span class="fu">effect</span>(id, <span class="at">markers =</span> s5<span class="sc">$</span>M)))</span>
+<span id="cb48-3"><a href="#cb48-3" tabindex="-1"></a>n_cores <span class="ot">&lt;-</span> <span class="fu">getOption</span>(<span class="st">&quot;pnuramm.cores&quot;</span>, <span class="fu">max</span>(<span class="dv">1</span><span class="dt">L</span>, <span class="fu">min</span>(<span class="dv">4</span><span class="dt">L</span>, parallel<span class="sc">::</span><span class="fu">detectCores</span>(<span class="at">logical =</span> <span class="cn">FALSE</span>) <span class="sc">-</span> <span class="dv">1</span><span class="dt">L</span>)))</span>
+<span id="cb48-4"><a href="#cb48-4" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">options</span>(<span class="at">pnuramm.cores =</span> <span class="dv">1</span>); t_one <span class="ot">&lt;-</span> <span class="fu">tm</span>(b1 <span class="ot">&lt;-</span> <span class="fu">pn_intervals</span>(m_boot, <span class="at">method =</span> <span class="st">&quot;bootstrap&quot;</span>, <span class="at">draws =</span> <span class="dv">100</span>)); <span class="fu">options</span>(op)</span>
+<span id="cb48-5"><a href="#cb48-5" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">options</span>(<span class="at">pnuramm.cores =</span> <span class="fu">max</span>(<span class="dv">2</span><span class="dt">L</span>, n_cores)); t_many <span class="ot">&lt;-</span> <span class="fu">tm</span>(b2 <span class="ot">&lt;-</span> <span class="fu">pn_intervals</span>(m_boot, <span class="at">method =</span> <span class="st">&quot;bootstrap&quot;</span>, <span class="at">draws =</span> <span class="dv">100</span>)); <span class="fu">options</span>(op)</span>
+<span id="cb48-6"><a href="#cb48-6" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">processes =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">max</span>(<span class="dv">2</span><span class="dt">L</span>, n_cores)), <span class="at">seconds =</span> <span class="fu">round</span>(<span class="fu">c</span>(t_one, t_many), <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>#&gt;   processes seconds
+#&gt; 1         1     2.9
+#&gt; 2         4     2.0</code></pre>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a>b2[, <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;lower&quot;</span>, <span class="st">&quot;upper&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;             name estimate  lower  upper
+#&gt; 1     g variance   0.4015 0.2867 0.4916
+#&gt; 2 error variance   0.5210 0.4390 0.6235</code></pre>
+<div class="readit">
+<p>The bootstrap draws its data sets from its own seed before they are
+spread over the processes, so one process and 4 give the same interval,
+1.5 times faster with more processes here (a computer with more cores
+gains more, up to the number of processes).</p>
+</div>
+</div>
+<div id="cross-validation-a-refit-per-fold" class="section level2">
+<h2>Cross-validation: a refit per fold</h2>
+<p><code>pn_cv()</code> refits the model once per fold and repeat, each
+time with a part of the individuals hidden, so its cost is the number of
+folds times repeats times one fit. The genomic model above, 1,000
+individuals:</p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a>cv_t <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">1</span>), <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">1</span>), <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">2</span>)), <span class="cf">function</span>(fr) {</span>
+<span id="cb52-2"><a href="#cb52-2" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(cv <span class="ot">&lt;-</span> <span class="fu">pn_cv</span>(m_boot, <span class="at">folds =</span> fr[<span class="dv">1</span>], <span class="at">repeats =</span> fr[<span class="dv">2</span>], <span class="at">seed =</span> <span class="dv">1</span>))</span>
+<span id="cb52-3"><a href="#cb52-3" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">folds =</span> fr[<span class="dv">1</span>], <span class="at">repeats =</span> fr[<span class="dv">2</span>], <span class="at">fits =</span> <span class="fu">prod</span>(fr), <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">1</span>), <span class="at">seconds_per_fit =</span> <span class="fu">round</span>(t <span class="sc">/</span> <span class="fu">prod</span>(fr), <span class="dv">2</span>),</span>
+<span id="cb52-4"><a href="#cb52-4" tabindex="-1"></a>             <span class="at">predictive_ability =</span> <span class="fu">round</span>(<span class="fu">mean</span>(cv<span class="sc">$</span>ability), <span class="dv">3</span>))</span>
+<span id="cb52-5"><a href="#cb52-5" tabindex="-1"></a>}))</span>
+<span id="cb52-6"><a href="#cb52-6" tabindex="-1"></a>cv_t</span></code></pre></div>
+<pre><code>#&gt;   folds repeats fits seconds seconds_per_fit predictive_ability
+#&gt; 1     5       1    5     3.4            0.68              0.269
+#&gt; 2    10       1   10     6.9            0.69              0.291
+#&gt; 3     5       2   10     6.7            0.67              0.281</code></pre>
+<div class="readit">
+<p>The time per fit stays about the same (0.67 to 0.69 seconds), so ten
+folds cost about twice five, and a second repeat doubles it again. The
+number of folds sets how many individuals each fit learns from (four
+fifths with five folds, nine tenths with ten); repeats average over
+other splits. With large data, compare candidate models on the same
+folds (<code>seed =</code>) and add repeats only when the differences
+are small.</p>
+</div>
+</div>
+</div>
+<div id="part-11.-refitting-and-keeping-fits" class="section level1">
+<h1>Part 11. Refitting and keeping fits</h1>
+<p>Large analyses are rarely fitted once: a trial is added, an outlier
+removed, a term changed. Two habits save most of the time.</p>
+<div id="start-from-the-last-estimates" class="section level2">
+<h2>Start from the last estimates</h2>
+<p><code>start =</code> takes starting values in the layout of
+<code>hold =</code>; the estimates of an earlier fit are the best start
+for a model that changed a little. Parameters that ended at a bound (a
+variance at zero) are given as <code>NA</code>: pnuraMM starts them
+itself.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" tabindex="-1"></a>fa2 <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">start =</span> <span class="cn">NULL</span>) <span class="fu">pnura</span>(<span class="at">data =</span> dr, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb54-2"><a href="#cb54-2" tabindex="-1"></a>  <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">2</span>),</span>
+<span id="cb54-3"><a href="#cb54-3" tabindex="-1"></a>                <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb54-4"><a href="#cb54-4" tabindex="-1"></a>  <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment), <span class="at">start =</span> start)</span>
+<span id="cb54-5"><a href="#cb54-5" tabindex="-1"></a>t_cold <span class="ot">&lt;-</span> <span class="fu">tm</span>(m_cold <span class="ot">&lt;-</span> <span class="fu">fa2</span>())</span>
+<span id="cb54-6"><a href="#cb54-6" tabindex="-1"></a>vs <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_cold, <span class="st">&quot;varcomp&quot;</span>); vs<span class="sc">$</span>estimate[vs<span class="sc">$</span>at_boundary] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb54-7"><a href="#cb54-7" tabindex="-1"></a>start_from <span class="ot">&lt;-</span> <span class="fu">split</span>(vs<span class="sc">$</span>estimate, vs<span class="sc">$</span>term)[<span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;error&quot;</span>)]</span>
+<span id="cb54-8"><a href="#cb54-8" tabindex="-1"></a>t_warm <span class="ot">&lt;-</span> <span class="fu">tm</span>(m_warm <span class="ot">&lt;-</span> <span class="fu">fa2</span>(<span class="at">start =</span> start_from))</span>
+<span id="cb54-9"><a href="#cb54-9" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">fit =</span> <span class="fu">c</span>(<span class="st">&quot;from pnuraMM&#39;s own start&quot;</span>, <span class="st">&quot;from the last estimates&quot;</span>),</span>
+<span id="cb54-10"><a href="#cb54-10" tabindex="-1"></a>           <span class="at">seconds =</span> <span class="fu">round</span>(<span class="fu">c</span>(t_cold, t_warm), <span class="dv">2</span>),</span>
+<span id="cb54-11"><a href="#cb54-11" tabindex="-1"></a>           <span class="at">iterations =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(m_cold, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>iterations, <span class="fu">pn_get</span>(m_warm, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>iterations),</span>
+<span id="cb54-12"><a href="#cb54-12" tabindex="-1"></a>           <span class="at">loglik =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(m_cold, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_get</span>(m_warm, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik))</span></code></pre></div>
+<pre><code>#&gt;                        fit seconds iterations loglik
+#&gt; 1 from pnuraMM&#39;s own start    0.53          8 -21994
+#&gt; 2  from the last estimates    0.10          4 -21994</code></pre>
+<div class="readit">
+<p>The same maximum (the estimates do not depend on the start when the
+fit converges), in a fraction of the iterations. On a model that takes
+minutes, this turns a refit into seconds.
+<code>split(vs$estimate, vs$term)</code> gives the named list
+<code>start =</code> wants; check its names against your terms.</p>
+</div>
+</div>
+<div id="keep-the-fitted-model" class="section level2">
+<h2>Keep the fitted model</h2>
+<p>A fitted model is an ordinary R object: save it, and every table and
+figure can be drawn again later without refitting.</p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" tabindex="-1"></a>f_model <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;fa2_drought.rds&quot;</span>)</span>
+<span id="cb56-2"><a href="#cb56-2" tabindex="-1"></a><span class="fu">saveRDS</span>(m_cold, f_model)</span>
+<span id="cb56-3"><a href="#cb56-3" tabindex="-1"></a>m_back <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(f_model)</span>
+<span id="cb56-4"><a href="#cb56-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">size_in_memory_MB =</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(<span class="fu">object.size</span>(m_cold)) <span class="sc">/</span> <span class="dv">1</span>e6, <span class="dv">2</span>), <span class="at">size_on_disk_MB =</span> <span class="fu">round</span>(<span class="fu">file.size</span>(f_model) <span class="sc">/</span> <span class="dv">1</span>e6, <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt; size_in_memory_MB   size_on_disk_MB 
+#&gt;              0.39              0.12</code></pre>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="fu">identical</span>(<span class="fu">pn_get</span>(m_back, <span class="st">&quot;varcomp&quot;</span>), <span class="fu">pn_get</span>(m_cold, <span class="st">&quot;varcomp&quot;</span>))</span></code></pre></div>
+<pre><code>#&gt; [1] TRUE</code></pre>
+<div class="readit">
+<p>The model keeps its call, data, estimates and results, not the large
+matrices of the fit, so it stays small (here a fraction of a megabyte
+for 2800 records). Keep it with the script:
+<code>pn_syntax(m_back)</code> prints the call that made it, and
+<code>pn_means()</code>, <code>pn_plot()</code> and
+<code>pn_report()</code> work on the saved model. Functions that need
+the fitted equations again (<code>pn_intervals()</code>,
+<code>pn_lrt()</code>, genome scans) rebuild them from the kept
+data.</p>
+</div>
+</div>
+</div>
+<div id="part-12.-common-mistakes" class="section level1">
+<h1>Part 12. Common mistakes</h1>
+<div class="caution" title="1. A ready relationship matrix of tens of thousands">
+<p><code>effect(id, kin = pn_kin(M))</code> with 30,000 lines builds a 7
+GB matrix before anything is fitted. Give <code>markers = M</code> (or
+use <code>pn_gs()</code>): same model, a fraction of the memory.</p>
+</div>
+<div class="caution" title="2. &quot;free&quot; across many trials">
+<p><code>pattern = &quot;free&quot;</code> across 40 trials asks for 820 genetic
+parameters. Use <code>&quot;factor&quot;</code> with rank 1 to 3 and
+<code>pn_choose_rank()</code>.</p>
+</div>
+<div class="caution" title="3. Tests on iterative fits">
+<p>The iterative engine gives no log-likelihood. For
+<code>pn_lrt()</code>, <code>pn_compare()</code> or AIC, refit with
+<code>engine = &quot;sparse&quot;</code>.</p>
+</div>
+<div class="caution" title="4. Timing the first call">
+<p>The first call in an R session loads compiled code and, on the first
+large dense block, times the BLAS once. Time the second call when you
+compare.</p>
+</div>
+<div class="caution" title="5. Comparing timings across computers">
+<p>A timing means something only beside another timing on the same
+computer. Run both packages in the same session (as Part 3 does) before
+concluding that one is faster.</p>
+</div>
+</div>
+<div id="part-13.-exercises" class="section level1">
+<h1>Part 13. Exercises</h1>
+<div class="practice" title="Exercise 1">
+<p>Fit the 10-environment series of Part 2 with
+<code>pattern = &quot;free&quot;</code> and with
+<code>pattern = &quot;factor&quot;, rank = 1</code>. Compare the parameters,
+seconds and AIC.</p>
+</div>
+<div class="practice" title="Exercise 2">
+<p>In Part 5, increase the markers to 6,000 for the 1,000-individual
+population. Which form is faster now, and why?</p>
+</div>
+<div class="practice" title="Exercise 3">
+<p>Fit the trial of Part 1 with the iterative engine and 1,000 probes.
+How much smaller is the Monte Carlo error of the genetic variance than
+with 100 probes? Is it what one over the square root of the probes
+predicts?</p>
+</div>
+<div id="solutions" class="section level2">
+<h2>Solutions</h2>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a>fit10 <span class="ot">&lt;-</span> <span class="cf">function</span>(g) {</span>
+<span id="cb60-2"><a href="#cb60-2" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">tm</span>(m <span class="ot">&lt;-</span> <span class="fu">eval</span>(<span class="fu">substitute</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d10, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(env, <span class="fu">cross</span>(env, rep)),</span>
+<span id="cb60-3"><a href="#cb60-3" tabindex="-1"></a>                                     <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> g), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> env)))))</span>
+<span id="cb60-4"><a href="#cb60-4" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)</span>
+<span id="cb60-5"><a href="#cb60-5" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">parameters =</span> f<span class="sc">$</span>variance_parameters, <span class="at">seconds =</span> <span class="fu">round</span>(t, <span class="dv">1</span>), <span class="at">aic =</span> <span class="fu">round</span>(f<span class="sc">$</span>aic, <span class="dv">1</span>))</span>
+<span id="cb60-6"><a href="#cb60-6" tabindex="-1"></a>}</span>
+<span id="cb60-7"><a href="#cb60-7" tabindex="-1"></a>sol1 <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>, <span class="fu">fit10</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))),</span>
+<span id="cb60-8"><a href="#cb60-8" tabindex="-1"></a>              <span class="fu">cbind</span>(<span class="at">pattern =</span> <span class="st">&quot;factor, rank 1&quot;</span>, <span class="fu">fit10</span>(<span class="fu">effect</span>(genotype, <span class="at">across =</span> env, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>))))</span>
+<span id="cb60-9"><a href="#cb60-9" tabindex="-1"></a>sol1</span></code></pre></div>
+<pre><code>#&gt;          pattern parameters seconds   aic
+#&gt; 1           free         65     0.1 19245
+#&gt; 2 factor, rank 1         30     0.1 19212</code></pre>
+<div class="readit">
+<p>The free pattern has 55 genetic parameters against 20 for rank 1. The
+data were simulated from one factor plus independent deviations, so rank
+1 has the lower AIC: the extra free parameters describe noise.</p>
+</div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" tabindex="-1"></a>s6 <span class="ot">&lt;-</span> <span class="fu">sim_gs</span>(<span class="dv">1000</span>, <span class="at">p =</span> <span class="dv">6000</span>)</span>
+<span id="cb62-2"><a href="#cb62-2" tabindex="-1"></a>t1 <span class="ot">&lt;-</span> <span class="fu">tm</span>(<span class="fu">pnura</span>(<span class="at">data =</span> s6<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">additive =</span> <span class="fu">effect</span>(id, <span class="at">kin =</span> <span class="fu">pn_kin</span>(s6<span class="sc">$</span>M)))))</span>
+<span id="cb62-3"><a href="#cb62-3" tabindex="-1"></a>t2 <span class="ot">&lt;-</span> <span class="fu">tm</span>(<span class="fu">pnura</span>(<span class="at">data =</span> s6<span class="sc">$</span>d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">additive =</span> <span class="fu">effect</span>(id, <span class="at">markers =</span> s6<span class="sc">$</span>M))))</span>
+<span id="cb62-4"><a href="#cb62-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">seconds_kin =</span> <span class="fu">round</span>(t1, <span class="dv">1</span>), <span class="at">seconds_markers =</span> <span class="fu">round</span>(t2, <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>#&gt;     seconds_kin seconds_markers 
+#&gt;             1.0             0.9</code></pre>
+<div class="readit">
+<p>With six times more markers than individuals, pnuraMM turns the
+markers into an equivalent factor with one column per individual, so the
+marker form costs about the same as the matrix: the size that matters is
+the smaller of individuals and markers.</p>
+</div>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">options</span>(<span class="at">pnuramm.mc_probes =</span> <span class="dv">1000</span>)</span>
+<span id="cb64-2"><a href="#cb64-2" tabindex="-1"></a>m1000 <span class="ot">&lt;-</span> <span class="fu">fit_e</span>(<span class="st">&quot;iterative&quot;</span>)</span>
+<span id="cb64-3"><a href="#cb64-3" tabindex="-1"></a><span class="fu">options</span>(op)</span>
+<span id="cb64-4"><a href="#cb64-4" tabindex="-1"></a>mc_of <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">&quot;.*genotype ([0-9.e+-]+),.*&quot;</span>, <span class="st">&quot;</span><span class="sc">\\</span><span class="st">1&quot;</span>, <span class="fu">pn_get</span>(m, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>notes))</span>
+<span id="cb64-5"><a href="#cb64-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mc_error_100 =</span> <span class="fu">mc_of</span>(res<span class="sc">$</span>iterative<span class="sc">$</span>m), <span class="at">mc_error_1000 =</span> <span class="fu">mc_of</span>(m1000), <span class="at">predicted_ratio =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">10</span>), <span class="dv">2</span>),</span>
+<span id="cb64-6"><a href="#cb64-6" tabindex="-1"></a>  <span class="at">observed_ratio =</span> <span class="fu">round</span>(<span class="fu">mc_of</span>(m1000) <span class="sc">/</span> <span class="fu">mc_of</span>(res<span class="sc">$</span>iterative<span class="sc">$</span>m), <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;    mc_error_100   mc_error_1000 predicted_ratio  observed_ratio 
+#&gt;          490.00          110.00            0.32            0.22</code></pre>
+<div class="readit">
+<p>Ten times more probes divide the Monte Carlo error by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>10</mn></msqrt><mo>≈</mo><mn>3.2</mn></mrow><annotation encoding="application/x-tex">\sqrt{10}\approx 3.2</annotation></semantics></math>
+in theory; the observed ratio is close to it (the Monte Carlo errors are
+themselves estimated from the probes, so the ratio is approximate). The
+time grows roughly in proportion to the probes.</p>
+</div>
+<div class="recommend" title="What to use">
+<ol style="list-style-type: decimal">
+<li>Leave <code>engine = &quot;auto&quot;</code>. Check
+<code>pn_get(m, &quot;fit&quot;)$engine</code> and the notes.</li>
+<li>Many genotyped individuals: <code>markers =</code>; pedigrees:
+<code>pedigree =</code>; never a ready matrix of tens of thousands.</li>
+<li>Many environments or traits: factor-analytic patterns of low
+rank.</li>
+<li>Check a large model first with <code>fit = FALSE</code>.</li>
+</ol>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 16 checks passed.</strong></p>
+<ul>
+<li>dense and sparse engines agree on the genetic variance</li>
+<li>the iterative engine agrees within 5% (Monte Carlo)</li>
+<li>every series of trials is fitted by the sparse engine</li>
+<li>6,000 individuals: both variances near their true value of 0.5</li>
+<li>6,000 individuals: predictions correlate above 0.7 with the true
+genetic values</li>
+<li>the pedigree model is fitted by the sparse engine</li>
+<li>ASReml-R: 40 environments: same REML log-likelihood</li>
+<li>every number of probes is within 2% of the exact genetic
+variance</li>
+<li>kin = pn_kin(M) and markers = M: the same likelihood</li>
+<li>the log-likelihood never falls as the rank grows</li>
+<li>one and two stages agree (correlation 1.000)</li>
+<li>15,000 hybrids predicted; untested ones correlate above 0.9 with
+their true values</li>
+<li>a bootstrap gives the same interval with one process or several</li>
+<li>a fit started from earlier estimates reaches the same maximum</li>
+<li>a fit started from earlier estimates needs fewer iterations</li>
+<li>a model read back from disk still gives profile intervals</li>
+</ul>
+</div>
+<p><strong>Data:</strong> the IRRI drought trials (Hussain W, et
+al. 2022, Plant Methods 18); populations, pedigrees and fields simulated
+in this manual.</p>
+<p><strong>References.</strong> Gilmour AR, Thompson R, Cullis BR (1995)
+Average information REML: an efficient algorithm for variance parameter
+estimation in linear mixed models. <em>Biometrics</em> 51:1440-1450.
+Meuwissen THE, Luo Z (1992) Computing inbreeding coefficients in large
+populations. <em>Genet Sel Evol</em> 24:305-313. Matilainen K, et
+al. (2013) Employing a Monte Carlo algorithm in Newton-type methods for
+restricted maximum likelihood estimation of genetic parameters. <em>PLoS
+ONE</em> 8:e80821. Takahashi K, Fagan J, Chin MS (1973) Formation of a
+sparse bus impedance matrix and its application to short circuit
+study.</p>
+</div>
+</div>
+
+<p><a href="../pdf/pnuraMM_big-data.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Cheat sheets - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">Cheat sheets</h1>
+<h3 class="subtitle">The calls you need most, topic by topic, on one
+page each</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#the-model" id="toc-the-model">The model</a></li>
+<li><a href="#results" id="toc-results">Results</a></li>
+<li><a href="#field-trials" id="toc-field-trials">Field trials</a></li>
+<li><a href="#genetics" id="toc-genetics">Genetics</a></li>
+<li><a href="#other-traits-and-data" id="toc-other-traits-and-data">Other traits and data</a></li>
+<li><a href="#spatial-models" id="toc-spatial-models">Spatial
+models</a></li>
+<li><a href="#series-of-trials" id="toc-series-of-trials">Series of
+trials</a></li>
+<li><a href="#several-traits" id="toc-several-traits">Several
+traits</a></li>
+<li><a href="#association-mapping" id="toc-association-mapping">Association mapping</a></li>
+<li><a href="#agronomy-and-economics" id="toc-agronomy-and-economics">Agronomy and economics</a></li>
+<li><a href="#time-and-omics" id="toc-time-and-omics">Time and
+omics</a></li>
+<li><a href="#speed-and-checking" id="toc-speed-and-checking">Speed and
+checking</a></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>Where is the one-page summary for my topic?</li>
+</ul>
+</div>
+<div id="the-model" class="section level2">
+<h2>The model</h2>
+<table>
+<colgroup>
+<col width="28%" />
+<col width="71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">fit a model</td>
+<td align="left"><code>pnura(data = d, trait = yield, fixed = list(rep), random = list(g = effect(geno)))</code></td>
+</tr>
+<tr class="even">
+<td align="left">a nested random term</td>
+<td align="left"><code>effect(cross(rep, block))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a variance in each environment</td>
+<td align="left"><code>effect(block, within = env)</code></td>
+</tr>
+<tr class="even">
+<td align="left">effects across environments</td>
+<td align="left"><code>effect(geno, across = env, pattern = &quot;factor&quot;, rank = 2)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">related levels</td>
+<td align="left"><code>effect(geno, kin = pn_kin(M))</code></td>
+</tr>
+<tr class="even">
+<td align="left">a field</td>
+<td align="left"><code>error = field(row = row, col = col)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">errors over time</td>
+<td align="left"><code>error = units(across = week, on = plant, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">an error variance per environment</td>
+<td align="left"><code>error = units(by = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">check without fitting</td>
+<td align="left"><code>pnura(..., fit = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td align="left">see the call of any model</td>
+<td align="left"><code>pn_syntax(m)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">list the patterns</td>
+<td align="left"><code>pn_patterns()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="results" class="section level2">
+<h2>Results</h2>
+<table>
+<colgroup>
+<col width="38%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">variance parameters</td>
+<td align="left"><code>pn_get(m, &quot;varcomp&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">heritability</td>
+<td align="left"><code>pn_get(m, &quot;heritability&quot;, term = &quot;g&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">predictions (BLUPs)</td>
+<td align="left"><code>pn_get(m, &quot;blup&quot;, term = &quot;g&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">means with standard errors</td>
+<td align="left"><code>pn_means(m, of = geno, sed = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">F tests</td>
+<td align="left"><code>pn_get(m, &quot;ftest&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">compare two models</td>
+<td align="left"><code>pn_compare(m1, m2)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">test a variance</td>
+<td align="left"><code>pn_lrt(m)</code></td>
+</tr>
+<tr class="even">
+<td align="left">intervals</td>
+<td align="left"><code>pn_intervals(m, h2 = V1 / (V1 + V2))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a figure for a journal</td>
+<td align="left"><code>pn_save(pn_plot(m, &quot;field&quot;), &quot;field.pdf&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a report</td>
+<td align="left"><code>pn_report(m)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="field-trials" class="section level2">
+<h2>Field trials</h2>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">a single trial</td>
+<td align="left"><code>pn_trial(d, trait = yield, geno = geno, rep = rep, block = block)</code></td>
+</tr>
+<tr class="even">
+<td align="left">choose the spatial model</td>
+<td align="left"><code>pn_choose_spatial(d, trait = yield, geno = geno, row = row, col = col, rep = rep)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a series of trials</td>
+<td align="left"><code>pn_met(d, trait = yield, geno = geno, env = env, rep = rep)</code></td>
+</tr>
+<tr class="even">
+<td align="left">choose the pattern across trials</td>
+<td align="left"><code>pn_choose_met(d, trait = yield, geno = geno, env = env, rep = rep)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">read a factor-analytic model</td>
+<td align="left"><code>pn_fa(m)</code></td>
+</tr>
+<tr class="even">
+<td align="left">two stages</td>
+<td align="left"><code>pn_stagewise(d, trait = yield, geno = geno, trial = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">split plots and other layouts</td>
+<td align="left"><code>pn_agronomy(d, trait = yield, design = &quot;split_plot&quot;, block = block, main = A, sub = B)</code></td>
+</tr>
+<tr class="even">
+<td align="left">risk of a recommendation</td>
+<td align="left"><code>pn_risk(m, of = trt, env = year, check = &quot;control&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="genetics" class="section level2">
+<h2>Genetics</h2>
+<table>
+<colgroup>
+<col width="22%" />
+<col width="77%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">read a genotype file</td>
+<td align="left"><code>pn_read_geno(&quot;file.vcf&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">check markers</td>
+<td align="left"><code>pn_geno_qc(M, map = map)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">fill missing calls</td>
+<td align="left"><code>pn_impute(M, map = map)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a relationship matrix</td>
+<td align="left"><code>pn_kin(M)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">genomic prediction</td>
+<td align="left"><code>pn_gs(d, trait = yield, geno = geno, markers = M)</code></td>
+</tr>
+<tr class="even">
+<td align="left">cross-validation</td>
+<td align="left"><code>pn_cv(m, folds = 5, seed = 1)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a genome scan</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map)</code></td>
+</tr>
+<tr class="even">
+<td align="left">haplotype blocks</td>
+<td align="left"><code>pn_haplo(M, pn_blocks(M, map))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">hybrids from their parents</td>
+<td align="left"><code>pn_hybrid(d, trait = yield, female = f, male = m, female_markers = Mf, male_markers = Mm)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a selection index</td>
+<td align="left"><code>pn_index(m, of = geno, weights = c(yield = 1, days = -50))</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="other-traits-and-data" class="section level2">
+<h2>Other traits and data</h2>
+<table>
+<colgroup>
+<col width="28%" />
+<col width="71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">a yes-or-no trait</td>
+<td align="left"><code>pnura(..., type = &quot;binomial&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">counts out of a total</td>
+<td align="left"><code>pnura(..., type = &quot;binomial&quot;, trials = n)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">counts with extra zeros</td>
+<td align="left"><code>pnura(..., type = &quot;zero_inflated_count&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">ordered scores</td>
+<td align="left"><code>pnura(..., type = &quot;ordinal&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">values below a detection limit</td>
+<td align="left"><code>pn_censored(d, trait = y, fixed = site, random = geno, below = lod, limit = 0.5)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a growth curve per genotype</td>
+<td align="left"><code>pn_growth(d, trait = y, geno = geno, time = day, unit = plot)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a response curve and its optimum</td>
+<td align="left"><code>pn_optimum(pn_nonlinear(d, trait = y, x = dose, group = site), price_ratio = 0.005)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a runnable template for a question</td>
+<td align="left"><code>pn_recipe(&quot;spatial&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">the manuals</td>
+<td align="left"><code>pn_docs(&quot;manuals&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="spatial-models" class="section level2">
+<h2>Spatial models</h2>
+<table>
+<colgroup>
+<col width="24%" />
+<col width="75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">rows and columns, AR1 x AR1</td>
+<td align="left"><code>error = field(row = row, col = col)</code></td>
+</tr>
+<tr class="even">
+<td align="left">add independent plot error</td>
+<td align="left"><code>error = field(row = row, col = col, nugget = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a smooth surface (P-splines)</td>
+<td align="left"><code>error = field(row = row, col = col, pattern = &quot;smooth&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">correlation by distance</td>
+<td align="left"><code>error = field(row = row, col = col, pattern = &quot;matern&quot;, smoothness = 0.5)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a variance for every row</td>
+<td align="left"><code>error = field(row = row, col = col, separate = &quot;rows&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a field model in every trial</td>
+<td align="left"><code>error = field(row = row, col = col, by = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">choose the field model</td>
+<td align="left"><code>pn_choose_spatial(d, trait = y, geno = geno, row = row, col = col, rep = rep, block = block)</code></td>
+</tr>
+<tr class="even">
+<td align="left">choose it in every trial</td>
+<td align="left"><code>pn_choose_spatial(d, trait = y, geno = geno, row = row, col = col, rep = rep, by = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">the variogram</td>
+<td align="left"><code>pn_plot(m, &quot;variogram&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">residuals in the field</td>
+<td align="left"><code>pn_plot(m, &quot;field&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">competition between neighbours</td>
+<td align="left"><code>pn_competition(d, trait = y, geno = geno, row = row, col = col, neighbours = &quot;columns&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="series-of-trials" class="section level2">
+<h2>Series of trials</h2>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">genotype + G x E</td>
+<td align="left"><code>random = list(g = effect(geno), gxe = effect(cross(geno, env)))</code></td>
+</tr>
+<tr class="even">
+<td align="left">a genetic variance per trial</td>
+<td align="left"><code>effect(geno, across = env, pattern = &quot;separate&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">one correlation, variances per trial</td>
+<td align="left"><code>effect(geno, across = env, pattern = &quot;uniform&quot;, separate_var = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td align="left">factor analytic</td>
+<td align="left"><code>effect(geno, across = env, pattern = &quot;factor&quot;, rank = 2)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">every covariance free</td>
+<td align="left"><code>effect(geno, across = env, pattern = &quot;free&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">blocks nested in trials</td>
+<td align="left"><code>effect(block, within = c(env, rep))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">choose the pattern</td>
+<td align="left"><code>pn_choose_rank(d, trait = y, geno = geno, env = env, rep = rep, max_rank = 3)</code></td>
+</tr>
+<tr class="even">
+<td align="left">choose field models and pattern</td>
+<td align="left"><code>pn_choose_met(d, trait = y, geno = geno, env = env, rep = rep, row = row, col = col)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">genetic correlations</td>
+<td align="left"><code>pn_get(m, &quot;covariance&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">performance and stability</td>
+<td align="left"><code>pn_get(pn_fa(m), &quot;performance&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">predict every genotype in every trial</td>
+<td align="left"><code>pn_means(m, of = geno, across = env)</code></td>
+</tr>
+<tr class="even">
+<td align="left">two stages</td>
+<td align="left"><code>pn_stagewise(d, trait = y, geno = geno, trial = env, pattern = &quot;factor&quot;, rank = 1)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="several-traits" class="section level2">
+<h2>Several traits</h2>
+<table>
+<colgroup>
+<col width="19%" />
+<col width="80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">fit traits together</td>
+<td align="left"><code>pnura(data = d, trait = c(y1, y2), random = list(g = effect(geno, across = trait, pattern = &quot;free&quot;)), error = units(across = trait, pattern = &quot;free&quot;))</code></td>
+</tr>
+<tr class="even">
+<td align="left">traits of different kinds</td>
+<td align="left"><code>pnura(data = d, trait = c(yield, lodged), type = c(lodged = &quot;binomial&quot;))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">genetic correlation with an interval</td>
+<td align="left"><code>pn_intervals(m, rg = V3 / sqrt(V1 * V2))</code></td>
+</tr>
+<tr class="even">
+<td align="left">hold a covariance at zero</td>
+<td align="left"><code>pnura(..., hold = list(g = c(NA, NA, 0)))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">an index with prices</td>
+<td align="left"><code>pn_index(m, of = geno, weights = c(y1 = 1, y2 = -50))</code></td>
+</tr>
+<tr class="even">
+<td align="left">an index with desired gains</td>
+<td align="left"><code>pn_index(m, of = geno, desired = c(y1 = 400, y2 = -2))</code></td>
+</tr>
+<tr class="odd">
+<td align="left">which trait drives which</td>
+<td align="left"><code>pn_network(m, paths = list(y1 = c(&quot;y2&quot;, &quot;y3&quot;)))</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="association-mapping" class="section level2">
+<h2>Association mapping</h2>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">a genome scan</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map)</code></td>
+</tr>
+<tr class="even">
+<td align="left">several loci</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map, method = &quot;stepwise&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">FarmCPU, BLINK</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map, method = &quot;farmcpu&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">windows of markers</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map, method = &quot;haplotype&quot;, window = 5)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">marker by environment</td>
+<td align="left"><code>pn_gwas(m, markers = M, map = map, env = env)</code></td>
+</tr>
+<tr class="even">
+<td align="left">the QQ plot</td>
+<td align="left"><code>pn_plot(scan, &quot;qq&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">haplotype blocks</td>
+<td align="left"><code>pn_blocks(M, map, method = &quot;ld&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">haplotype by environment</td>
+<td align="left"><code>pn_haplo_gxe(d, trait = y, geno = geno, env = env, haplotypes = H, kin = K)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">local GEBVs</td>
+<td align="left"><code>pn_local_gebv(m, M, blocks)</code></td>
+</tr>
+<tr class="even">
+<td align="left">parents that stack the best blocks</td>
+<td align="left"><code>pn_stack(lg, parents = 4)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="agronomy-and-economics" class="section level2">
+<h2>Agronomy and economics</h2>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">a strip plot</td>
+<td align="left"><code>pn_agronomy(d, trait = y, design = &quot;strip_plot&quot;, block = block, main = A, sub = B)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a response curve</td>
+<td align="left"><code>pn_nonlinear(d, trait = y, x = dose, group = site, curve = &quot;quadratic_plateau&quot;, random = &quot;a&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">the economic optimum</td>
+<td align="left"><code>pn_optimum(nl, price_ratio = 1.1 / 220)</code></td>
+</tr>
+<tr class="even">
+<td align="left">returns and the flat top</td>
+<td align="left"><code>pn_profit(nl, price = 220, cost = 1.1)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a partial budget</td>
+<td align="left"><code>pn_profit(m, price = 220, cost = c(N1 = 66, N2 = 132), of = n_level)</code></td>
+</tr>
+<tr class="even">
+<td align="left">variability of treatments</td>
+<td align="left"><code>pn_variance(m, by = treatment)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a meta-analysis</td>
+<td align="left"><code>pn_meta(d, effect = effect, se = se, study = study)</code></td>
+</tr>
+<tr class="even">
+<td align="left">an on-farm strip trial</td>
+<td align="left"><code>pn_onfarm(d, yield = y, treatment = trt, x = x, y = y)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a soil map</td>
+<td align="left"><code>pn_soilmap(d, value = carbon, x = x, y = y)</code></td>
+</tr>
+<tr class="even">
+<td align="left">disease progress</td>
+<td align="left"><code>pn_disease(d, trait = severity, time = date, geno = variety, rep = rep)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="time-and-omics" class="section level2">
+<h2>Time and omics</h2>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="76%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">repeated measures</td>
+<td align="left"><code>error = units(across = day, on = plant, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">growth curves</td>
+<td align="left"><code>pn_growth(d, trait = y, geno = geno, time = t, unit = plant, degree = 2)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">traits read off curves</td>
+<td align="left"><code>pn_curve_traits(d, trait = height, time = day, geno = geno, env = env, rep = rep)</code></td>
+</tr>
+<tr class="even">
+<td align="left">perennial crops</td>
+<td align="left"><code>pn_perennial(d, trait = y, geno = geno, harvest = harvest, plot = plot, rep = rep)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">clean an omics layer</td>
+<td align="left"><code>pn_omics_prep(X, batch = batch)</code></td>
+</tr>
+<tr class="even">
+<td align="left">an omics kernel</td>
+<td align="left"><code>pn_omics_kin(X, extend_with = G)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">genome + omics prediction</td>
+<td align="left"><code>pn_omics_gs(d, trait = y, geno = geno, omics = X, kin = G)</code></td>
+</tr>
+<tr class="even">
+<td align="left">mediation</td>
+<td align="left"><code>pn_mediation(d, trait = y, geno = geno, omics = X, kin = G)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">a feature scan</td>
+<td align="left"><code>pn_omics_scan(d, trait = y, geno = geno, omics = X, kin = G)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="speed-and-checking" class="section level2">
+<h2>Speed and checking</h2>
+<table>
+<colgroup>
+<col width="34%" />
+<col width="65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">To</th>
+<th align="left">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">describe without fitting</td>
+<td align="left"><code>pnura(..., fit = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td align="left">choose an engine</td>
+<td align="left"><code>pnura(..., engine = &quot;iterative&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">many genotyped individuals</td>
+<td align="left"><code>effect(geno, markers = M)</code></td>
+</tr>
+<tr class="even">
+<td align="left">a large pedigree</td>
+<td align="left"><code>effect(animal, pedigree = ped)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">inbreeding of a pedigree</td>
+<td align="left"><code>pn_inbreeding(ped)</code></td>
+</tr>
+<tr class="even">
+<td align="left">intervals by bootstrap</td>
+<td align="left"><code>pn_intervals(m, method = &quot;bootstrap&quot;, draws = 200)</code></td>
+</tr>
+<tr class="odd">
+<td align="left">simulate from a model</td>
+<td align="left"><code>pn_simulate(m, draws = 100)</code></td>
+</tr>
+<tr class="even">
+<td align="left">save a figure for a journal</td>
+<td align="left"><code>pn_save(p, &quot;fig.tiff&quot;, size = &quot;double&quot;, dpi = 600)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p>Print this page, or keep <code>pn_recipe()</code> at hand: it prints
+a full, runnable version of most of these calls with your own column
+names.</p>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 2 checks passed.</strong></p>
+<ul>
+<li>every argument on the sheets belongs to its function</li>
+<li>every function on these sheets (57) exists in pnuraMM</li>
+</ul>
+</div>
+</div>
+
+<p><a href="../pdf/pnuraMM_cheat-sheets.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

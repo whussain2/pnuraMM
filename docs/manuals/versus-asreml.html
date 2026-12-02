@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>pnuraMM and ASReml-R, side by side - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMiAt
+MTIgNTQyIDYyNCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48ZGVm
+cz48bGluZWFyR3JhZGllbnQgaWQ9InBubS1yaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHky
+PSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwRjhGODIiLz48c3RvcCBvZmZz
+ZXQ9IjEiIHN0b3AtY29sb3I9IiM1QjM1OTYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJH
+cmFkaWVudCBpZD0icG5tLWxlYWZMIiB4MT0iMSIgeTE9IjEiIHgyPSIwIiB5Mj0iMCI+PHN0
+b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNEEyQTg1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBz
+dG9wLWNvbG9yPSIjOEE1Q0QwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQg
+aWQ9InBubS1sZWFmUiIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNl
+dD0iMCIgc3RvcC1jb2xvcj0iIzBCNzU2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xv
+cj0iIzJCQzJCMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwbm0t
+c3RlbSIgeDE9IjAiIHkxPSIxIiB4Mj0iMCIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3Rv
+cC1jb2xvcj0iIzFGMjMyOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJFNEY0
+OSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwb2x5Z29uIHBvaW50cz0iMjU5LDEwIDUw
+OCwxNTQgNTA4LDQ0NiAyNTksNTkwIDEwLDQ0NiAxMCwxNTQiIGZpbGw9IiNGRkZGRkYiIHN0
+cm9rZT0idXJsKCNwbm0tcmltKSIgc3Ryb2tlLXdpZHRoPSI0MCIgc3Ryb2tlLWxpbmVqb2lu
+PSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAzMTgpIHNjYWxlKDEuOCkg
+dHJhbnNsYXRlKC0yNjUgLTIxNSkiPjxwYXRoIGQ9Ik0xOTYgMzAwIFEyNTkgMjg4IDMzNCAz
+MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFGMjMyOCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJv
+a2UtbGluZWNhcD0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTkgMzAwKSBz
+Y2FsZSgwLjg2KSB0cmFuc2xhdGUoLTI1OSAtMzAwKSI+PHBhdGggZD0iTTI1MyAzMDEgQzI1
+MiAyNzAgMjU0IDIzOCAyNjIgMjA1IEMyNjYgMTkwIDI3MCAxODAgMjczIDE3MiBMMjc3IDE3
+NCBDMjc0IDE4MyAyNzEgMTkzIDI2OCAyMDcgQzI2MiAyNDAgMjYyIDI3MSAyNjUgMzAxIFoi
+IGZpbGw9InVybCgjcG5tLXN0ZW0pIi8+PHBhdGggZD0iTTI1OCAyMzYgQzIzOCAyMzggMjIy
+IDIyNiAyMDYgMjA0IEMxOTAgMTgyIDE3MCAxNjYgMTQwIDE2OCBDMTU4IDE4NiAxNjggMjEy
+IDE4NiAyMzIgQzIwNiAyNTIgMjM0IDI1MiAyNTggMjQyIFoiIGZpbGw9InVybCgjcG5tLWxl
+YWZMKSIvPjxwYXRoIGQ9Ik0yNTYgMjM5IEMyMjYgMjM2IDIwMCAyMTIgMTYwIDE3NiIgZmls
+bD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tl
+LXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNjggMTk2
+IEMyOTAgMTk2IDMwNCAxNzYgMzE4IDE0OCBDMzMyIDEyMCAzNTIgOTggMzkyIDk4IEMzNzAg
+MTIwIDM2MiAxNTIgMzQ0IDE3OCBDMzI0IDIwNiAyOTYgMjEyIDI2OCAyMDQgWiIgZmlsbD0i
+dXJsKCNwbm0tbGVhZlIpIi8+PHBhdGggZD0iTTI3MCAyMDAgQzMwNiAxOTIgMzMyIDE1MCAz
+NzYgMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIw
+LjQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwv
+Zz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dF
+QUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJB
+QkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG81WmpjMU5tVTJNQzB4TXpVMkxUUTBabVl0T0dZ
+eE1pMDNOVGcxWVRneVpHVTBPRElBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFn
+QUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldS
+alltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZ
+ekp6YVBGYmNxU2tnS0kzN2k2UkQ3RHZUN0lBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYlds
+dFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG81TldZMU56UTFN
+aTAwTmpRMExUUmxOek10T1RZelpDMDBNRFJpTlRCak1XVmtNV05zY21Wc1lYUnBiMjV6YUds
+d2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRt
+M0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9LMitjZjA5Mmg2SWRNZTFub3Fy
+M0ZnQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmth
+bkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldK
+bVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnph
+RmdnNURyNjNWazk0Yyt4c3l2UUxNdWx0anlqdWJTWTNzSlpoa0xEYUFFVTF4Q2tabUZqZEds
+dmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxk
+R1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1
+cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWda
+bWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVha
+bElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXVi
+WE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1O
+c2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpN
+bkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU9WcUpFZ1RmNVUwcnpkR2FUZ0pnSThBQUFD
+QVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJ
+TWlramMwT29JcmhKUWhZZkNwcVpLRXczMHNSYTZXam0wL2x0dU93NWhLa1pHNWhiV1Z1YW5W
+dFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUWRIWm14bGJtZDBh
+QmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dF
+dVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxl
+RTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPamxtTnpVMlpUWXdMVEV6TlRZ
+dE5EUm1aaTA0WmpFeUxUYzFPRFZoT0RKa1pUUTRNaTlqTW5CaExuTnBaMjVoZEhWeVpXcHBi
+bk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakJtWW1aak9XVTRMVE5oTVRrdE5ESTBaQzA0TkRs
+aUxURXdOV0kwWVRCbE5UTTFNbkpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRM
+WE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdW
+dWRDNTJNMlJvWVhOb1dDRGtPdnJkV1QzaHo3R3pLOUFzeTZXMlBLTzV0Smpld2xtR1FzTm9B
+UlRYRUtKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5C
+aExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZzZMeng1RWlWV2VzWENWYlB5M3lyQlRTNlgvTzg3
+T2JsYUk0a2FWeFZPRENpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEds
+dmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnd2N3Nlh2NXBWYXB4dzltNnlValVx
+a0pXU0xka3JuUUwrK0tVMlQ5czlFSjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1
+aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxj
+bk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURp
+YmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dn
+Z0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtq
+T1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVB
+eE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRB
+ZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZC
+QW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4
+aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlB
+d0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNk
+a2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWRE
+d0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdF
+Qi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdD
+Z1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4v
+YUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0Zx
+dzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZr
+Tm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBUFpZUVBQeGI5TDJ5VmdGc2F6ODdDclVwdmdNV2V0SXFwVVVCSUtCN2dORys3TkxZ
+T203TkF0ZHc3R1NvMEkva2xMTGdySTBqWkdnSTE1S2RZT2hZMHozWFRZPTwvYzJwYTptYW5p
+ZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" rel="icon" type="image/svg+xml">
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand .pn-mark { height: 28px; width: auto; flex: none; }
+.pn-brand b:first-of-type { color: var(--purple); } .pn-brand b:last-of-type { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><svg class="pn-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 542 624" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="pnm-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F8F82"></stop><stop offset="1" stop-color="#5B3596"></stop></linearGradient><linearGradient id="pnm-leafL" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4A2A85"></stop><stop offset="1" stop-color="#8A5CD0"></stop></linearGradient><linearGradient id="pnm-leafR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0B7569"></stop><stop offset="1" stop-color="#2BC2B0"></stop></linearGradient><linearGradient id="pnm-stem" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1F2328"></stop><stop offset="1" stop-color="#2E4F49"></stop></linearGradient></defs><polygon points="259,10 508,154 508,446 259,590 10,446 10,154" fill="#FFFFFF" stroke="url(#pnm-rim)" stroke-width="40" stroke-linejoin="round"></polygon><g transform="translate(256 318) scale(1.8) translate(-265 -215)"><path d="M196 300 Q259 288 334 300" fill="none" stroke="#1F2328" stroke-width="5" stroke-linecap="round" /><g transform="translate(259 300) scale(0.86) translate(-259 -300)"><path d="M253 301 C252 270 254 238 262 205 C266 190 270 180 273 172 L277 174 C274 183 271 193 268 207 C262 240 262 271 265 301 Z" fill="url(#pnm-stem)" /><path d="M258 236 C238 238 222 226 206 204 C190 182 170 166 140 168 C158 186 168 212 186 232 C206 252 234 252 258 242 Z" fill="url(#pnm-leafL)" /><path d="M256 239 C226 236 200 212 160 176" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" /><path d="M268 196 C290 196 304 176 318 148 C332 120 352 98 392 98 C370 120 362 152 344 178 C324 206 296 212 268 204 Z" fill="url(#pnm-leafR)" /><path d="M270 200 C306 192 332 150 376 108" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" /></g></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5Zjc1NmU2MC0xMzU2LTQ0ZmYtOGYxMi03NTg1YTgyZGU0ODIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPFbcqSkgKI37i6RD7DvT7IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NWY1NzQ1Mi00NjQ0LTRlNzMtOTYzZC00MDRiNTBjMWVkMWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoK2+cf092h6IdMe1noqr3FgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5Dr63Vk94c+xsyvQLMultjyjubSY3sJZhkLDaAEU1xCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOVqJEgTf5U0rzdGaTgJgI8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMikjc0OoIrhJQhYfCpqZKEw30sRa6Wjm0/ltuOw5hKkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQdHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlmNzU2ZTYwLTEzNTYtNDRmZi04ZjEyLTc1ODVhODJkZTQ4Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBmYmZjOWU4LTNhMTktNDI0ZC04NDliLTEwNWI0YTBlNTM1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDkOvrdWT3hz7GzK9Asy6W2PKO5tJjewlmGQsNoARTXEKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6Lzx5EiVWesXCVbPy3yrBTS6X/O87OblaI4kaVxVODCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwcw6Xv5pVapxw9m6yUjUqkJWSLdkrnQL++KU2T9s9EJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPPxb9L2yVgFsaz87CrUpvgMWetIqpUUBIKB7gNG+7NLYOm7NAtdw7GSo0I/klLLgrI0jZGgI15KdYOhY0z3XTY=</c2pa:manifest></metadata></svg><span><b>pnura</b><b>MM</b></span></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">pnuraMM and ASReml-R, side by side</h1>
+<h3 class="subtitle">Every ASReml-R model term and function with its
+pnuraMM equivalent, run on the same data, and what pnuraMM adds</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#how-to-use-this-manual" id="toc-how-to-use-this-manual">How to use this manual</a></li>
+<li><a href="#part-1.-the-dictionary" id="toc-part-1.-the-dictionary">Part 1. The dictionary</a>
+<ul>
+<li><a href="#the-model-call" id="toc-the-model-call">The model
+call</a></li>
+<li><a href="#variance-structures" id="toc-variance-structures">Variance
+structures</a></li>
+<li><a href="#results" id="toc-results">Results</a></li>
+</ul></li>
+<li><a href="#part-2.-side-by-side" id="toc-part-2.-side-by-side">Part
+2. Side by side</a>
+<ul>
+<li><a href="#at-a-block-variance-in-each-environment" id="toc-at-a-block-variance-in-each-environment">at(): a block variance
+in each environment</a></li>
+<li><a href="#corv-and-corh" id="toc-corv-and-corh">corv and
+corh</a></li>
+<li><a href="#reduced-rank" id="toc-reduced-rank">Reduced rank</a></li>
+<li><a href="#predict-means-present-and-averages" id="toc-predict-means-present-and-averages">predict(): means, present
+and averages</a></li>
+<li><a href="#vpredict-and-intervals" id="toc-vpredict-and-intervals">vpredict() and intervals</a></li>
+<li><a href="#holding-and-constraining-parameters" id="toc-holding-and-constraining-parameters">Holding and constraining
+parameters</a></li>
+<li><a href="#generalised-linear-mixed-models" id="toc-generalised-linear-mixed-models">Generalised linear mixed
+models</a></li>
+</ul></li>
+<li><a href="#part-3.-a-whole-asreml-r-analysis-translated-step-by-step" id="toc-part-3.-a-whole-asreml-r-analysis-translated-step-by-step">Part
+3. A whole ASReml-R analysis, translated step by step</a>
+<ul>
+<li><a href="#step-1.-the-model" id="toc-step-1.-the-model">Step 1. The
+model</a></li>
+<li><a href="#step-2.-wald-tests" id="toc-step-2.-wald-tests">Step 2.
+Wald tests</a></li>
+<li><a href="#step-3.-genotype-means-across-the-trials" id="toc-step-3.-genotype-means-across-the-trials">Step 3. Genotype means
+across the trials</a></li>
+<li><a href="#step-4.-is-the-factor-analytic-pattern-needed-lrt" id="toc-step-4.-is-the-factor-analytic-pattern-needed-lrt">Step 4. Is
+the factor-analytic pattern needed? lrt()</a></li>
+<li><a href="#step-5.-a-covariate-with-a-slope-in-each-trial-atenvironmentx" id="toc-step-5.-a-covariate-with-a-slope-in-each-trial-atenvironmentx">Step
+5. A covariate with a slope in each trial: at(environment):x</a></li>
+<li><a href="#step-6.-bounds-constraints-and-convergence-reading-the-status" id="toc-step-6.-bounds-constraints-and-convergence-reading-the-status">Step
+6. Bounds, constraints and convergence: reading the status</a></li>
+</ul></li>
+<li><a href="#part-4.-more-constructs-side-by-side" id="toc-part-4.-more-constructs-side-by-side">Part 4. More constructs,
+side by side</a>
+<ul>
+<li><a href="#pedigrees-a-relationship-matrix-from-the-pedigree" id="toc-pedigrees-a-relationship-matrix-from-the-pedigree">Pedigrees: a
+relationship matrix from the pedigree</a></li>
+<li><a href="#f-tests-with-kenward-roger-degrees-of-freedom" id="toc-f-tests-with-kenward-roger-degrees-of-freedom">F tests with
+Kenward-Roger degrees of freedom</a></li>
+<li><a href="#counts-poisson-glmms" id="toc-counts-poisson-glmms">Counts: Poisson GLMMs</a></li>
+<li><a href="#antedependence-ante" id="toc-antedependence-ante">Antedependence: ante()</a></li>
+<li><a href="#autoregression-of-order-two-ar2" id="toc-autoregression-of-order-two-ar2">Autoregression of order two:
+ar2()</a></li>
+<li><a href="#uneven-times-exp" id="toc-uneven-times-exp">Uneven times:
+exp()</a></li>
+<li><a href="#positive-skewed-traits-gamma" id="toc-positive-skewed-traits-gamma">Positive, skewed traits:
+Gamma</a></li>
+</ul></li>
+<li><a href="#part-5.-every-side-by-side-in-the-manuals" id="toc-part-5.-every-side-by-side-in-the-manuals">Part 5. Every
+side-by-side in the manuals</a></li>
+<li><a href="#part-6.-beyond-asreml-r" id="toc-part-6.-beyond-asreml-r">Part 6. Beyond ASReml-R</a></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>I know ASReml-R: how do I write each of my models in pnuraMM?</li>
+<li>Do the two packages give the same answers, term by term?</li>
+<li>Where are ASReml-R’s results (varcomp, predict, wald, vpredict) in
+pnuraMM?</li>
+<li>How do I constrain, fix or tie variance parameters?</li>
+<li>How does a whole ASReml-R analysis (model, wald, predict, lrt) look
+in pnuraMM?</li>
+<li>What does pnuraMM do that ASReml-R does not?</li>
+</ul>
+</div>
+<div id="how-to-use-this-manual" class="section level2">
+<h2>How to use this manual</h2>
+<p>This manual is for ASReml-R users. Part 1 is a dictionary: every
+ASReml-R construct and its pnuraMM word. Part 2 runs the constructs that
+the domain manuals do not already cover side by side, on the same data,
+with a table comparing the numbers. Part 3 translates a whole ASReml-R
+analysis of a series of trials, step by step. Part 4 adds pedigrees,
+Kenward-Roger F tests, Poisson models and antedependence; Part 5 indexes
+every side-by-side in all the manuals; Part 6 lists what pnuraMM adds.
+The ASReml-R code was written for this manual (nothing is copied from
+ASReml-R’s documentation); it runs on a computer with ASReml-R and its
+output is kept, so the comparison can be shown on any computer. Each
+domain manual also has its own side-by-side sections: <em>Single trials
+and designs</em>, <em>Spatial variability in the field</em>, <em>Many
+environments and G x E</em>, <em>Genomic prediction</em>, <em>Several
+traits together</em>, <em>Longitudinal data</em>, <em>Non-normal
+traits</em>, <em>Agronomy and economics</em>, <em>Omics</em>, <em>Big
+data and speed</em>.</p>
+<div class="caution" title="Log-likelihoods">
+<p>ASReml-R leaves the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\tfrac{n-p}{2}\log 2\pi</annotation></semantics></math>
+out of its REML log-likelihood; pnuraMM includes it (as lme4 and nlme
+do). Every comparison in these manuals puts pnuraMM’s value on
+ASReml-R’s scale first. Differences in AIC and BIC between models are
+the same in both.</p>
+</div>
+</div>
+<div id="part-1.-the-dictionary" class="section level1">
+<h1>Part 1. The dictionary</h1>
+<div id="the-model-call" class="section level2">
+<h2>The model call</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ASReml-R</th>
+<th align="left">pnuraMM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>asreml(fixed = y ~ a + b, ...)</code></td>
+<td align="left"><code>pnura(data, trait = y, fixed = list(a, b), ...)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>y ~ a:b</code>, <code>y ~ a*b</code></td>
+<td align="left"><code>cross(a, b)</code>;
+<code>a, b, cross(a, b)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>y ~ x</code> (numeric)</td>
+<td align="left"><code>x</code> (numeric: a slope)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>y ~ at(e):x</code>, <code>y ~ e:x</code></td>
+<td align="left"><code>covariate(x, by = e)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>random = ~ g</code></td>
+<td align="left"><code>random = list(g = effect(g))</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>random = ~ a:b</code></td>
+<td align="left"><code>effect(cross(a, b))</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>random = ~ at(e):rep:block</code></td>
+<td align="left"><code>effect(block, within = c(e, rep))</code> (a
+variance per level of <code>e</code>)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>random = ~ idv(...)</code>,
+<code>id(...)</code></td>
+<td align="left"><code>effect(...)</code> (one variance, independent
+levels)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>residual = ~ units</code> (default)</td>
+<td align="left">no <code>error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>residual = ~ dsum(~ units | e)</code></td>
+<td align="left"><code>error = units(by = e)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>residual = ~ ar1(R):ar1(C)</code></td>
+<td align="left"><code>error = field(row = R, col = C)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>residual = ~ dsum(~ ar1(R):ar1(C) | e)</code></td>
+<td align="left"><code>error = field(row = R, col = C, by = e)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>random = ~ units</code> with
+<code>ar1(R):ar1(C)</code></td>
+<td align="left"><code>field(..., nugget = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>residual = ~ id(unit):ar1(time)</code></td>
+<td align="left"><code>error = units(across = time, on = unit, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>residual = ~ id(units):us(trait)</code></td>
+<td align="left"><code>error = units(across = trait, pattern = &quot;free&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>cbind(y1, y2) ~ trait + ...</code></td>
+<td align="left"><code>trait = c(y1, y2)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>family = asr_binomial()</code></td>
+<td align="left"><code>type = &quot;binomial&quot;</code> (and
+<code>&quot;count&quot;</code>, <code>&quot;gamma&quot;</code>, …)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>G.param</code>, <code>R.param</code>,
+constraints</td>
+<td align="left"><code>hold =</code>, <code>start =</code>,
+<code>equal =</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>maxit =</code>, <code>workspace =</code></td>
+<td align="left">not needed (pnuraMM’s engines size themselves)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="variance-structures" class="section level2">
+<h2>Variance structures</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ASReml-R</th>
+<th align="left">pnuraMM <code>pattern =</code></th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>id(e):g</code></td>
+<td align="left"><code>&quot;same&quot;</code></td>
+<td align="left">one variance, independent</td>
+</tr>
+<tr class="even">
+<td align="left"><code>diag(e):g</code></td>
+<td align="left"><code>&quot;separate&quot;</code></td>
+<td align="left">a variance per level, no correlation</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>corv(e):g</code></td>
+<td align="left"><code>&quot;uniform&quot;</code></td>
+<td align="left">one variance, one correlation</td>
+</tr>
+<tr class="even">
+<td align="left"><code>corh(e):g</code></td>
+<td align="left"><code>&quot;uniform&quot;</code>,
+<code>separate_var = TRUE</code></td>
+<td align="left">a variance per level, one correlation</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>us(e):g</code></td>
+<td align="left"><code>&quot;free&quot;</code></td>
+<td align="left">every variance and covariance</td>
+</tr>
+<tr class="even">
+<td align="left"><code>fa(e, k):g</code></td>
+<td align="left"><code>&quot;factor&quot;</code>, <code>rank = k</code></td>
+<td align="left">factor analytic</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rr(e, k):g</code></td>
+<td align="left"><code>&quot;reduced&quot;</code>, <code>rank = k</code></td>
+<td align="left">reduced rank (no specific variances)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ar1(t)</code>, <code>ar1v(t)</code></td>
+<td align="left"><code>&quot;ar1&quot;</code></td>
+<td align="left">autoregressive, one variance</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>ar1h(t)</code></td>
+<td align="left"><code>&quot;ar1&quot;</code>,
+<code>separate_var = TRUE</code></td>
+<td align="left">autoregressive, a variance per level</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ante(t)</code></td>
+<td align="left"><code>&quot;ante&quot;</code></td>
+<td align="left">antedependence</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>cor(t)</code>, <code>corgh(t)</code></td>
+<td align="left"><code>&quot;free&quot;</code> on correlations</td>
+<td align="left">general correlation</td>
+</tr>
+<tr class="even">
+<td align="left"><code>vm(g, K)</code>, <code>ide(g)</code></td>
+<td align="left"><code>effect(g, kin = K)</code></td>
+<td align="left">known relationship matrix</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>vm(g, ainverse(ped))</code></td>
+<td align="left"><code>effect(g, pedigree = ped)</code></td>
+<td align="left">pedigree</td>
+</tr>
+<tr class="even">
+<td align="left"><code>exp(x)</code>, <code>iexp(x, y)</code>,
+<code>aexp(x, y)</code></td>
+<td align="left"><code>field(..., pattern = &quot;matern&quot;, smoothness = 0.5)</code>
+(<code>anisotropy = TRUE</code>)</td>
+<td align="left">exponential</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>spl(x)</code></td>
+<td align="left"><code>effect(g, smooth = TRUE)</code>,
+<code>field(..., pattern = &quot;smooth&quot;)</code></td>
+<td align="left">smoothing splines</td>
+</tr>
+<tr class="even">
+<td align="left"><code>str(~ g + g:x, ~ us(2):id(g))</code></td>
+<td align="left"><code>effect(g, across = time, pattern = &quot;curve&quot;, degree = 1)</code>
+(<code>pn_growth()</code>)</td>
+<td align="left">random regression</td>
+</tr>
+</tbody>
+</table>
+<p><code>pn_patterns()</code> lists every pnuraMM pattern; the textbook
+names in its <code>statistical_name</code> column are accepted too.</p>
+</div>
+<div id="results" class="section level2">
+<h2>Results</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ASReml-R</th>
+<th align="left">pnuraMM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>summary(fit)$varcomp</code></td>
+<td align="left"><code>pn_get(m, &quot;varcomp&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>fit$loglik</code>,
+<code>summary(fit)$aic</code></td>
+<td align="left"><code>pn_get(m, &quot;fit&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>summary(fit, coef = TRUE)$coef.fixed</code></td>
+<td align="left"><code>pn_get(m, &quot;blue&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>summary(fit, coef = TRUE)$coef.random</code></td>
+<td align="left"><code>pn_get(m, &quot;blup&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>wald(fit, denDF = ...)</code></td>
+<td align="left"><code>pn_get(m, &quot;ftest&quot;)</code> (Kenward-Roger),
+<code>pn_get(m, &quot;wald&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>predict(fit, classify = &quot;g&quot;, sed = TRUE)</code></td>
+<td align="left"><code>pn_means(m, of = g, sed = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>predict(..., present = ...)</code></td>
+<td align="left"><code>pn_means(..., present = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>vpredict(fit, h2 ~ V1/(V1+V2))</code></td>
+<td align="left"><code>pn_intervals(m, h2 = V1 / (V1 + V2))</code>
+(profile likelihood)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>lrt(fit1, fit2)</code></td>
+<td align="left"><code>pn_compare(m1, m2)</code>,
+<code>pn_lrt(m)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>residuals(fit)</code>,
+<code>varioGram(fit)</code></td>
+<td align="left"><code>pn_get(m, &quot;residuals&quot;)</code>,
+<code>pn_plot(m, &quot;variogram&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>update(fit, ...)</code></td>
+<td align="left"><code>pnura(...)</code> again, or <code>start =</code>
+from an earlier fit</td>
+</tr>
+<tr class="even">
+<td align="left"><code>plot(fit)</code></td>
+<td align="left"><code>pn_plot(m, ...)</code> (ggplot2 figures, journal
+sizes)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="part-2.-side-by-side" class="section level1">
+<h1>Part 2. Side by side</h1>
+<p>The constructs below are not run side by side in the domain manuals.
+Data: the IRRI drought series.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>dr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;environment&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;genotype&quot;</span>)) dr[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(dr[[v]])</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(dr, environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>d4 <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(dr, environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>, <span class="st">&quot;Env10&quot;</span>)))</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>d4a <span class="ot">&lt;-</span> d4[<span class="fu">order</span>(d4<span class="sc">$</span>environment), ]</span></code></pre></div>
+<div id="at-a-block-variance-in-each-environment" class="section level2">
+<h2>at(): a block variance in each environment</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>m_at <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_at, <span class="st">&quot;varcomp&quot;</span>); v[v<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>, ]</span></code></pre></div>
+<pre><code>#&gt;    term      parameter estimate    se at_boundary
+#&gt; 2 block  variance Env1     8102 11647       FALSE
+#&gt; 3 block variance Env10    10825 20962       FALSE
+#&gt; 4 block  variance Env3        0    NA        TRUE
+#&gt; 5 block  variance Env6        0    NA        TRUE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>fit_at <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>asr_at_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_at)<span class="sc">$</span>varcomp</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>asr_at_ll <span class="ot">&lt;-</span> fit_at<span class="sc">$</span>loglik</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>asr_at_vc</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>asr_at_ll</span></code></pre></div>
+<pre><code>#&gt;                                         component std.error z.ratio bound %ch
+#&gt; at(environment, &#39;Env1&#39;):rep:block     8102.702263     11648  0.6956     P   0
+#&gt; at(environment, &#39;Env10&#39;):rep:block   10825.301224     20960  0.5165     P   0
+#&gt; at(environment, &#39;Env3&#39;):rep:block        0.007062        NA      NA     B  NA
+#&gt; at(environment, &#39;Env6&#39;):rep:block        0.030041        NA      NA     B  NA
+#&gt; genotype                            134868.258604     22143  6.0908     P   0
+#&gt; environment_Env1!R                  535029.255532     44465 12.0327     P   0
+#&gt; environment_Env10!R                1213131.727964     92577 13.1040     P   0
+#&gt; environment_Env3!R                  340102.824341     31363 10.8441     P   0
+#&gt; environment_Env6!R                 1965384.331100    145289 13.5274     P   0
+#&gt; [1] -11622</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.3
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="10%" />
+<col width="12%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">genotype variance</td>
+<td align="right">134870</td>
+<td align="right">134870</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">REML log-likelihood (ASReml-R scale)</td>
+<td align="right">-11622</td>
+<td align="right">-11622</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="corv-and-corh" class="section level2">
+<h2>corv and corh</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>m_cv <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;uniform&quot;</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                            <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>m_ch <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;uniform&quot;</span>, <span class="at">separate_var =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>                            <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">corv =</span> <span class="fu">pn_get</span>(m_cv, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>)], <span class="at">corh =</span> <span class="fu">pn_get</span>(m_ch, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>)])</span></code></pre></div>
+<pre><code>#&gt;      loglik   aic
+#&gt; corv -12720 25457
+#&gt; corh -12642 25309</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>fit_cv <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> <span class="fu">corv</span>(environment)<span class="sc">:</span>genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>fit_ch <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> <span class="fu">corh</span>(environment)<span class="sc">:</span>genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>asr_corv_ll <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">corv =</span> fit_cv<span class="sc">$</span>loglik, <span class="at">corh =</span> fit_ch<span class="sc">$</span>loglik)</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>asr_corv_ll</span></code></pre></div>
+<pre><code>#&gt;   corv   corh 
+#&gt; -11273 -11196 </code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.7
+s)</p>
+</div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood, corv</td>
+<td align="right">-11273</td>
+<td align="right">-11273</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">REML log-likelihood, corh</td>
+<td align="right">-11196</td>
+<td align="right">-11196</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="reduced-rank" class="section level2">
+<h2>Reduced rank</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>m_rr <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;reduced&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>                            <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="fu">pn_get</span>(m_rr, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;aic&quot;</span>, <span class="st">&quot;notes&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   loglik   aic
+#&gt; 1 -12882 25783
+#&gt;                                                                                                                                                                                                                                      notes
+#&gt; 1 the covariance matrix of &quot;genotype&quot; is close to singular: fewer parameters, or a simpler pattern, would fit as well; the &quot;reduced&quot; pattern was started by the equations engine (in factor form) and finished exactly by the dense engine</code></pre>
+<div class="readit">
+<p>A reduced-rank pattern has loadings but no specific variances:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝑮</mi><mi>e</mi></msub><mo>=</mo><mi mathvariant="bold">𝚲</mi><msup><mi mathvariant="bold">𝚲</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\mathbf{G}_e = \boldsymbol\Lambda\boldsymbol\Lambda&#39;</annotation></semantics></math>,
+singular by design. It is used with a separate <code>diag</code> term in
+ASReml-R (<code>rr(e, k):g + diag(e):g</code>) to form a factor-analytic
+model on the equations; in pnuraMM write <code>pattern = &quot;factor&quot;</code>
+directly. Where the two log-likelihoods below differ, the higher one is
+the better fit of the same model: a singular pattern is hard for any
+optimiser, and here ASReml-R stopped lower. Either way the
+factor-analytic model (with specific variances) fits these four trials
+far better than the reduced-rank one.</p>
+</div>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>fit_rr <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> <span class="fu">rr</span>(environment, <span class="dv">1</span>)<span class="sc">:</span>genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>asr_rr_ll <span class="ot">&lt;-</span> fit_rr<span class="sc">$</span>loglik</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>asr_rr_ll</span></code></pre></div>
+<pre><code>#&gt; [1] -11481</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.3
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="49%" />
+<col width="10%" />
+<col width="12%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood, reduced rank 1</td>
+<td align="right">-11435</td>
+<td align="right">-11481</td>
+<td align="right">0.004</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="predict-means-present-and-averages" class="section level2">
+<h2>predict(): means, present and averages</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>pm <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(mp, <span class="at">of =</span> genotype, <span class="at">sed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">head</span>(pm, <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;   genotype mean    se
+#&gt; 1     G001 5430 320.8
+#&gt; 2     G002 5742 320.7
+#&gt; 3     G003 5676 320.7
+#&gt; 4     G004 6610 320.8</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">attr</span>(pm, <span class="st">&quot;sed_summary&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;  average smallest  largest 
+#&gt;    445.0    437.8    447.8</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>e1a <span class="ot">&lt;-</span> e1</span></code></pre></div>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>fit_p <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> rep <span class="sc">+</span> genotype, <span class="at">random =</span> <span class="sc">~</span> rep<span class="sc">:</span>block, <span class="at">data =</span> e1a)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>pv <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_p, <span class="at">classify =</span> <span class="st">&quot;genotype&quot;</span>, <span class="at">sed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>asr_p_mean <span class="ot">&lt;-</span> pv<span class="sc">$</span>pvals; asr_p_avsed <span class="ot">&lt;-</span> pv<span class="sc">$</span>avsed</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="fu">head</span>(asr_p_mean, <span class="dv">4</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>asr_p_avsed</span></code></pre></div>
+<pre><code>#&gt; 
+#&gt; Notes:
+#&gt; - The predictions are obtained by averaging across the hypertable
+#&gt;   calculated from model terms constructed solely from factors in
+#&gt;   the averaging and classify sets.
+#&gt; - Use &#39;average&#39; to move ignored factors into the averaging set.
+#&gt; - The simple averaging set: rep
+#&gt; - The ignored set: block
+#&gt; - Aliased cells: 3
+#&gt; - The average SED includes non-estimable predictions
+#&gt; 
+#&gt;   genotype predicted.value std.error    status
+#&gt; 1     G001            5430     320.8 Estimable
+#&gt; 2     G002            5742     320.7 Estimable
+#&gt; 3     G003            5676     320.7 Estimable
+#&gt; 4     G004            6610     320.8 Estimable
+#&gt;   min  mean   max 
+#&gt; 437.8 445.0 447.8 </code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 1.5
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="46%" />
+<col width="8%" />
+<col width="23%" />
+<col width="21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">largest difference between means</td>
+<td align="right">-</td>
+<td align="right">difference: 0.000023</td>
+<td align="right">-</td>
+</tr>
+<tr class="even">
+<td align="left">largest difference between standard errors</td>
+<td align="right">-</td>
+<td align="right">difference: 0.0000009</td>
+<td align="right">-</td>
+</tr>
+<tr class="odd">
+<td align="left">average SED</td>
+<td align="right">445.03</td>
+<td align="right">445.02</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>pnuraMM’s <code>&quot;sed_summary&quot;</code> average is computed as
+ASReml-R’s <code>avsed</code>: the square root of the mean variance of a
+difference. <code>pn_means(..., present = TRUE)</code> keeps only the
+combinations present in the data (ASReml-R’s <code>present =</code>);
+without <code>across</code>, the means average over the other fixed
+terms with equal weights, as ASReml-R’s default.</p>
+</div>
+</div>
+<div id="vpredict-and-intervals" class="section level2">
+<h2>vpredict() and intervals</h2>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>mr <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="fu">pn_get</span>(mr, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;       term parameter estimate    se at_boundary
+#&gt; 1 genotype  variance   431861 54550       FALSE
+#&gt; 2    block  variance    28499 18563       FALSE
+#&gt; 3    error  variance   193255 19977       FALSE</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">pn_intervals</span>(mr, <span class="at">h2 =</span> V1 <span class="sc">/</span> (V1 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;   name estimate  lower  upper level  method note
+#&gt; 1   h2   0.8172 0.7565 0.8626  0.95 profile</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>fit_v <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> rep<span class="sc">:</span>block, <span class="at">data =</span> e1a)</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>asr_vp <span class="ot">&lt;-</span> <span class="fu">vpredict</span>(fit_v, h2 <span class="sc">~</span> V2 <span class="sc">/</span> (V2 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a><span class="fu">summary</span>(fit_v)<span class="sc">$</span>varcomp</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>asr_vp</span></code></pre></div>
+<pre><code>#&gt;           component std.error z.ratio bound %ch
+#&gt; rep:block     28502     18505   1.540     P 0.3
+#&gt; genotype     431940     54539   7.920     P 0.0
+#&gt; units!R      193295     19984   9.673     P 0.0
+#&gt;    Estimate      SE
+#&gt; h2   0.8172 0.02654</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.4
+s)</p>
+</div>
+<div class="readit">
+<p><code>vpredict()</code> gives a delta-method standard error;
+<code>pn_intervals()</code> a profile-likelihood interval, which
+respects the bounds (a heritability between 0 and 1) and is asymmetric
+when it should be. Mind the order of the parameters: in ASReml-R it
+follows its varcomp table (here the block variance comes first), in
+pnuraMM <code>pn_get(m, &quot;varcomp&quot;)</code>.</p>
+</div>
+<table>
+<colgroup>
+<col width="48%" />
+<col width="11%" />
+<col width="12%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">heritability V_g / (V_g + V_e / 2)</td>
+<td align="right">0.81716</td>
+<td align="right">0.81716</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="holding-and-constraining-parameters" class="section level2">
+<h2>Holding and constraining parameters</h2>
+<p>ASReml-R constrains parameters through its parameter tables
+(<code>G.param</code>, <code>R.param</code>, constraint <code>&quot;F&quot;</code>
+for fixed). In pnuraMM: <code>hold =</code> (fixed values,
+<code>NA</code> for free), <code>start =</code> (starting values) and
+<code>equal =</code> (ties), each a named list in the order of
+<code>pn_get(model, &quot;varcomp&quot;)</code>.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>mh <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))),</span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>            <span class="at">hold =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="dv">30000</span>))</span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a><span class="fu">pn_get</span>(mh, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;       term        parameter estimate    se at_boundary
+#&gt; 1 genotype         variance   432105 54546       FALSE
+#&gt; 2    block variance (fixed)    30000    NA       FALSE
+#&gt; 3    error         variance   193113 19918       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="co"># residual = ~ idv(units): the error variance as a parameter of its own, so that 30,000 is a variance (with the</span></span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a><span class="co"># default residual, ASReml-R switches to the gamma parameterisation and reads a held value as a ratio to the error)</span></span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>sv <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> rep<span class="sc">:</span>block, <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">idv</span>(units), <span class="at">data =</span> e1a, <span class="at">start.values =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>gt <span class="ot">&lt;-</span> sv<span class="sc">$</span>vparameters.table</span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a>gt<span class="sc">$</span>Value[gt<span class="sc">$</span>Component <span class="sc">==</span> <span class="st">&quot;rep:block&quot;</span>] <span class="ot">&lt;-</span> <span class="dv">30000</span>; gt<span class="sc">$</span>Constraint[gt<span class="sc">$</span>Component <span class="sc">==</span> <span class="st">&quot;rep:block&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;F&quot;</span></span>
+<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a>fit_h <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> rep, <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> rep<span class="sc">:</span>block, <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">idv</span>(units), <span class="at">data =</span> e1a, <span class="at">G.param =</span> gt)</span>
+<span id="cb29-7"><a href="#cb29-7" tabindex="-1"></a>asr_h_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_h)<span class="sc">$</span>varcomp</span>
+<span id="cb29-8"><a href="#cb29-8" tabindex="-1"></a>asr_h_ll <span class="ot">&lt;-</span> fit_h<span class="sc">$</span>loglik</span>
+<span id="cb29-9"><a href="#cb29-9" tabindex="-1"></a>asr_h_vc</span></code></pre></div>
+<pre><code>#&gt;             component std.error z.ratio bound %ch
+#&gt; rep:block       30000        NA      NA     F   0
+#&gt; genotype       432105     54546   7.922     P   0
+#&gt; units!units    193113     19918   9.695     P   0
+#&gt; units!R             1        NA      NA     F   0</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.3
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="52%" />
+<col width="10%" />
+<col width="11%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">genotype variance (block held at 30,000)</td>
+<td align="right">432100</td>
+<td align="right">432100</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">REML log-likelihood (ASReml-R scale)</td>
+<td align="right">-2759.4</td>
+<td align="right">-2759.4</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="generalised-linear-mixed-models" class="section level2">
+<h2>Generalised linear mixed models</h2>
+<p>ASReml-R fits GLMMs by penalised quasi-likelihood; pnuraMM fits them
+by PQL (default) or by the Laplace approximation
+(<code>approximation = &quot;laplace&quot;</code>), whose likelihood can compare
+models. The manual <em>Non-normal traits</em> runs the side-by-side and
+shows, with lme4 as the referee, where PQL underestimates variances.</p>
+</div>
+</div>
+<div id="part-3.-a-whole-asreml-r-analysis-translated-step-by-step" class="section level1">
+<h1>Part 3. A whole ASReml-R analysis, translated step by step</h1>
+<p>A typical ASReml-R session for a series of trials: a factor-analytic
+model for the genotypes across trials, a block variance in each trial,
+an error variance in each trial; then the Wald tests, the genotype
+means, a likelihood-ratio test against a simpler pattern, and a
+covariate whose slope differs between trials. Four drought trials, each
+step in both packages.</p>
+<div id="step-1.-the-model" class="section level2">
+<h2>Step 1. The model</h2>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>m_fa <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;factor&quot;</span>, <span class="at">rank =</span> <span class="dv">1</span>),</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>                            <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;records&quot;</span>, <span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;loglik&quot;</span>, <span class="st">&quot;converged&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   records variance_parameters loglik converged
+#&gt; 1    1582                  16 -12619      TRUE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>fit_fa <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> <span class="fu">fa</span>(environment, <span class="dv">1</span>)<span class="sc">:</span>genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a>asr_fa_ll <span class="ot">&lt;-</span> fit_fa<span class="sc">$</span>loglik</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a>asr_fa_wald <span class="ot">&lt;-</span> <span class="fu">wald</span>(fit_fa, <span class="at">denDF =</span> <span class="st">&quot;default&quot;</span>)</span>
+<span id="cb33-6"><a href="#cb33-6" tabindex="-1"></a>asr_fa_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_fa, <span class="at">classify =</span> <span class="st">&quot;genotype&quot;</span>, <span class="at">sed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb33-7"><a href="#cb33-7" tabindex="-1"></a>asr_fa_mean <span class="ot">&lt;-</span> asr_fa_pred<span class="sc">$</span>pvals; asr_fa_avsed <span class="ot">&lt;-</span> asr_fa_pred<span class="sc">$</span>avsed</span>
+<span id="cb33-8"><a href="#cb33-8" tabindex="-1"></a>asr_fa_ll</span></code></pre></div>
+<pre><code>#&gt; [1] -11172</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 1.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="54%" />
+<col width="9%" />
+<col width="11%" />
+<col width="24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood, factor analytic rank 1</td>
+<td align="right">-11172</td>
+<td align="right">-11172</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p><code>fa(environment, 1):genotype</code> is
+<code>effect(genotype, across = environment, pattern = &quot;factor&quot;, rank = 1)</code>;
+<code>at(environment):rep:block</code> is
+<code>effect(block, within = c(environment, rep))</code>;
+<code>dsum(~ units | environment)</code> is
+<code>error = units(by = environment)</code>. pnuraMM sizes its own
+workspace and needs no <code>maxit</code>.</p>
+</div>
+</div>
+<div id="step-2.-wald-tests" class="section level2">
+<h2>Step 2. Wald tests</h2>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;wald&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;              term df    wald    p_value
+#&gt; 1     environment  3 822.234 6.517e-178
+#&gt; 2 environment:rep  4   4.431  3.508e-01</code></pre>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;              term df den_df  f_value   p_value
+#&gt; 1     environment  3 55.254 335.1911 2.063e-35
+#&gt; 2 environment:rep  4  9.829   0.9303 4.850e-01</code></pre>
+<table>
+<colgroup>
+<col width="65%" />
+<col width="7%" />
+<col width="8%" />
+<col width="18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">F of environment:rep (the last term)</td>
+<td align="right">0.93032</td>
+<td align="right">0.9305</td>
+<td align="right">0.0002</td>
+</tr>
+<tr class="even">
+<td align="left">its denominator degrees of freedom</td>
+<td align="right">9.8288</td>
+<td align="right">9.8</td>
+<td align="right">0.0029</td>
+</tr>
+<tr class="odd">
+<td align="left">F of environment: pnuraMM given the other terms,
+ASReml-R incremental</td>
+<td align="right">335.19</td>
+<td align="right">331.2</td>
+<td align="right">0.012</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>With <code>denDF = &quot;default&quot;</code> ASReml-R computes approximate
+denominator degrees of freedom when it can, and its F statistics are
+then the Kenward-Roger-type tests that <code>pn_get(m, &quot;ftest&quot;)</code>
+gives. For the last term, <code>environment:rep</code>, the F value and
+its denominator degrees of freedom agree. For <code>environment</code>
+they differ by design: ASReml-R’s <code>F.inc</code> is
+<strong>incremental</strong> (each term given only the terms above it in
+the formula), pnuraMM’s test is <strong>conditional</strong> (each term
+given all the others); ASReml-R’s <code>F.con</code>
+(<code>ssType = &quot;conditional&quot;</code>) asks pnuraMM’s question.
+<code>pn_get(m, &quot;wald&quot;)</code> gives the plain Wald chi-square of each
+term, which ignores the uncertainty of the variance parameters; use the
+F tests for conclusions about fixed effects.</p>
+</div>
+</div>
+<div id="step-3.-genotype-means-across-the-trials" class="section level2">
+<h2>Step 3. Genotype means across the trials</h2>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>pm_fa <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m_fa, <span class="at">of =</span> genotype, <span class="at">sed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a><span class="fu">head</span>(pm_fa, <span class="dv">4</span>)</span></code></pre></div>
+<pre><code>#&gt;   genotype mean    se
+#&gt; 1     G001 3956 143.3
+#&gt; 2     G002 4252 143.3
+#&gt; 3     G003 4349 143.3
+#&gt; 4     G004 4789 143.3</code></pre>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a><span class="fu">attr</span>(pm_fa, <span class="st">&quot;sed_summary&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;  average smallest  largest 
+#&gt;    205.5    199.5    355.6</code></pre>
+<table>
+<colgroup>
+<col width="47%" />
+<col width="9%" />
+<col width="20%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">largest difference between genotype means</td>
+<td align="right">-</td>
+<td align="right">difference: 0.011</td>
+<td align="right">-</td>
+</tr>
+<tr class="even">
+<td align="left">average SED</td>
+<td align="right">205.51</td>
+<td align="right">204.89</td>
+<td align="right">0.003</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p><code>predict(fit, classify = &quot;genotype&quot;)</code> averages over the
+four trials with equal weights, as <code>pn_means(of = genotype)</code>
+does. Means in each trial:
+<code>pn_means(m_fa, of = genotype, across = environment)</code>
+(ASReml-R’s <code>classify = &quot;environment:genotype&quot;</code>).</p>
+</div>
+</div>
+<div id="step-4.-is-the-factor-analytic-pattern-needed-lrt" class="section level2">
+<h2>Step 4. Is the factor-analytic pattern needed? lrt()</h2>
+<p>The simpler pattern: a genetic variance in each trial and one
+correlation between all trials (ASReml-R’s <code>corh</code>):</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a>m_ch <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep)),</span>
+<span id="cb43-2"><a href="#cb43-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;uniform&quot;</span>, <span class="at">separate_var =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb43-3"><a href="#cb43-3" tabindex="-1"></a>                            <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb43-4"><a href="#cb43-4" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb43-5"><a href="#cb43-5" tabindex="-1"></a><span class="fu">pn_compare</span>(m_ch, m_fa)</span></code></pre></div>
+<pre><code>#&gt;   loglik_1 loglik_2 parameters_1 parameters_2 statistic df         p_value p_value_boundary
+#&gt; 1   -12642   -12619           12           15     47.08  3 0.0000000003335               NA</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a>fit_ch <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep,</span>
+<span id="cb45-2"><a href="#cb45-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> <span class="fu">corh</span>(environment)<span class="sc">:</span>genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb45-3"><a href="#cb45-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4a, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" tabindex="-1"></a>asr_ch_ll <span class="ot">&lt;-</span> fit_ch<span class="sc">$</span>loglik</span>
+<span id="cb45-5"><a href="#cb45-5" tabindex="-1"></a>asr_lrt <span class="ot">&lt;-</span> <span class="fu">lrt</span>(fit_ch, fit_fa)</span>
+<span id="cb45-6"><a href="#cb45-6" tabindex="-1"></a>asr_lrt</span></code></pre></div>
+<pre><code>#&gt; Likelihood ratio test(s) assuming nested random models.
+#&gt; (See Self &amp; Liang, 1987)
+#&gt; 
+#&gt;               df LR-statistic      Pr(Chisq)    
+#&gt; fit_fa/fit_ch  3         47.1 0.000000000067 ***
+#&gt; ---
+#&gt; Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.3
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="55%" />
+<col width="9%" />
+<col width="10%" />
+<col width="23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood, corh</td>
+<td align="right">-11196</td>
+<td align="right">-11196</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">likelihood-ratio statistic, corh against fa(1)</td>
+<td align="right">47.084</td>
+<td align="right">47.084</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>The factor-analytic model fits much better (47.1 on 3 degrees of
+freedom): one correlation for all pairs of trials is too simple here,
+since some pairs of trials rank the genotypes alike and others do not
+(<code>pn_get(m_fa, &quot;covariance&quot;)</code> shows each pair). ASReml-R’s
+<code>lrt()</code> and pnuraMM’s <code>pn_compare()</code> compute the
+same statistic; <code>pn_compare()</code> adds the AIC and BIC of both
+models.</p>
+</div>
+</div>
+<div id="step-5.-a-covariate-with-a-slope-in-each-trial-atenvironmentx" class="section level2">
+<h2>Step 5. A covariate with a slope in each trial:
+at(environment):x</h2>
+<p>Days to flowering as a covariate of yield, with its own slope in each
+trial (ASReml-R’s <code>at(environment):flowering</code>, pnuraMM’s
+<code>covariate(flowering, by = environment)</code>):</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a>d4f <span class="ot">&lt;-</span> <span class="fu">droplevels</span>(<span class="fu">subset</span>(d4, <span class="sc">!</span><span class="fu">is.na</span>(flowering)))     <span class="co"># ASReml-R refuses missing covariate values: both use the same records</span></span>
+<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a>m_cov <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d4f, <span class="at">trait =</span> yield,</span>
+<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a>              <span class="at">fixed =</span> <span class="fu">list</span>(environment, <span class="fu">cross</span>(environment, rep), <span class="fu">covariate</span>(flowering, <span class="at">by =</span> environment)),</span>
+<span id="cb47-4"><a href="#cb47-4" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
+<span id="cb47-5"><a href="#cb47-5" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a>bc <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_cov, <span class="st">&quot;blue&quot;</span>); bc[<span class="fu">grepl</span>(<span class="st">&quot;flowering&quot;</span>, bc<span class="sc">$</span>term), ]</span></code></pre></div>
+<pre><code>#&gt;                        term level estimate     se aliased
+#&gt; 13 flowering by environment  Env1   14.778  6.402   FALSE
+#&gt; 14 flowering by environment Env10   -9.094  8.393   FALSE
+#&gt; 15 flowering by environment  Env3  -59.424  8.394   FALSE
+#&gt; 16 flowering by environment  Env6   24.389 11.777   FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a>fit_cov <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> environment <span class="sc">+</span> environment<span class="sc">:</span>rep <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>flowering,</span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>                 <span class="at">random =</span> <span class="sc">~</span> genotype <span class="sc">+</span> <span class="fu">at</span>(environment)<span class="sc">:</span>rep<span class="sc">:</span>block,</span>
+<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>                 <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> environment), <span class="at">data =</span> d4f[<span class="fu">order</span>(d4f<span class="sc">$</span>environment), ], <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a>asr_cv_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_cov, <span class="at">coef =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>coef.fixed</span>
+<span id="cb49-5"><a href="#cb49-5" tabindex="-1"></a>asr_cv_coef[<span class="fu">grep</span>(<span class="st">&quot;flowering&quot;</span>, <span class="fu">rownames</span>(asr_cv_coef)), ]</span></code></pre></div>
+<pre><code>#&gt;                                    solution std error z.ratio
+#&gt; at(environment, &#39;Env1&#39;):flowering    14.778     6.401   2.309
+#&gt; at(environment, &#39;Env10&#39;):flowering   -9.092     8.392  -1.083
+#&gt; at(environment, &#39;Env3&#39;):flowering   -59.425     8.396  -7.078
+#&gt; at(environment, &#39;Env6&#39;):flowering    24.390    11.776   2.071</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.3
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="53%" />
+<col width="10%" />
+<col width="11%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">slope on flowering, Env1 (kg/ha per day)</td>
+<td align="right">14.778</td>
+<td align="right">14.778</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">slope on flowering, Env10 (kg/ha per day)</td>
+<td align="right">-9.0939</td>
+<td align="right">-9.0918</td>
+<td align="right">0.0002</td>
+</tr>
+<tr class="odd">
+<td align="left">slope on flowering, Env3 (kg/ha per day)</td>
+<td align="right">-59.424</td>
+<td align="right">-59.425</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">slope on flowering, Env6 (kg/ha per day)</td>
+<td align="right">24.389</td>
+<td align="right">24.39</td>
+<td align="right">0.0001</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>Later flowering lowers yield by 59 kg/ha per day in Env3 but raises
+it by 24 in Env6: the trials met the drought at different stages. A
+single slope would average these away. Note that a covariate measured on
+the genotypes (flowering) takes part of the genetic differences with it:
+use it to understand the trials, and think twice before using yields
+adjusted for it to select.</p>
+</div>
+</div>
+<div id="step-6.-bounds-constraints-and-convergence-reading-the-status" class="section level2">
+<h2>Step 6. Bounds, constraints and convergence: reading the status</h2>
+<p>ASReml-R marks each variance parameter with a code in its
+<code>bound</code> column and writes warnings while it iterates. pnuraMM
+reports the same facts in its tables. In the factor-analytic model of
+Step 1, the block variance of Env6 is estimated at zero:</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_fa, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a>vf[vf<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>, ]</span></code></pre></div>
+<pre><code>#&gt;     term      parameter estimate    se at_boundary
+#&gt; 9  block  variance Env1    28631 18607       FALSE
+#&gt; 10 block variance Env10    24269 18466       FALSE
+#&gt; 11 block  variance Env3     1071  2460       FALSE
+#&gt; 12 block  variance Env6        0    NA        TRUE</code></pre>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;iterations&quot;</span>, <span class="st">&quot;converged&quot;</span>, <span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;notes&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   iterations converged variance_parameters notes
+#&gt; 1          5      TRUE                  16</code></pre>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ASReml-R</th>
+<th align="left">Meaning</th>
+<th align="left">pnuraMM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">bound <code>P</code></td>
+<td align="left">positive, estimated</td>
+<td align="left"><code>at_boundary = FALSE</code> in
+<code>pn_get(m, &quot;varcomp&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left">bound <code>B</code></td>
+<td align="left">held at the boundary (a variance at zero)</td>
+<td align="left"><code>at_boundary = TRUE</code>, standard error
+<code>NA</code></td>
+</tr>
+<tr class="odd">
+<td align="left">bound <code>F</code></td>
+<td align="left">fixed by the user</td>
+<td align="left"><code>hold =</code>; the parameter is shown as
+“variance (fixed)” with no standard error</td>
+</tr>
+<tr class="even">
+<td align="left">bound <code>U</code></td>
+<td align="left">unconstrained (a correlation or covariance)</td>
+<td align="left">correlations and covariances are reported as
+estimated</td>
+</tr>
+<tr class="odd">
+<td align="left">bound <code>C</code></td>
+<td align="left">constrained equal to another</td>
+<td align="left"><code>equal =</code></td>
+</tr>
+<tr class="even">
+<td align="left">“Log-likelihood decreased … trying with reduced
+updates”</td>
+<td align="left">a step failed and was shortened</td>
+<td align="left">handled inside the fit (step halving, damping), not
+printed</td>
+</tr>
+<tr class="odd">
+<td align="left">“Some components changed by more than 1% on the last
+iteration”</td>
+<td align="left">not converged</td>
+<td align="left"><code>converged = FALSE</code> in
+<code>pn_get(m, &quot;fit&quot;)</code>, with a note saying what was tried</td>
+</tr>
+<tr class="even">
+<td align="left">“Singularities in the average information matrix”</td>
+<td align="left">some parameters cannot be told apart</td>
+<td align="left">a note naming them (for example two terms that group
+the records the same way)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>update(fit)</code> until converged</td>
+<td align="left">continue from the last estimates</td>
+<td align="left">pnuraMM restarts by itself from the last and from
+scaled values (<code>pnuramm.restarts</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p><strong>at_boundary</strong>: Env6 has no block variance left once
+its error variance is fitted; the parameter stays in the model at zero,
+without a standard error (there is none at a bound), and it does not
+count in the AIC. <strong>converged</strong> is pnuraMM’s statement that
+a further step would not raise the likelihood; <strong>notes</strong>
+say in words what to look at when something is unusual. A fit that has
+not converged is never reported silently: pnuraMM first restarts it from
+other points, and if it still has not converged, <code>converged</code>
+is <code>FALSE</code> and the note says so.</p>
+</div>
+</div>
+</div>
+<div id="part-4.-more-constructs-side-by-side" class="section level1">
+<h1>Part 4. More constructs, side by side</h1>
+<div id="pedigrees-a-relationship-matrix-from-the-pedigree" class="section level2">
+<h2>Pedigrees: a relationship matrix from the pedigree</h2>
+<p>The multi-environment example data have a pedigree of their 60 lines
+(10 parents). pnuraMM writes the inverse of the relationship matrix
+itself from <code>pedigree =</code>. ASReml-R’s <code>ainverse()</code>
+stopped with an error on this plant pedigree, in which every parent is
+used both as male and as female parent, so here ASReml-R is given the
+relationship matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑨</mi><annotation encoding="application/x-tex">\mathbf{A}</annotation></semantics></math>
+built independently, by the tabular method written out below in a few
+lines of base R:</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>); ped <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;pedigree&quot;</span>)</span>
+<span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;line&quot;</span>)) met[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(met[[v]])</span>
+<span id="cb55-3"><a href="#cb55-3" tabindex="-1"></a>met<span class="sc">$</span>line <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>line, <span class="at">levels =</span> ped<span class="sc">$</span>line)          <span class="co"># every line of the pedigree, in pedigree order</span></span>
+<span id="cb55-4"><a href="#cb55-4" tabindex="-1"></a>tabular_A <span class="ot">&lt;-</span> <span class="cf">function</span>(id, p1, p2) {                      <span class="co"># parents listed before their offspring</span></span>
+<span id="cb55-5"><a href="#cb55-5" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(id); A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n, n, <span class="at">dimnames =</span> <span class="fu">list</span>(id, id))</span>
+<span id="cb55-6"><a href="#cb55-6" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">match</span>(p1, id); d <span class="ot">&lt;-</span> <span class="fu">match</span>(p2, id)</span>
+<span id="cb55-7"><a href="#cb55-7" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb55-8"><a href="#cb55-8" tabindex="-1"></a>    A[i, i] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(s[i]) <span class="sc">&amp;&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(d[i])) A[s[i], d[i]] <span class="sc">/</span> <span class="dv">2</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb55-9"><a href="#cb55-9" tabindex="-1"></a>    <span class="cf">if</span> (i <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(i <span class="sc">-</span> <span class="dv">1</span>)) {</span>
+<span id="cb55-10"><a href="#cb55-10" tabindex="-1"></a>      A[i, j] <span class="ot">&lt;-</span> A[j, i] <span class="ot">&lt;-</span> ((<span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(s[i])) A[j, s[i]] <span class="cf">else</span> <span class="dv">0</span>) <span class="sc">+</span> (<span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(d[i])) A[j, d[i]] <span class="cf">else</span> <span class="dv">0</span>)) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb55-11"><a href="#cb55-11" tabindex="-1"></a>    }</span>
+<span id="cb55-12"><a href="#cb55-12" tabindex="-1"></a>  }</span>
+<span id="cb55-13"><a href="#cb55-13" tabindex="-1"></a>  A</span>
+<span id="cb55-14"><a href="#cb55-14" tabindex="-1"></a>}</span>
+<span id="cb55-15"><a href="#cb55-15" tabindex="-1"></a>A_ped <span class="ot">&lt;-</span> <span class="fu">tabular_A</span>(ped<span class="sc">$</span>line, ped<span class="sc">$</span>parent1, ped<span class="sc">$</span>parent2)</span>
+<span id="cb55-16"><a href="#cb55-16" tabindex="-1"></a>meta <span class="ot">&lt;-</span> met</span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" tabindex="-1"></a>m_ped <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb56-2"><a href="#cb56-2" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">pedigree =</span> ped)), <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> site))</span>
+<span id="cb56-3"><a href="#cb56-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_ped, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term          parameter estimate      se at_boundary
+#&gt; 1  line           variance   0.6055 0.12144       FALSE
+#&gt; 2 error variance Hyderabad   0.2255 0.03420       FALSE
+#&gt; 3 error  variance Ludhiana   0.2784 0.04011       FALSE
+#&gt; 4 error   variance Nairobi   0.3780 0.05371       FALSE
+#&gt; 5 error   variance Obregon   0.1579 0.02452       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a>fit_ped <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> site <span class="sc">+</span> site<span class="sc">:</span>rep, <span class="at">random =</span> <span class="sc">~</span> <span class="fu">vm</span>(line, A_ped),</span>
+<span id="cb58-2"><a href="#cb58-2" tabindex="-1"></a>                  <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">dsum</span>(<span class="sc">~</span> units <span class="sc">|</span> site), <span class="at">data =</span> meta, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb58-3"><a href="#cb58-3" tabindex="-1"></a>asr_ped_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_ped)<span class="sc">$</span>varcomp</span>
+<span id="cb58-4"><a href="#cb58-4" tabindex="-1"></a>asr_ped_ll <span class="ot">&lt;-</span> fit_ped<span class="sc">$</span>loglik</span>
+<span id="cb58-5"><a href="#cb58-5" tabindex="-1"></a>asr_ped_vc</span>
+<span id="cb58-6"><a href="#cb58-6" tabindex="-1"></a>asr_ped_ll</span></code></pre></div>
+<pre><code>#&gt;                  component std.error z.ratio bound %ch
+#&gt; vm(line, A_ped)     0.6054   0.12124   4.993     P 0.1
+#&gt; site_Hyderabad!R    0.2255   0.03425   6.586     P 0.1
+#&gt; site_Ludhiana!R     0.2784   0.04014   6.936     P 0.1
+#&gt; site_Nairobi!R      0.3780   0.05365   7.046     P 0.1
+#&gt; site_Obregon!R      0.1579   0.02451   6.444     P 0.0
+#&gt; [1] -2.067</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="10%" />
+<col width="12%" />
+<col width="27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">additive variance (pedigree)</td>
+<td align="right">0.60549</td>
+<td align="right">0.60536</td>
+<td align="right">0.0002</td>
+</tr>
+<tr class="even">
+<td align="left">REML log-likelihood (ASReml-R scale)</td>
+<td align="right">-2.0667</td>
+<td align="right">-2.0667</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>pnuraMM reads the pedigree as a data frame of individual and two
+parents (any column names, in that order), adds founders that appear
+only as parents, sorts it and builds the sparse inverse with inbreeding;
+its relationships equal the tabular method’s to rounding (a check of
+this manual). The line variance is the additive genetic variance in the
+base population.</p>
+</div>
+</div>
+<div id="f-tests-with-kenward-roger-degrees-of-freedom" class="section level2">
+<h2>F tests with Kenward-Roger degrees of freedom</h2>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a>e1g <span class="ot">&lt;-</span> e1</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a>m_kr <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
+<span id="cb61-2"><a href="#cb61-2" tabindex="-1"></a><span class="fu">pn_get</span>(m_kr, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;       term  df  den_df f_value   p_value
+#&gt; 1      rep   1   6.449  0.2056 6.651e-01
+#&gt; 2 genotype 196 182.754  5.4706 2.681e-28</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a>fit_kr <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> rep <span class="sc">+</span> genotype, <span class="at">random =</span> <span class="sc">~</span> rep<span class="sc">:</span>block, <span class="at">data =</span> e1g, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb63-2"><a href="#cb63-2" tabindex="-1"></a>asr_kr <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">wald</span>(fit_kr, <span class="at">denDF =</span> <span class="st">&quot;numeric&quot;</span>)<span class="sc">$</span>Wald)</span>
+<span id="cb63-3"><a href="#cb63-3" tabindex="-1"></a>asr_kr</span></code></pre></div>
+<pre><code>#&gt;              Df denDF     F.inc               Pr
+#&gt; (Intercept)   1   6.4 6339.0000 0.00000000008943
+#&gt; rep           1   6.4    0.2127 0.66000498905577
+#&gt; genotype    196 182.6    5.4740 0.00000000000000</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.4
+s)</p>
+</div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">F, genotype</td>
+<td align="right">5.4706</td>
+<td align="right">5.474</td>
+<td align="right">0.0006</td>
+</tr>
+<tr class="even">
+<td align="left">denominator df, genotype</td>
+<td align="right">182.75</td>
+<td align="right">182.6</td>
+<td align="right">0.0008</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>pnuraMM’s <code>ftest</code> uses the Kenward-Roger adjustment: the F
+statistic computed from an adjusted covariance of the fixed effects, and
+denominator degrees of freedom from the information in the variance
+parameters. ASReml-R’s <code>denDF = &quot;numeric&quot;</code> computes its
+denominator degrees of freedom numerically; the two agree closely on
+balanced and near-balanced designs.</p>
+</div>
+</div>
+<div id="counts-poisson-glmms" class="section level2">
+<h2>Counts: Poisson GLMMs</h2>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a>m_pois <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;count&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a>                <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb65-3"><a href="#cb65-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_pois, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term          parameter estimate     se at_boundary
+#&gt; 1  line           variance   0.1907 0.0404       FALSE
+#&gt; 2 error dispersion (fixed)   1.0000     NA       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a>fit_pois <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> diseased <span class="sc">~</span> site <span class="sc">+</span> site<span class="sc">:</span>rep, <span class="at">random =</span> <span class="sc">~</span> line,</span>
+<span id="cb67-2"><a href="#cb67-2" tabindex="-1"></a>                   <span class="at">family =</span> <span class="fu">asr_poisson</span>(<span class="at">link =</span> <span class="st">&quot;log&quot;</span>, <span class="at">dispersion =</span> <span class="dv">1</span>), <span class="at">data =</span> meta, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a>asr_pois_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_pois)<span class="sc">$</span>varcomp</span>
+<span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a>asr_pois_vc</span></code></pre></div>
+<pre><code>#&gt; Notice  : Distribution and link: Poisson; Log   Mu=exp(XB) V=Mu
+#&gt; Notice  : The LogL value is unsuitable for comparing GLM models
+#&gt; Notice  : Deviance from GLM fit: 522.05
+#&gt;         : Variance heterogenity factor (Deviance/df): 1.11 assuming 472 df.
+#&gt;         component std.error z.ratio bound %ch
+#&gt; line       0.1907    0.0404   4.721     P   0
+#&gt; units!R    1.0000        NA      NA     F   0</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="45%" />
+<col width="11%" />
+<col width="13%" />
+<col width="29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">line variance (log scale), PQL</td>
+<td align="right">0.19071</td>
+<td align="right">0.19071</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>Both packages fit the count model by penalised quasi-likelihood, so
+their line variances should agree. The manual <em>Non-normal traits</em>
+shows, against lme4’s Laplace fit, when PQL underestimates the variance
+and how <code>approximation = &quot;laplace&quot;</code> avoids it.</p>
+</div>
+</div>
+<div id="antedependence-ante" class="section level2">
+<h2>Antedependence: ante()</h2>
+<p>Plants measured in five weeks, under two treatments (the grass
+example data):</p>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;grass&quot;</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" tabindex="-1"></a>gr<span class="sc">$</span>Tmt <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>Tmt); gr<span class="sc">$</span>plant <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>plant); gr<span class="sc">$</span>weekf <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>week)</span>
+<span id="cb69-3"><a href="#cb69-3" tabindex="-1"></a>gr <span class="ot">&lt;-</span> gr[<span class="fu">order</span>(gr<span class="sc">$</span>plant, gr<span class="sc">$</span>week), ]</span>
+<span id="cb69-4"><a href="#cb69-4" tabindex="-1"></a>gra <span class="ot">&lt;-</span> gr</span></code></pre></div>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" tabindex="-1"></a>m_ante <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, weekf, <span class="fu">cross</span>(Tmt, weekf)),</span>
+<span id="cb70-2"><a href="#cb70-2" tabindex="-1"></a>                <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ante&quot;</span>))</span>
+<span id="cb70-3"><a href="#cb70-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_ante, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;loglik&quot;</span>)]</span></code></pre></div>
+<pre><code>#&gt;   variance_parameters loglik
+#&gt; 1                   9 -177.5</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" tabindex="-1"></a>fit_ante <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> height <span class="sc">~</span> Tmt <span class="sc">+</span> weekf <span class="sc">+</span> Tmt<span class="sc">:</span>weekf, <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">id</span>(plant)<span class="sc">:</span><span class="fu">ante</span>(weekf, <span class="dv">1</span>),</span>
+<span id="cb72-2"><a href="#cb72-2" tabindex="-1"></a>                   <span class="at">data =</span> gra, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb72-3"><a href="#cb72-3" tabindex="-1"></a>asr_ante_ll <span class="ot">&lt;-</span> fit_ante<span class="sc">$</span>loglik</span>
+<span id="cb72-4"><a href="#cb72-4" tabindex="-1"></a><span class="fu">summary</span>(fit_ante)<span class="sc">$</span>varcomp</span>
+<span id="cb72-5"><a href="#cb72-5" tabindex="-1"></a>asr_ante_ll</span></code></pre></div>
+<pre><code>#&gt;                         component std.error z.ratio bound %ch
+#&gt; plant:weekf!R             1.00000        NA      NA     F 0.0
+#&gt; plant:weekf!weekf_1:1     0.04712   0.01964   2.399     U 0.1
+#&gt; plant:weekf!weekf_3:1    -0.73109   0.20945  -3.491     U 0.1
+#&gt; plant:weekf!weekf_3:3     0.09046   0.03726   2.428     U 0.1
+#&gt; plant:weekf!weekf_5:3    -0.79457   0.23869  -3.329     U 0.1
+#&gt; plant:weekf!weekf_5:5     0.06595   0.02703   2.440     U 0.0
+#&gt; plant:weekf!weekf_7:5    -0.37699   0.26054  -1.447     U 0.7
+#&gt; plant:weekf!weekf_7:7     0.04580   0.01884   2.431     U 0.1
+#&gt; plant:weekf!weekf_10:7   -0.54783   0.20629  -2.656     U 0.0
+#&gt; plant:weekf!weekf_10:10   0.08069   0.03294   2.449     U 0.0
+#&gt; [1] -122.4</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.0
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="58%" />
+<col width="8%" />
+<col width="10%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood (ASReml-R scale),
+antedependence</td>
+<td align="right">-122.39</td>
+<td align="right">-122.39</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>First-order antedependence: a variance for each week and a
+correlation between each pair of neighbouring weeks (the
+parametrisations differ, the model is the same, so the log-likelihoods
+agree).</p>
+</div>
+</div>
+<div id="autoregression-of-order-two-ar2" class="section level2">
+<h2>Autoregression of order two: ar2()</h2>
+<p>The same plants, errors correlated with the week before and, beyond
+that, with two weeks before:</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" tabindex="-1"></a>m_ar2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, weekf, <span class="fu">cross</span>(Tmt, weekf)),</span>
+<span id="cb74-2"><a href="#cb74-2" tabindex="-1"></a>               <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar2&quot;</span>))</span>
+<span id="cb74-3"><a href="#cb74-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_ar2, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term                   parameter estimate     se at_boundary
+#&gt; 1 error                    variance  23.4081 5.7189       FALSE
+#&gt; 2 error         correlation (lag 1)   0.5873 0.1177       FALSE
+#&gt; 3 error partial correlation (lag 2)   0.2439 0.1714       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" tabindex="-1"></a>fit_ar2 <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> height <span class="sc">~</span> Tmt <span class="sc">+</span> weekf <span class="sc">+</span> Tmt<span class="sc">:</span>weekf, <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">id</span>(plant)<span class="sc">:</span><span class="fu">ar2</span>(weekf),</span>
+<span id="cb76-2"><a href="#cb76-2" tabindex="-1"></a>                  <span class="at">data =</span> gra, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb76-3"><a href="#cb76-3" tabindex="-1"></a>asr_ar2_ll <span class="ot">&lt;-</span> fit_ar2<span class="sc">$</span>loglik</span>
+<span id="cb76-4"><a href="#cb76-4" tabindex="-1"></a><span class="fu">summary</span>(fit_ar2)<span class="sc">$</span>varcomp</span>
+<span id="cb76-5"><a href="#cb76-5" tabindex="-1"></a>asr_ar2_ll</span></code></pre></div>
+<pre><code>#&gt;                        component std.error z.ratio bound %ch
+#&gt; plant:weekf!R            23.3831    5.7043   4.099     P 0.0
+#&gt; plant:weekf!weekf!cor1    0.4437    0.1518   2.923     U 0.2
+#&gt; plant:weekf!weekf!cor2    0.2441    0.1715   1.424     U 0.6
+#&gt; [1] -123.1</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="53%" />
+<col width="10%" />
+<col width="11%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood (ASReml-R scale), AR2</td>
+<td align="right">-123.07</td>
+<td align="right">-123.07</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>ASReml-R reports the two autoregressive coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\phi_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\phi_2</annotation></semantics></math>;
+pnuraMM the lag-1 correlation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi_1 / (1 - \phi_2)</annotation></semantics></math>,
+and the partial correlation at lag 2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\phi_2</annotation></semantics></math>
+(how much two weeks apart are related beyond what the week between
+explains). Same model, other parameters: the log-likelihoods are the
+ones to compare. A partial correlation near zero says AR1 is enough.</p>
+</div>
+</div>
+<div id="uneven-times-exp" class="section level2">
+<h2>Uneven times: exp()</h2>
+<p>The weeks are 1, 3, 5, 7 and 10. ASReml-R’s <code>exp(week)</code>
+lets the correlation fall with the real time apart; pnuraMM’s
+<code>distance = &quot;value&quot;</code> does the same (compared with nlme’s
+<code>corCAR1()</code> in the manual <em>pnuraMM, lme4 and
+nlme</em>):</p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" tabindex="-1"></a>m_exp <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, weekf, <span class="fu">cross</span>(Tmt, weekf)),</span>
+<span id="cb78-2"><a href="#cb78-2" tabindex="-1"></a>               <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>, <span class="at">distance =</span> <span class="st">&quot;value&quot;</span>))</span>
+<span id="cb78-3"><a href="#cb78-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_exp, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term                        parameter estimate      se at_boundary
+#&gt; 1 error                         variance  23.3781 5.18004       FALSE
+#&gt; 2 error correlation (at a distance of 2)   0.6023 0.08887       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" tabindex="-1"></a>fit_exp <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> height <span class="sc">~</span> Tmt <span class="sc">+</span> weekf <span class="sc">+</span> Tmt<span class="sc">:</span>weekf, <span class="at">residual =</span> <span class="sc">~</span> <span class="fu">id</span>(plant)<span class="sc">:</span><span class="fu">exp</span>(week),</span>
+<span id="cb80-2"><a href="#cb80-2" tabindex="-1"></a>                  <span class="at">data =</span> gra, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb80-3"><a href="#cb80-3" tabindex="-1"></a>asr_exp_ll <span class="ot">&lt;-</span> fit_exp<span class="sc">$</span>loglik</span>
+<span id="cb80-4"><a href="#cb80-4" tabindex="-1"></a><span class="fu">summary</span>(fit_exp)<span class="sc">$</span>varcomp</span>
+<span id="cb80-5"><a href="#cb80-5" tabindex="-1"></a>asr_exp_ll</span></code></pre></div>
+<pre><code>#&gt;                     component std.error z.ratio bound %ch
+#&gt; plant:week!R          23.3964    5.1890   4.509     P   0
+#&gt; plant:week!week!pow    0.7762    0.0572  13.569     U   0
+#&gt; [1] -124.7</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="61%" />
+<col width="8%" />
+<col width="9%" />
+<col width="21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">REML log-likelihood (ASReml-R scale), exponential in
+time</td>
+<td align="right">-124.69</td>
+<td align="right">-124.69</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>ASReml-R’s parameter is the correlation one unit of time apart;
+pnuraMM reports it at the smallest gap in the data (two weeks), its
+square. The log-likelihoods show it is one model.</p>
+</div>
+</div>
+<div id="positive-skewed-traits-gamma" class="section level2">
+<h2>Positive, skewed traits: Gamma</h2>
+<p>Grain yield of the <code>met</code> lines as a gamma trait with the
+log link, fitted by penalised quasi-likelihood in both:</p>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" tabindex="-1"></a>m_gam <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> yield, <span class="at">type =</span> <span class="st">&quot;gamma&quot;</span>, <span class="at">link =</span> <span class="st">&quot;log&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)),</span>
+<span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_gam, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;    term  parameter estimate        se at_boundary
+#&gt; 1  line   variance 0.012573 0.0024848       FALSE
+#&gt; 2 error dispersion 0.007349 0.0005114       FALSE</code></pre>
+<div class="asrtag">
+<p>ASReml-R</p>
+</div>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r asreml"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" tabindex="-1"></a>fit_gam <span class="ot">&lt;-</span> <span class="fu">asreml</span>(<span class="at">fixed =</span> yield <span class="sc">~</span> site <span class="sc">+</span> site<span class="sc">:</span>rep, <span class="at">random =</span> <span class="sc">~</span> line, <span class="at">family =</span> <span class="fu">asr_Gamma</span>(<span class="at">link =</span> <span class="st">&quot;log&quot;</span>, <span class="at">dispersion =</span> <span class="cn">NA</span>),</span>
+<span id="cb84-2"><a href="#cb84-2" tabindex="-1"></a>                  <span class="at">data =</span> meta, <span class="at">maxit =</span> <span class="dv">50</span>)</span>
+<span id="cb84-3"><a href="#cb84-3" tabindex="-1"></a>asr_gam_vc <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_gam)<span class="sc">$</span>varcomp</span>
+<span id="cb84-4"><a href="#cb84-4" tabindex="-1"></a>asr_gam_vc</span></code></pre></div>
+<pre><code>#&gt; Notice  : Distribution and link: Gamma; Log  Mu=exp(XB)=PHI/GAMMA
+#&gt;         : V=Mu^2/PHI/N=PHI/N/Gamma^2
+#&gt; Notice  : The LogL value is unsuitable for comparing GLM models
+#&gt; Notice  : Deviance from GLM fit: 3.11
+#&gt;         : Variance heterogenity factor (Deviance/df): 0.01 assuming 472 df.
+#&gt;         component std.error z.ratio bound %ch
+#&gt; line     0.012573 0.0024848    5.06     P   0
+#&gt; units!R  0.007349 0.0005114   14.37     P   0</code></pre>
+<div class="asrnote">
+<p>ASReml-R 4.2.0.482 output, run 2026-11-30 (macOS Tahoe 26.6; 0.1
+s)</p>
+</div>
+<table>
+<colgroup>
+<col width="44%" />
+<col width="13%" />
+<col width="13%" />
+<col width="28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">quantity</th>
+<th align="right">pnuraMM</th>
+<th align="right">ASReml-R</th>
+<th align="right">relative difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">line variance (log scale), PQL</td>
+<td align="right">0.012573</td>
+<td align="right">0.012573</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>The dispersion is the variance of a plot relative to its squared
+expected value. ASReml-R’s gamma family holds it at 1 unless told
+otherwise (<code>dispersion = NA</code> estimates it); held at 1 on
+these data, whose dispersion is about 0.007, the plots look a hundred
+times noisier than they are and ASReml-R puts the line variance on its
+bound at zero. pnuraMM estimates the dispersion of gamma, percent and
+proportion traits by default. The manual <em>Non-normal traits</em>
+checks the gamma model of pnuraMM against the exact likelihood, computed
+by numerical integration.</p>
+</div>
+</div>
+</div>
+<div id="part-5.-every-side-by-side-in-the-manuals" class="section level1">
+<h1>Part 5. Every side-by-side in the manuals</h1>
+<p>Each domain manual runs its own comparisons. This index is built from
+the manuals themselves each time they are rendered, so it lists every
+ASReml-R model they contain, with its section:</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="69%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Manual and section</th>
+<th align="left">ASReml-R model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><em>agronomy-economics</em>: Means and comparisons</td>
+<td align="left">fixed yield ~ year + tillage * n_level; random ~year :
+block + year : block : tillage</td>
+</tr>
+<tr class="even">
+<td align="left"><em>big-data</em>: Part 3. Head to head with
+ASReml-R</td>
+<td align="left">fixed y ~ env + env : rep; random ~fa(env, 1) :
+genotype; residual <sub>dsum(</sub>units | env)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>genomic-prediction</em>: The same model without
+forming K</td>
+<td align="left">fixed yield ~ rep; random ~vm(genotype, Kr)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>genomic-prediction</em>: Part 7. Across
+environments</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 1) : vm(genotype, Kr); residual <sub>dsum(</sub>units |
+environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>gwas</em>: The same test in ASReml-R</td>
+<td align="left">fixed flowering ~ season : rep + top_marker; random
+~vm(line, K)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>haplotypes</em>: Part 5. A haplotype relationship
+matrix in ASReml-R</td>
+<td align="left">fixed flowering ~ 1; random ~vm(line, Kf)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>longitudinal</em>: Part 2. Repeated measures:
+errors that remember</td>
+<td align="left">fixed log_area ~ day; random ~Genotype.ID; residual
+~id(Key) : ar1(day)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>longitudinal</em>: The genetic correlation between
+early and late size</td>
+<td align="left">fixed log_area ~ day; random <sub>str(</sub>Genotype.ID
++ Genotype.ID : time, ~us(2) : id(Genotype.ID)); residual ~id(Key) :
+ar1(day)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>met-gxe</em>: M2. Main effect plus G x E</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~genotype + genotype : environment + at(environment) : rep : block;
+residual <sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>met-gxe</em>: M3. A genetic variance in each trial,
+one correlation</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~corh(environment) : genotype + at(environment) : rep : block; residual
+<sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>met-gxe</em>: M4. A genetic variance in each trial,
+no correlation</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~diag(environment) : genotype + at(environment) : rep : block; residual
+<sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 1) : genotype + at(environment) : rep : block; residual
+<sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 2) : genotype + at(environment) : rep : block; residual
+<sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>met-gxe</em>: M6. Every variance and covariance
+free</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~us(environment) : genotype + at(environment) : rep : block; residual
+<sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>met-gxe</em>: Part 6. With a genomic relationship
+matrix</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 1) : vm(genotype, K) + at(environment) : rep : block;
+residual <sub>dsum(</sub>units | environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>non-normal</em>: PQL or Laplace?</td>
+<td align="left">fixed lodged ~ season : rep; random ~line + line :
+season</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>omics</em>: Which kernel?</td>
+<td align="left">fixed protein ~ 1; random ~vm(line, Gr) + vm(line2,
+Kr)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>several-traits</em>: Is the genetic correlation
+zero?</td>
+<td align="left">fixed cbind(yield, flowering) ~ trait + trait : rep;
+random ~us(trait) : genotype + diag(trait) : rep : block; residual
+~id(units) : us(trait)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>several-traits</em>: Part 4. Three traits</td>
+<td align="left">fixed cbind(yield, flowering, height) ~ trait + trait :
+rep; random ~us(trait) : genotype + diag(trait) : rep : block; residual
+~id(units) : us(trait)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>single-trials</em>: Genotypes fixed: means and an F
+test</td>
+<td align="left">fixed yield ~ rep + genotype</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>single-trials</em>: How precise is the
+heritability?</td>
+<td align="left">fixed yield ~ rep; random ~genotype</td>
+</tr>
+<tr class="even">
+<td align="left"><em>single-trials</em>: Part 3. Incomplete blocks: the
+alpha-lattice</td>
+<td align="left">fixed yield ~ rep; random ~genotype + rep : block</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>single-trials</em>: Row-column designs</td>
+<td align="left">fixed yield ~ rep; random ~genotype + rep : rowf + rep
+: colf</td>
+</tr>
+<tr class="even">
+<td align="left"><em>single-trials</em>: Blocks and a field model
+together</td>
+<td align="left">fixed yield ~ rep; random ~genotype + rep : block;
+residual ~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>single-trials</em>: Part 6. Repeated checks and
+unreplicated entries</td>
+<td align="left">fixed yield ~ rep + check; random ~at(type, “entry”) :
+entry + rep : block; residual ~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial-met</em>: G1. One genetic variance plus G x
+E</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~genotype + genotype : environment; residual <sub>dsum(</sub>ar1(R) :
+ar1(C) | environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial-met</em>: G2. A genetic variance in each
+trial</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~diag(environment) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
+| environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial-met</em>: G3. Every variance and
+correlation free</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~us(environment) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C) |
+environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial-met</em>: G4. Factor-analytic models</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 1) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
+| environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial-met</em>: G4. Factor-analytic models</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 2) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
+| environment)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial-met</em>: With a relationship matrix from
+markers</td>
+<td align="left">fixed yield ~ environment + environment : rep; random
+~fa(environment, 1) : vm(genotype, K); residual <sub>dsum(</sub>ar1(R) :
+ar1(C) | environment)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Step 0. The design model</td>
+<td align="left">fixed yield ~ rep; random ~genotype</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial</em>: Step 1. Random rows and columns
+within replicates</td>
+<td align="left">fixed yield ~ rep; random ~genotype + rep : R + rep :
+C</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Step 2. Errors correlated along rows
+and columns (AR1 x AR1)</td>
+<td align="left">fixed yield ~ rep; random ~genotype; residual ~ar1(R) :
+ar1(C)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial</em>: Step 3. Adding independent plot error
+(the nugget)</td>
+<td align="left">fixed yield ~ rep; random ~genotype + units; residual
+~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Step 4. The complete local and global
+model</td>
+<td align="left">fixed yield ~ rep; random ~genotype + R + C + units;
+residual ~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial</em>: Step 5. A linear trend along the
+field</td>
+<td align="left">fixed yield ~ rep + col_trend; random ~genotype;
+residual ~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Step 6. A different error variance in
+every row</td>
+<td align="left">fixed yield ~ rep; random ~genotype; residual ~ar1h(R)
+: ar1(C)</td>
+</tr>
+<tr class="odd">
+<td align="left"><em>spatial</em>: Step 7. Correlation by physical
+distance</td>
+<td align="left">fixed yield ~ rep; random ~genotype + units; residual
+~ieuc(x, y)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Step 7. Correlation by physical
+distance</td>
+<td align="left">fixed yield ~ rep; random ~genotype + units; residual
+~iexp(x, y)</td>
+</tr>
+</tbody>
+</table>
+<div class="readit">
+<p>40 ASReml-R models across 13 manuals, each next to the pnuraMM model
+that fits the same thing and a table comparing the numbers. Where
+ASReml-R output has not yet been produced on a computer with ASReml-R,
+the table shows pnuraMM’s numbers and says so.</p>
+</div>
+</div>
+<div id="part-6.-beyond-asreml-r" class="section level1">
+<h1>Part 6. Beyond ASReml-R</h1>
+<p>What pnuraMM does in one call that ASReml-R does not offer as a
+function, each shown in its manual:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">pnuraMM</th>
+<th align="left">What it does</th>
+<th align="left">Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>pn_choose_spatial()</code>,
+<code>pn_choose_rank()</code>, <code>pn_choose_met()</code></td>
+<td align="left">fit the candidate models and choose by BIC, with a
+reason</td>
+<td align="left">Spatial; G x E</td>
+</tr>
+<tr class="even">
+<td align="left"><code>field(pattern = &quot;smooth&quot;)</code></td>
+<td align="left">two-dimensional P-spline surface in one word</td>
+<td align="left">Spatial</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_fa()</code></td>
+<td align="left">rotated loadings, groups, latent regression, overall
+performance and stability</td>
+<td align="left">G x E</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_risk()</code></td>
+<td align="left">chance of beating a check in a new environment,
+worst-case outcome</td>
+<td align="left">G x E; Agronomy</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_gwas()</code></td>
+<td align="left">mixed-model scans: single, stepwise, FarmCPU, BLINK,
+windows, by environment</td>
+<td align="left">Association mapping</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_blocks()</code>, <code>pn_haplo()</code>,
+<code>pn_founders()</code>, <code>pn_haplo_gxe()</code>,
+<code>pn_local_gebv()</code>, <code>pn_stack()</code></td>
+<td align="left">haplotype and founder alleles, haplotype by
+environment, local GEBVs, parent stacking</td>
+<td align="left">Haplotypes</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_geno_qc()</code>, <code>pn_impute()</code>,
+<code>pn_read_geno()</code></td>
+<td align="left">genotype files, quality control, imputation</td>
+<td align="left">Genomic prediction</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_gs()</code>, <code>pn_cv()</code>,
+<code>pn_gs_compare()</code></td>
+<td align="left">genomic prediction, cross-validation, method
+comparison</td>
+<td align="left">Genomic prediction</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_hybrid()</code>,
+<code>pn_crosses()</code></td>
+<td align="left">GCA/SCA from parental markers, every cross
+predicted</td>
+<td align="left">Genomic prediction</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_omics_*()</code>,
+<code>pn_mediation()</code></td>
+<td align="left">omics kernels, pathways, feature scans, mediation</td>
+<td align="left">Omics</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_index()</code>, <code>pn_network()</code></td>
+<td align="left">selection indices (prices or desired gains), trait
+networks</td>
+<td align="left">Several traits</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_nonlinear()</code>, <code>pn_optimum()</code>,
+<code>pn_profit()</code></td>
+<td align="left">non-linear mixed models, economic optimum, partial
+budgets</td>
+<td align="left">Agronomy</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_onfarm()</code>, <code>pn_soilmap()</code>,
+<code>pn_meta()</code>, <code>pn_disease()</code></td>
+<td align="left">on-farm trials, soil maps, meta-analysis, disease
+progress</td>
+<td align="left">Agronomy</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_censored()</code>,
+<code>pn_survival()</code></td>
+<td align="left">detection limits, time to event with random
+effects</td>
+<td align="left">Non-normal</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pn_curve_traits()</code>,
+<code>pn_perennial()</code>, <code>pn_spatiotemporal()</code></td>
+<td align="left">traits from curves, perennial crops, fields over
+time</td>
+<td align="left">Longitudinal</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_intervals()</code>, <code>pn_lrt()</code>,
+<code>pn_simulate()</code></td>
+<td align="left">profile and bootstrap intervals, boundary-aware tests,
+simulation</td>
+<td align="left">Results</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>engine = &quot;iterative&quot;</code></td>
+<td align="left">Monte Carlo REML for models with hundreds of thousands
+of effects</td>
+<td align="left">Big data</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pn_save()</code>, <code>pn_report()</code></td>
+<td align="left">journal-ready ggplot2 figures, one-call reports</td>
+<td align="left">Results</td>
+</tr>
+</tbody>
+</table>
+<p>Where the two packages fit the same model, the manuals show that they
+agree; where pnuraMM is faster or fits a model ASReml-R refused, the
+manual <em>Benchmarks and validation</em> gives the measurements.</p>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 02 December
+2026. 14 checks passed.</strong></p>
+<ul>
+<li>ASReml-R: at(): same REML log-likelihood</li>
+<li>ASReml-R: predict(): the same genotype means</li>
+<li>ASReml-R: factor analytic rank 1: pnuraMM’s log-likelihood is at
+least ASReml-R’s</li>
+<li>ASReml-R: the F test of the last fixed term agrees with ASReml-R’s
+wald()</li>
+<li>ASReml-R: the genotype means across trials agree with ASReml-R’s
+predict()</li>
+<li>ASReml-R: corh: same REML log-likelihood (within 0.5)</li>
+<li>ASReml-R: slopes in each trial agree with ASReml-R’s
+at(environment):flowering</li>
+<li>a variance at its bound is marked in at_boundary</li>
+<li>pnuraMM’s pedigree relationships equal the tabular method’s</li>
+<li>ASReml-R: pedigree model: same REML log-likelihood</li>
+<li>ASReml-R: antedependence: same REML log-likelihood</li>
+<li>ASReml-R: AR2 errors: same REML log-likelihood</li>
+<li>ASReml-R: correlation falling with real time: same REML
+log-likelihood</li>
+<li>ASReml-R: gamma PQL: line variance agrees within 2%</li>
+</ul>
+</div>
+<p><strong>Data:</strong> Hussain W, et al. (2022) Plant Methods 18, <a href="https://doi.org/10.1186/s13007-022-00845-7">doi:10.1186/s13007-022-00845-7</a>.
+ASReml-R is a product of VSN International; the ASReml-R code in this
+manual was written for it and run with a licensed copy.</p>
+</div>
+
+<p><a href="../pdf/pnuraMM_versus-asreml.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

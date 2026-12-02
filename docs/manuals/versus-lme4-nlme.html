@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>pnuraMM, lme4 and nlme, side by side - pnuraMM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+:root {
+--purple: #6A3FA0; --teal: #0F9D8E; --navy: #1E3A8A; --amber: #B7791F; --green: #15803D;
+--ink: #141A2A; --muted: #5F6B82; --line: #E3E7EF; --soft: #F6F7FB; --bg: #FFFFFF; --card: #FFFFFF;
+--code: #F6F7FB; --shadow: 0 1px 2px rgba(20,26,42,.06), 0 4px 14px rgba(20,26,42,.05);
+--grad: linear-gradient(120deg, var(--purple), var(--teal));
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+}
+:root[data-theme="dark"] {
+--ink: #E8EBF2; --muted: #A3ADC2; --line: #2A3142; --soft: #161B27; --bg: #0E121B; --card: #141925;
+--code: #161B27; --purple: #A58BE0; --teal: #3CC4B4; --navy: #8FA8F0; --amber: #E0B15A; --green: #4ADE80;
+--shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--teal); text-underline-offset: 2px; } a:hover { color: var(--purple); }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+.pn-top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.pn-top .in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pn-brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn-brand b:first-child { color: var(--purple); } .pn-brand b:last-child { color: var(--teal); }
+.pn-top nav { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.pn-top nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; }
+.pn-top nav a:hover, .pn-top nav a.on { color: var(--ink); background: var(--soft); }
+
+.pn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-hero { padding: 48px 0 28px; }
+.pn-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; }
+.pn-hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.pn-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pn-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.pn-btn.main { background: var(--grad); color: #fff; border-color: transparent; }
+.pn-btn:hover { box-shadow: var(--shadow); color: inherit; } .pn-btn.main:hover { color: #fff; }
+h2.pn-sec { font-size: 24px; margin: 44px 0 6px; letter-spacing: -.01em; }
+p.pn-sub { color: var(--muted); margin: 0 0 18px; }
+
+.pn-search { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.pn-qmap { columns: 320px 3; column-gap: 14px; margin-top: 16px; }
+.pn-qmap > .pn-part { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px; }
+.pn-part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-part h3 { margin: 0 0 2px; font-size: 16px; } .pn-part p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.pn-part ul { list-style: none; margin: 0; padding: 0; }
+.pn-part li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.pn-part li a { text-decoration: none; color: var(--ink); } .pn-part li a:hover { color: var(--teal); }
+.pn-part li .to { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.pn-tag.planned { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.pn-tag.draft { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.pn-tag.ready { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+
+.pn-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.pn-path { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+.pn-path h3 { margin: 0; font-size: 16px; } .pn-path p { margin: 2px 0 10px; color: var(--muted); font-size: 14px; }
+.pn-path ol { margin: 0; padding-left: 20px; font-size: 14px; } .pn-path li { margin: 3px 0; }
+
+.pn-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.pn-step { border-radius: 14px; padding: 16px; background: var(--soft); border: 1px solid var(--line); }
+.pn-step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 14px; }
+.pn-step h3 { margin: 8px 0 4px; font-size: 16px; } .pn-step p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.pn-step pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+.pn-manual { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+.pn-manual h1.title { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 34px 0 6px;
+background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pn-manual h3.subtitle { color: var(--muted); font-weight: 500; font-size: 18px; margin: 0 0 18px; }
+.pn-manual h4.date, .pn-manual h4.author { color: var(--muted); font-weight: 500; font-size: 14px; margin: 0; }
+.pn-manual h2 { font-size: 24px; margin: 2.2em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid var(--line); color: var(--purple); }
+.pn-manual h3 { font-size: 19px; color: var(--teal); margin: 1.6em 0 .4em; }
+.pn-manual h4 { font-size: 16px; color: var(--navy); }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none !important; padding: 0 !important; }
+p code, li code, td code { background: var(--soft); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; font-size: 88%; }
+pre.r + pre, pre:not(.r) { border-style: dashed; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 14.5px; display: block; overflow-x: auto; }
+th { text-align: left; background: var(--soft); } th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 18px 0; font-size: 14.5px; }
+#TOC ul { margin: 0; padding-left: 18px; } #TOC > ul { padding-left: 2px; list-style: none; }
+.figure, figure { margin: 1.2em 0; text-align: center; } .caption, figcaption { color: var(--muted); font-size: 14px; }
+
+.questions, .onecall, .readit, .tip, .caution, .checked, .ladder, .recommend, .theory, .practice {
+border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--bg)); border-radius: 0 10px 10px 0;
+padding: 10px 16px; margin: 1.2em 0; }
+.questions::before, .onecall::before, .readit::before, .tip::before, .caution::before, .ladder::before,
+.recommend::before, .theory::before, .practice::before {
+display: block; font-weight: 800; font-size: 13px; letter-spacing: .02em; color: var(--c); margin-bottom: 2px; }
+.questions[title]::before, .onecall[title]::before, .readit[title]::before, .tip[title]::before,
+.caution[title]::before, .ladder[title]::before, .recommend[title]::before, .theory[title]::before,
+.practice[title]::before { content: attr(title); }
+.recommend { --c: var(--green); } .recommend::before { content: "What to use"; }
+.theory { --c: var(--navy); } .theory::before { content: "The model in symbols"; }
+.practice { --c: var(--purple); } .practice::before { content: "Try it"; }
+.questions { --c: var(--purple); } .questions::before { content: "This manual answers"; }
+.onecall { --c: var(--teal); } .onecall::before { content: "In one call"; }
+.readit { --c: var(--navy); } .readit::before { content: "How to read this"; }
+.tip { --c: var(--teal); } .tip::before { content: "Tip"; }
+.caution { --c: var(--amber); } .caution::before { content: "Take care"; }
+.ladder { --c: var(--purple); } .ladder::before { content: "The model ladder"; }
+.checked { --c: var(--green); font-size: 14px; } .checked ul { margin: 4px 0 0; padding-left: 20px; }
+.checked li::marker { content: "\2713 "; color: var(--green); }
+.questions ul, .questions ol { margin: 4px 0; }
+.onecall pre, .readit pre { background: var(--bg); }
+
+.pn-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 16px 40px; color: var(--muted); font-size: 13.5px; }
+.pn-foot .in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 640px) { body { font-size: 15px; } .pn-hero { padding-top: 30px; } }
+
+.pn-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; margin-bottom: 40px; }
+@media (max-width: 860px) { .pn-builder { grid-template-columns: minmax(0, 1fr); } .pn-out { position: static; } }
+.pn-form fieldset.pn-part { margin: 0 0 14px; min-width: 0; }
+.pn-form legend { font-weight: 700; padding: 0 6px; }
+.pn-f { display: block; margin: 8px 0; font-size: 14px; }
+.pn-f > span { display: block; color: var(--muted); margin-bottom: 3px; }
+.pn-f select, .pn-f input:not([type]) { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 9px;
+border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pn-f small { display: block; color: var(--muted); }
+.pn-chk { display: flex; gap: 8px; align-items: center; } .pn-chk > span { display: inline; margin: 0; color: var(--ink); }
+.pn-out { position: sticky; top: 72px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.pn-outhead { display: flex; justify-content: space-between; align-items: center; }
+.pn-out pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; }
+
+.asrtag { display: inline-block; margin: 14px 0 -6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.asrtag p { margin: 0; }
+pre.asreml { border-left: 3px solid var(--amber); }
+.asrnote { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+.asrnote p { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<header class="pn-top"><div class="in"><a class="pn-brand" href="../index.html"><b>pnura</b><b>MM</b></a><nav><a href="../index.html#questions">Questions</a><a href="../index.html#paths">Learning paths</a><a href="../manuals/getting-started.html">Install and key</a><a href="../data.html">Data</a><a href="../index.html#evidence">Evidence</a><a href="../builder.html">Model builder</a><a href="https://github.com/whussain2/pnuraMM/releases">Download</a></nav></div></header>
+<main class="pn-manual">
+
+
+<h1 class="title toc-ignore">pnuraMM, lme4 and nlme, side by side</h1>
+<h3 class="subtitle">The same analyses with each package: the code, the
+estimates and the log-likelihood</h3>
+<h4 class="date">pnuraMM 0.9.88</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#part-1.-a-trial-with-incomplete-blocks" id="toc-part-1.-a-trial-with-incomplete-blocks">Part 1. A trial with
+incomplete blocks</a></li>
+<li><a href="#part-2.-repeated-measures-with-correlated-errors" id="toc-part-2.-repeated-measures-with-correlated-errors">Part 2.
+Repeated measures with correlated errors</a></li>
+<li><a href="#part-3.-fixed-effects-and-their-tests" id="toc-part-3.-fixed-effects-and-their-tests">Part 3. Fixed effects and
+their tests</a></li>
+<li><a href="#part-4.-random-slopes-a-line-for-every-group" id="toc-part-4.-random-slopes-a-line-for-every-group">Part 4. Random
+slopes: a line for every group</a></li>
+<li><a href="#part-5.-a-variance-for-every-group-nlmes-varident" id="toc-part-5.-a-variance-for-every-group-nlmes-varident">Part 5. A
+variance for every group: nlme’s varIdent</a></li>
+<li><a href="#part-6.-yes-or-no-glmer-and-the-laplace-approximation" id="toc-part-6.-yes-or-no-glmer-and-the-laplace-approximation">Part 6.
+Yes or no: glmer and the Laplace approximation</a></li>
+<li><a href="#part-7.-counts-poisson-and-negative-binomial" id="toc-part-7.-counts-poisson-and-negative-binomial">Part 7. Counts:
+Poisson and negative binomial</a></li>
+<li><a href="#part-8.-a-spatial-field-nlmes-corexp" id="toc-part-8.-a-spatial-field-nlmes-corexp">Part 8. A spatial field:
+nlme’s corExp</a></li>
+<li><a href="#part-9.-compound-symmetry-nlmes-corcompsymm" id="toc-part-9.-compound-symmetry-nlmes-corcompsymm">Part 9. Compound
+symmetry: nlme’s corCompSymm</a></li>
+<li><a href="#part-10.-genotype-by-environment-crossed-random-effects" id="toc-part-10.-genotype-by-environment-crossed-random-effects">Part
+10. Genotype by environment: crossed random effects</a></li>
+<li><a href="#part-11.-counts-out-of-a-total-glmer-with-cbind" id="toc-part-11.-counts-out-of-a-total-glmer-with-cbind">Part 11. Counts
+out of a total: glmer with cbind()</a></li>
+<li><a href="#part-12.-confidence-intervals-for-variances" id="toc-part-12.-confidence-intervals-for-variances">Part 12. Confidence
+intervals for variances</a></li>
+<li><a href="#part-13.-testing-a-variance-against-zero" id="toc-part-13.-testing-a-variance-against-zero">Part 13. Testing a
+variance against zero</a></li>
+<li><a href="#part-14.-non-linear-growth-curves-nlme-and-pn_nonlinear" id="toc-part-14.-non-linear-growth-curves-nlme-and-pn_nonlinear">Part
+14. Non-linear growth curves: nlme() and pn_nonlinear()</a></li>
+<li><a href="#part-15.-a-variance-that-changes-with-a-covariate-varexp" id="toc-part-15.-a-variance-that-changes-with-a-covariate-varexp">Part
+15. A variance that changes with a covariate: varExp()</a></li>
+<li><a href="#part-16.-unstructured-repeated-measures-corsymm-with-varident" id="toc-part-16.-unstructured-repeated-measures-corsymm-with-varident">Part
+16. Unstructured repeated measures: corSymm() with varIdent()</a></li>
+<li><a href="#part-17.-a-genetic-variance-in-each-environment-pddiag" id="toc-part-17.-a-genetic-variance-in-each-environment-pddiag">Part 17.
+A genetic variance in each environment: pdDiag()</a></li>
+<li><a href="#part-18.-how-precise-is-each-prediction-condvar-and-pev" id="toc-part-18.-how-precise-is-each-prediction-condvar-and-pev">Part
+18. How precise is each prediction? condVar and PEV</a></li>
+<li><a href="#part-19.-uneven-times-corcar1" id="toc-part-19.-uneven-times-corcar1">Part 19. Uneven times:
+corCAR1()</a></li>
+<li><a href="#part-20.-a-plant-effect-and-correlated-errors-together-lme-with-corar1" id="toc-part-20.-a-plant-effect-and-correlated-errors-together-lme-with-corar1">Part
+20. A plant effect and correlated errors together: lme() with
+corAR1()</a></li>
+<li><a href="#part-21.-a-nugget-beside-the-field-corexpnugget-true" id="toc-part-21.-a-nugget-beside-the-field-corexpnugget-true">Part 21. A
+nugget beside the field: corExp(nugget = TRUE)</a></li>
+<li><a href="#part-22.-beyond-laplace-adaptive-quadrature" id="toc-part-22.-beyond-laplace-adaptive-quadrature">Part 22. Beyond
+Laplace: adaptive quadrature</a></li>
+<li><a href="#part-23.-time" id="toc-part-23.-time">Part 23.
+Time</a></li>
+<li><a href="#part-24.-writing-what-you-know-in-pnuramm" id="toc-part-24.-writing-what-you-know-in-pnuramm">Part 24. Writing what
+you know in pnuraMM</a></li>
+<li><a href="#part-25.-exercises" id="toc-part-25.-exercises">Part 25.
+Exercises</a>
+<ul>
+<li><a href="#solutions" id="toc-solutions">Solutions</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div class="questions">
+<ul>
+<li>Do pnuraMM, lme4 and nlme give the same answers on the same
+model?</li>
+<li>How do I write a model I know from lme4 or nlme in pnuraMM?</li>
+<li>Do confidence intervals and tests of variances agree, and where do
+they differ?</li>
+</ul>
+</div>
+<p>lme4 and nlme are widely used open-source R packages for mixed
+models. On models that all of them can fit, a careful user should get
+the same REML estimates from each: this manual fits the same models with
+each package on the same data and puts the numbers side by side. The
+comparisons are re-run, and checked, every time this manual is built
+(versions in the box at the end).</p>
+<div id="part-1.-a-trial-with-incomplete-blocks" class="section level1">
+<h1>Part 1. A trial with incomplete blocks</h1>
+<p>Genotypes and incomplete blocks random, replicates fixed, one trial
+of the IRRI drought data.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(pnuraMM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>), environment <span class="sc">==</span> <span class="st">&quot;Env1&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>e1<span class="sc">$</span>rep_block <span class="ot">&lt;-</span> <span class="fu">paste</span>(e1<span class="sc">$</span>rep, e1<span class="sc">$</span>block)               <span class="co"># blocks are numbered within replicates</span></span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>           <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(rep_block)))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>l <span class="ot">&lt;-</span> <span class="fu">lmer</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(rep) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> rep_block), <span class="at">data =</span> e1, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>vp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>vl <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l))</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genotype variance&quot;</span>, <span class="st">&quot;block variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vp<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(vl<span class="sc">$</span>vcov[<span class="fu">match</span>(<span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep_block&quot;</span>, <span class="st">&quot;Residual&quot;</span>), vl<span class="sc">$</span>grp)], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l))))</span></code></pre></div>
+<pre><code>#&gt;             parameter pnuraMM   lme4
+#&gt; 1   genotype variance  431861 431863
+#&gt; 2      block variance   28499  28500
+#&gt; 3      error variance  193255 193254
+#&gt; 4 REML log-likelihood   -3120  -3120</code></pre>
+<p>The variances agree to within 0.00031% and the REML log-likelihoods
+to within 0.01.</p>
+<div class="readit" title="Reading across">
+<p><code>(1 | genotype)</code> in lme4 is
+<code>genotype = effect(genotype)</code> in pnuraMM: a random effect
+with one variance. Fixed terms go in <code>fixed = list(...)</code>; a
+factor is a factor in both. pnuraMM names every random term, and the
+name is how you ask for its results
+(<code>pn_get(p, &quot;blup&quot;, term = &quot;genotype&quot;)</code>).</p>
+</div>
+</div>
+<div id="part-2.-repeated-measures-with-correlated-errors" class="section level1">
+<h1>Part 2. Repeated measures with correlated errors</h1>
+<p>Plants measured five times; errors of the same plant correlated by an
+autoregressive pattern (AR1), as in nlme’s <code>corAR1</code>.</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>grass <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;grass&quot;</span>); grass<span class="sc">$</span>week_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(grass<span class="sc">$</span>week)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> grass, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)),</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> <span class="fu">gls</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">correlation =</span> <span class="fu">corAR1</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> plant), <span class="at">data =</span> grass, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>phi <span class="ot">&lt;-</span> <span class="fu">coef</span>(n2<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>vp2 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p2, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;correlation between successive times&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vp2<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p2, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n2<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, phi, <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n2))))</span></code></pre></div>
+<pre><code>#&gt;                              parameter   pnuraMM      nlme
+#&gt; 1                       error variance   23.3079   23.3076
+#&gt; 2 correlation between successive times    0.5805    0.5805
+#&gt; 3                  REML log-likelihood -179.4653 -179.4653</code></pre>
+<div class="readit" title="Reading across">
+<p>nlme’s <code>correlation = corAR1(form = ~ 1 | plant)</code> is
+pnuraMM’s
+<code>error = units(across = week, on = plant, pattern = &quot;ar1&quot;)</code>:
+the errors of one plant are related across the weeks. nlme reports the
+correlation on its own scale inside <code>modelStruct</code>; pnuraMM
+reports it as a correlation directly.</p>
+</div>
+</div>
+<div id="part-3.-fixed-effects-and-their-tests" class="section level1">
+<h1>Part 3. Fixed effects and their tests</h1>
+<p>Here the two packages differ on purpose, and it is worth knowing
+why.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">pn_get</span>(p2, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;         term df den_df  f_value   p_value
+#&gt; 1        Tmt  1  14.46  15.0856 1.563e-03
+#&gt; 2     week_f  4  46.58 169.6971 3.856e-27
+#&gt; 3 Tmt:week_f  4  46.58   0.7183 5.837e-01</code></pre>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">anova</span>(n2)</span></code></pre></div>
+<pre><code>#&gt; Denom. DF: 60 
+#&gt;             numDF F-value p-value
+#&gt; (Intercept)     1  2497.2  &lt;.0001
+#&gt; Tmt             1    14.3  0.0004
+#&gt; week_f          4   170.6  &lt;.0001
+#&gt; Tmt:week_f      4     0.7  0.5801</code></pre>
+<div class="readit" title="Why the F tests differ">
+<p>nlme’s <code>anova()</code> tests every term with the residual
+degrees of freedom (60 here) and the model’s estimated variances taken
+as known. pnuraMM uses the <strong>Kenward-Roger</strong> method: the
+denominator degrees of freedom reflect how much information the
+correlated errors really carry about each term (about 14 for the
+treatment, measured on only 14 plants), and the F statistic is adjusted
+for the uncertainty in the variances. With few units and correlated
+errors this keeps tests at their stated size; with large data the two
+agree. Both packages reach the same conclusions here.</p>
+</div>
+</div>
+<div id="part-4.-random-slopes-a-line-for-every-group" class="section level1">
+<h1>Part 4. Random slopes: a line for every group</h1>
+<p>Plot height measured on five days; every line has its own intercept
+and slope, correlated. In lme4 <code>(day | line)</code>; in pnuraMM a
+random regression on time (pattern <code>&quot;curve&quot;</code>, degree 1),
+which uses Legendre polynomials of day instead of day itself: the same
+lines, so the same likelihood.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;growth&quot;</span>); gr<span class="sc">$</span>line <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>line); gr<span class="sc">$</span>t <span class="ot">&lt;-</span> (gr<span class="sc">$</span>day <span class="sc">-</span> <span class="dv">60</span>) <span class="sc">/</span> <span class="dv">40</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>gr<span class="sc">$</span>day_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr<span class="sc">$</span>day)</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(day_f),</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">across =</span> day, <span class="at">pattern =</span> <span class="st">&quot;curve&quot;</span>, <span class="at">degree =</span> <span class="dv">1</span>), <span class="at">plot =</span> <span class="fu">effect</span>(plot)))</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>l4 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(height <span class="sc">~</span> day_f <span class="sc">+</span> (t <span class="sc">|</span> line) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> plot), <span class="at">data =</span> gr, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;REML log-likelihood&quot;</span>, <span class="st">&quot;error variance&quot;</span>),</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(p4, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_par</span>(p4, <span class="st">&quot;error&quot;</span>)),</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l4)), <span class="fu">sigma</span>(l4)<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div>
+<pre><code>#&gt;              quantity   pnuraMM      lme4
+#&gt; 1 REML log-likelihood -1402.984 -1402.984
+#&gt; 2      error variance     2.963     2.963</code></pre>
+<div class="readit" title="Reading across">
+<p><code>(t | line)</code> is a correlated intercept and slope per line.
+pnuraMM’s
+<code>effect(line, across = day, pattern = &quot;curve&quot;, degree = 1)</code>
+is the same model written over the days; its variances are those of
+Legendre coefficients (a rescaling of time), and
+<code>pn_get(m, &quot;covariance&quot;)</code> gives the genetic covariance
+between any two days directly.</p>
+</div>
+</div>
+<div id="part-5.-a-variance-for-every-group-nlmes-varident" class="section level1">
+<h1>Part 5. A variance for every group: nlme’s varIdent</h1>
+<p>The error variance differs between the environments of a series of
+trials. In nlme
+<code>weights = varIdent(form = ~ 1 | environment)</code>; in pnuraMM
+<code>error = units(by = environment)</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>dr <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;drought&quot;</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>d3 <span class="ot">&lt;-</span> <span class="fu">subset</span>(dr, environment <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Env1&quot;</span>, <span class="st">&quot;Env3&quot;</span>, <span class="st">&quot;Env6&quot;</span>) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(yield))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>d3<span class="sc">$</span>environment <span class="ot">&lt;-</span> <span class="fu">factor</span>(d3<span class="sc">$</span>environment); d3<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(d3<span class="sc">$</span>genotype); d3<span class="sc">$</span>env_rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">paste</span>(d3<span class="sc">$</span>environment, d3<span class="sc">$</span>rep))</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d3, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)),</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>n5 <span class="ot">&lt;-</span> <span class="fu">lme</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> genotype, <span class="at">weights =</span> <span class="fu">varIdent</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> environment), <span class="at">data =</span> d3, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;REML log-likelihood&quot;</span>, <span class="st">&quot;genotype variance&quot;</span>),</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(p5, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_par</span>(p5, <span class="st">&quot;genotype&quot;</span>)),</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n5)), <span class="fu">as.numeric</span>(<span class="fu">VarCorr</span>(n5)[<span class="dv">1</span>, <span class="dv">1</span>])))</span></code></pre></div>
+<pre><code>#&gt;              quantity pnuraMM   nlme
+#&gt; 1 REML log-likelihood   -9692  -9692
+#&gt; 2   genotype variance  139055 139082</code></pre>
+</div>
+<div id="part-6.-yes-or-no-glmer-and-the-laplace-approximation" class="section level1">
+<h1>Part 6. Yes or no: glmer and the Laplace approximation</h1>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>el <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;elite&quot;</span>); el <span class="ot">&lt;-</span> <span class="fu">subset</span>(el, season_type <span class="sc">==</span> <span class="st">&quot;wet&quot;</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>el<span class="sc">$</span>lodged <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(el<span class="sc">$</span>lodging <span class="sc">&gt;</span> <span class="dv">0</span>); el<span class="sc">$</span>season <span class="ot">&lt;-</span> <span class="fu">factor</span>(el<span class="sc">$</span>season); el<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(el<span class="sc">$</span>rep); el<span class="sc">$</span>line <span class="ot">&lt;-</span> <span class="fu">factor</span>(el<span class="sc">$</span>line)</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>p6 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> el, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line), <span class="at">line_season =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(line, season))))</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>l6 <span class="ot">&lt;-</span> <span class="fu">glmer</span>(lodged <span class="sc">~</span> season <span class="sc">+</span> season<span class="sc">:</span>rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line<span class="sc">:</span>season), <span class="at">family =</span> binomial, <span class="at">data =</span> el,</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>            <span class="at">control =</span> <span class="fu">glmerControl</span>(<span class="at">optimizer =</span> <span class="st">&quot;bobyqa&quot;</span>))</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>vg <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l6))</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;line variance&quot;</span>, <span class="st">&quot;line by season variance&quot;</span>, <span class="st">&quot;log-likelihood&quot;</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p6, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_par</span>(p6, <span class="st">&quot;line_season&quot;</span>), <span class="fu">pn_get</span>(p6, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(vg<span class="sc">$</span>vcov[vg<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">&quot;line&quot;</span>], vg<span class="sc">$</span>vcov[vg<span class="sc">$</span>grp <span class="sc">==</span> <span class="st">&quot;line:season&quot;</span>], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l6))))</span></code></pre></div>
+<pre><code>#&gt;                  quantity   pnuraMM      lme4
+#&gt; 1           line variance     4.115     4.115
+#&gt; 2 line by season variance     5.500     5.500
+#&gt; 3          log-likelihood -1137.114 -1137.114</code></pre>
+<div class="readit" title="Reading across">
+<p><code>glmer()</code> and pnuraMM’s
+<code>approximation = &quot;laplace&quot;</code> maximise the same Laplace
+approximation of the likelihood, so they agree. pnuraMM’s default for
+non-normal traits is penalised quasi-likelihood (faster, the method of
+ASReml-R), which can underestimate variances in data like these (manual
+<em>Non-normal traits</em>).</p>
+</div>
+</div>
+<div id="part-7.-counts-poisson-and-negative-binomial" class="section level1">
+<h1>Part 7. Counts: Poisson and negative binomial</h1>
+<p>The diseased plants per plot of the multi-site example, a count;
+lines random, sites and replicates fixed. With
+<code>approximation = &quot;laplace&quot;</code> pnuraMM maximises the same
+approximate likelihood as <code>glmer()</code> and
+<code>glmer.nb()</code>:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>); <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;site&quot;</span>, <span class="st">&quot;rep&quot;</span>, <span class="st">&quot;line&quot;</span>)) met[[v]] <span class="ot">&lt;-</span> <span class="fu">factor</span>(met[[v]])</span></code></pre></div>
+<div class="onecall" title="The calls">
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>p7 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;count&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>            <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>l7 <span class="ot">&lt;-</span> <span class="fu">glmer</span>(diseased <span class="sc">~</span> site <span class="sc">+</span> site<span class="sc">:</span>rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line), <span class="at">family =</span> poisson, <span class="at">data =</span> met)</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>p7b <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;negative_binomial&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>             <span class="at">fixed =</span> <span class="fu">list</span>(site, <span class="fu">cross</span>(site, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>l7b <span class="ot">&lt;-</span> <span class="fu">glmer.nb</span>(diseased <span class="sc">~</span> site <span class="sc">+</span> site<span class="sc">:</span>rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line), <span class="at">data =</span> met)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;Poisson: line variance&quot;</span>, <span class="st">&quot;Poisson: log-likelihood&quot;</span>, <span class="st">&quot;negative binomial: line variance&quot;</span>,</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>                        <span class="st">&quot;negative binomial: aggregation k&quot;</span>, <span class="st">&quot;negative binomial: log-likelihood&quot;</span>),</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p7, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_get</span>(p7, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_par</span>(p7b, <span class="st">&quot;line&quot;</span>),</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>                       <span class="fu">pn_par</span>(p7b, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;aggregation&quot;</span>), <span class="fu">pn_get</span>(p7b, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(<span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l7))<span class="sc">$</span>vcov, <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l7)), <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l7b))<span class="sc">$</span>vcov,</span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>                    <span class="fu">getME</span>(l7b, <span class="st">&quot;glmer.nb.theta&quot;</span>), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l7b))))</span></code></pre></div>
+<pre><code>#&gt;                            quantity    pnuraMM       lme4
+#&gt; 1            Poisson: line variance     0.1907     0.1907
+#&gt; 2           Poisson: log-likelihood -1161.4419 -1161.4419
+#&gt; 3  negative binomial: line variance     0.1872     0.1872
+#&gt; 4  negative binomial: aggregation k    39.7169    39.7171
+#&gt; 5 negative binomial: log-likelihood -1159.3462 -1159.3462</code></pre>
+<div class="readit" title="Reading across">
+<p>lme4’s <code>theta</code> is pnuraMM’s aggregation <code>k</code>:
+the variance of a count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><msup><mi>μ</mi><mn>2</mn></msup><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\mu + \mu^2/k</annotation></semantics></math>.
+A large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+(here about 40) means the counts are barely more spread than Poisson,
+and the two models’ log-likelihoods differ by about 2: one parameter for
+little gain (manual <em>Non-normal traits</em>, Part 9).</p>
+</div>
+</div>
+<div id="part-8.-a-spatial-field-nlmes-corexp" class="section level1">
+<h1>Part 8. A spatial field: nlme’s corExp</h1>
+<p>An exponential correlation between plots that falls with their
+distance on the field (rows and columns as coordinates), genotypes
+fixed. nlme fits it with <code>gls()</code> and <code>corExp()</code>;
+pnuraMM with <code>field(pattern = &quot;matern&quot;)</code> at smoothness 0.5
+(the Matern family at 0.5 is the exponential):</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>e1x <span class="ot">&lt;-</span> <span class="fu">subset</span>(e1, <span class="sc">!</span><span class="fu">is.na</span>(yield)); e1x<span class="sc">$</span>genotype <span class="ot">&lt;-</span> <span class="fu">factor</span>(e1x<span class="sc">$</span>genotype); e1x<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(e1x<span class="sc">$</span>rep)</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>p8 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1x, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype),</span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col, <span class="at">pattern =</span> <span class="st">&quot;matern&quot;</span>, <span class="at">smoothness =</span> <span class="fl">0.5</span>))</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>n8 <span class="ot">&lt;-</span> <span class="fu">gls</span>(yield <span class="sc">~</span> rep <span class="sc">+</span> genotype, <span class="at">correlation =</span> <span class="fu">corExp</span>(<span class="at">form =</span> <span class="sc">~</span> row <span class="sc">+</span> col), <span class="at">data =</span> e1x, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;range&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p8, <span class="st">&quot;error&quot;</span>), <span class="fu">pn_par</span>(p8, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;range&quot;</span>), <span class="fu">pn_get</span>(p8, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n8<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">coef</span>(n8<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n8))))</span></code></pre></div>
+<pre><code>#&gt;              quantity     pnuraMM        nlme
+#&gt; 1      error variance 222691.8376 222691.0937
+#&gt; 2               range      0.5455      0.5455
+#&gt; 3 REML log-likelihood  -1552.4459  -1552.4459</code></pre>
+<div class="readit" title="Reading across">
+<p>The same model, the same estimates: the correlation between two plots
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi><mi>/</mi><mtext mathvariant="normal">range</mtext></mrow></msup><annotation encoding="application/x-tex">e^{-d/\text{range}}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+their Euclidean distance in rows and columns. nlme adds a nugget with
+<code>corExp(nugget = TRUE)</code> (Part 21); pnuraMM adds random
+genotypes beside the field
+(<code>random = list(genotype = effect(genotype))</code>), anisotropy,
+the AR1 x AR1 and P-spline fields, and a choice among them (manual
+<em>Spatial variability in the field</em>).</p>
+</div>
+</div>
+<div id="part-9.-compound-symmetry-nlmes-corcompsymm" class="section level1">
+<h1>Part 9. Compound symmetry: nlme’s corCompSymm</h1>
+<p>Repeated measures where every pair of times is equally correlated (a
+plant effect), on the grass example:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>gs_ <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;grass&quot;</span>); gs_<span class="sc">$</span>Tmt <span class="ot">&lt;-</span> <span class="fu">factor</span>(gs_<span class="sc">$</span>Tmt); gs_<span class="sc">$</span>plant <span class="ot">&lt;-</span> <span class="fu">factor</span>(gs_<span class="sc">$</span>plant); gs_<span class="sc">$</span>weekf <span class="ot">&lt;-</span> <span class="fu">factor</span>(gs_<span class="sc">$</span>week)</span></code></pre></div>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>p9 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gs_, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, weekf, <span class="fu">cross</span>(Tmt, weekf)),</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;uniform&quot;</span>))</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>n9 <span class="ot">&lt;-</span> <span class="fu">gls</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> weekf, <span class="at">correlation =</span> <span class="fu">corCompSymm</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> plant), <span class="at">data =</span> gs_, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;correlation&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p9, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;correlation&quot;</span>), <span class="fu">pn_get</span>(p9, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">coef</span>(n9<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n9))))</span></code></pre></div>
+<pre><code>#&gt;                quantity   pnuraMM      nlme
+#&gt; Rho         correlation    0.6221    0.6221
+#&gt;     REML log-likelihood -174.1387 -174.1387</code></pre>
+</div>
+<div id="part-10.-genotype-by-environment-crossed-random-effects" class="section level1">
+<h1>Part 10. Genotype by environment: crossed random effects</h1>
+<p>Three trials, genotypes random, and the genotype by trial interaction
+random: lme4 writes the interaction as
+<code>(1 | genotype:environment)</code>, pnuraMM as
+<code>effect(cross(genotype, environment))</code>.</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d3, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">gxe =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(genotype, environment))))</span>
+<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>lg <span class="ot">&lt;-</span> <span class="fu">lmer</span>(yield <span class="sc">~</span> env_rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype<span class="sc">:</span>environment), <span class="at">data =</span> d3)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>vg <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(lg))</span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;genotype variance&quot;</span>, <span class="st">&quot;G x E variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb36-3"><a href="#cb36-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(pg, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(pg, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb36-4"><a href="#cb36-4" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(vg<span class="sc">$</span>vcov[<span class="fu">match</span>(<span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;genotype:environment&quot;</span>, <span class="st">&quot;Residual&quot;</span>), vg<span class="sc">$</span>grp)], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(lg))))</span></code></pre></div>
+<pre><code>#&gt;              quantity pnuraMM   lme4
+#&gt; 1   genotype variance   46414  46414
+#&gt; 2      G x E variance  907256 907250
+#&gt; 3      error variance  168287 168288
+#&gt; 4 REML log-likelihood   -9498  -9498</code></pre>
+<div class="readit">
+<p>The same numbers. Here the interaction variance is about 20 times the
+main genetic variance: these drought trials rank the genotypes very
+differently, and one variance per environment (Part 5) or a
+factor-analytic model would describe them better. lme4 stops here; in
+pnuraMM the next step is one word,
+<code>effect(genotype, across = environment, pattern = &quot;factor&quot;, rank = 1)</code>
+(manual <em>Many environments and G x E</em>).</p>
+</div>
+</div>
+<div id="part-11.-counts-out-of-a-total-glmer-with-cbind" class="section level1">
+<h1>Part 11. Counts out of a total: glmer with cbind()</h1>
+<p>Diseased plants out of the plants in each plot. lme4 writes the
+response as <code>cbind(successes, failures)</code>; pnuraMM as the
+successes with <code>trials =</code> the total.</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a>met <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;met&quot;</span>); met<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>site); met<span class="sc">$</span>line <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>line)</span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a>pb <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> diseased, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">trials =</span> plants, <span class="at">fixed =</span> <span class="fu">list</span>(site),</span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)), <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>)</span>
+<span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a>gb <span class="ot">&lt;-</span> <span class="fu">glmer</span>(<span class="fu">cbind</span>(diseased, plants <span class="sc">-</span> diseased) <span class="sc">~</span> site <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line), <span class="at">family =</span> binomial, <span class="at">data =</span> met)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;line variance (logit scale)&quot;</span>, <span class="st">&quot;Laplace log-likelihood&quot;</span>, <span class="st">&quot;intercept&quot;</span>, <span class="st">&quot;Ludhiana minus Hyderabad&quot;</span>),</span>
+<span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(pb, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_get</span>(pb, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="fu">pn_get</span>(pb, <span class="st">&quot;blue&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]),</span>
+<span id="cb39-3"><a href="#cb39-3" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(<span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(gb))<span class="sc">$</span>vcov[<span class="dv">1</span>], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(gb)), <span class="fu">unname</span>(<span class="fu">fixef</span>(gb)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])))</span></code></pre></div>
+<pre><code>#&gt;                      quantity    pnuraMM        lme4
+#&gt; 1 line variance (logit scale)     0.3866     0.38658
+#&gt; 2      Laplace log-likelihood -1199.3465 -1199.34648
+#&gt; 3                   intercept    -0.9413    -0.94129
+#&gt; 4    Ludhiana minus Hyderabad     0.0384     0.03839</code></pre>
+<div class="readit">
+<p>The Laplace fits are the same model and agree. Without
+<code>approximation = &quot;laplace&quot;</code> pnuraMM uses penalised
+quasi-likelihood (faster, and the default for large data), whose
+estimates are close but whose “likelihood” cannot compare models. The
+variance is on the logit scale in both;
+<code>pn_means(pb, of = line)</code> turns the predictions into shares
+of diseased plants (<code>mean_response</code>).</p>
+</div>
+</div>
+<div id="part-12.-confidence-intervals-for-variances" class="section level1">
+<h1>Part 12. Confidence intervals for variances</h1>
+<p>Both packages give intervals from the profile likelihood: lme4’s
+<code>confint(method = &quot;profile&quot;)</code> for standard deviations,
+<code>pn_intervals()</code> for variances. Put on one scale, they
+differ:</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>ci_l <span class="ot">&lt;-</span> <span class="fu">suppressMessages</span>(<span class="fu">confint</span>(l, <span class="at">method =</span> <span class="st">&quot;profile&quot;</span>, <span class="at">signames =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb41-2"><a href="#cb41-2" tabindex="-1"></a>ci_p <span class="ot">&lt;-</span> <span class="fu">pn_intervals</span>(p)</span>
+<span id="cb41-3"><a href="#cb41-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">variance =</span> <span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;block&quot;</span>, <span class="st">&quot;error&quot;</span>), <span class="at">estimate =</span> ci_p<span class="sc">$</span>estimate,</span>
+<span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>           <span class="at">pnuraMM_lower =</span> ci_p<span class="sc">$</span>lower, <span class="at">pnuraMM_upper =</span> ci_p<span class="sc">$</span>upper,</span>
+<span id="cb41-5"><a href="#cb41-5" tabindex="-1"></a>           <span class="at">lme4_lower =</span> ci_l[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, <span class="at">lme4_upper =</span> ci_l[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div>
+<pre><code>#&gt;                          variance estimate pnuraMM_lower pnuraMM_upper lme4_lower
+#&gt; sd_(Intercept)|genotype  genotype   431861        336715        553811     334408
+#&gt; sd_(Intercept)|rep_block    block    28499          7045        111514       4996
+#&gt; sigma                       error   193255        158718        238598     159219
+#&gt;                          lme4_upper
+#&gt; sd_(Intercept)|genotype      550247
+#&gt; sd_(Intercept)|rep_block      76867
+#&gt; sigma                        239683</code></pre>
+<p>Which is right? At each end of a 95% profile interval, holding the
+variance there and estimating everything else must lower twice the REML
+log-likelihood by exactly 3.84
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>
+at 95%). For the block variance:</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a>ll_hat <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik</span>
+<span id="cb43-2"><a href="#cb43-2" tabindex="-1"></a>drop_at <span class="ot">&lt;-</span> <span class="cf">function</span>(v) {</span>
+<span id="cb43-3"><a href="#cb43-3" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(rep_block)),</span>
+<span id="cb43-4"><a href="#cb43-4" tabindex="-1"></a>             <span class="at">hold =</span> <span class="fu">list</span>(<span class="at">block =</span> v))</span>
+<span id="cb43-5"><a href="#cb43-5" tabindex="-1"></a>  <span class="dv">2</span> <span class="sc">*</span> (ll_hat <span class="sc">-</span> <span class="fu">pn_get</span>(h, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik)</span>
+<span id="cb43-6"><a href="#cb43-6" tabindex="-1"></a>}</span>
+<span id="cb43-7"><a href="#cb43-7" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">end =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM lower&quot;</span>, <span class="st">&quot;pnuraMM upper&quot;</span>, <span class="st">&quot;lme4 lower&quot;</span>, <span class="st">&quot;lme4 upper&quot;</span>),</span>
+<span id="cb43-8"><a href="#cb43-8" tabindex="-1"></a>           <span class="at">block_variance =</span> <span class="fu">c</span>(ci_p<span class="sc">$</span>lower[<span class="dv">2</span>], ci_p<span class="sc">$</span>upper[<span class="dv">2</span>], ci_l[<span class="dv">2</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, ci_l[<span class="dv">2</span>, <span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb43-9"><a href="#cb43-9" tabindex="-1"></a>           <span class="at">twice_the_drop =</span> <span class="fu">sapply</span>(<span class="fu">c</span>(ci_p<span class="sc">$</span>lower[<span class="dv">2</span>], ci_p<span class="sc">$</span>upper[<span class="dv">2</span>], ci_l[<span class="dv">2</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, ci_l[<span class="dv">2</span>, <span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>), drop_at))</span></code></pre></div>
+<pre><code>#&gt;             end block_variance twice_the_drop
+#&gt; 1 pnuraMM lower           7045          3.841
+#&gt; 2 pnuraMM upper         111514          3.841
+#&gt; 3    lme4 lower           4996          5.404
+#&gt; 4    lme4 upper          76867          2.129</code></pre>
+<p>The reason: lme4’s profile is centred on the
+<strong>maximum-likelihood</strong> estimates, not on the REML ones,
+even for this REML fit. Its centre is the estimate of the same model
+refitted with <code>REML = FALSE</code>:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a>pr_l <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">profile</span>(l, <span class="at">which =</span> <span class="dv">2</span>, <span class="at">signames =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb45-2"><a href="#cb45-2" tabindex="-1"></a>centre <span class="ot">&lt;-</span> pr_l[pr_l<span class="sc">$</span>.par <span class="sc">==</span> <span class="st">&quot;sd_(Intercept)|rep_block&quot;</span> <span class="sc">&amp;</span> <span class="fu">abs</span>(pr_l<span class="sc">$</span>.zeta) <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>, <span class="st">&quot;sd_(Intercept)|rep_block&quot;</span>]</span>
+<span id="cb45-3"><a href="#cb45-3" tabindex="-1"></a>l_ml <span class="ot">&lt;-</span> <span class="fu">lmer</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(rep) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> rep_block), <span class="at">data =</span> e1, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">block_sd =</span> <span class="fu">c</span>(<span class="st">&quot;centre of lme4&#39;s profile&quot;</span>, <span class="st">&quot;lme4 ML estimate (REML = FALSE)&quot;</span>, <span class="st">&quot;REML estimate (both packages)&quot;</span>),</span>
+<span id="cb45-5"><a href="#cb45-5" tabindex="-1"></a>           <span class="at">value =</span> <span class="fu">c</span>(centre, <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l_ml))<span class="sc">$</span>sdcor[<span class="dv">2</span>], <span class="fu">sqrt</span>(<span class="fu">pn_par</span>(p, <span class="st">&quot;block&quot;</span>))))</span></code></pre></div>
+<pre><code>#&gt;                          block_sd value
+#&gt; 1        centre of lme4&#39;s profile 147.2
+#&gt; 2 lme4 ML estimate (REML = FALSE) 147.2
+#&gt; 3   REML estimate (both packages) 168.8</code></pre>
+<div class="readit">
+<p>pnuraMM profiles the REML likelihood of the model you fitted: its
+interval ends are where twice the REML log-likelihood has dropped by
+3.84, as the check shows. lme4’s profile here is centred on the ML
+estimate (block standard deviation 147.2 against the REML 168.8), so its
+interval belongs to the ML fit: ML underestimates variances in small
+designs, and its interval sits lower. For variance components use the
+REML interval. <code>pn_intervals()</code> also gives intervals for any
+function of the variances (<code>h2 = V1 / (V1 + V3 / 2)</code>), which
+lme4 does not.</p>
+</div>
+</div>
+<div id="part-13.-testing-a-variance-against-zero" class="section level1">
+<h1>Part 13. Testing a variance against zero</h1>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)))</span>
+<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a>l0 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(rep) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype), <span class="at">data =</span> e1, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a>lr_p <span class="ot">&lt;-</span> <span class="fu">pn_lrt</span>(p); lr_l <span class="ot">&lt;-</span> <span class="fu">anova</span>(l0, l, <span class="at">refit =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb47-4"><a href="#cb47-4" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">program =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM, pn_lrt()&quot;</span>, <span class="st">&quot;lme4, anova(refit = FALSE)&quot;</span>),</span>
+<span id="cb47-5"><a href="#cb47-5" tabindex="-1"></a>           <span class="at">statistic =</span> <span class="fu">c</span>(lr_p<span class="sc">$</span>statistic[lr_p<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>], lr_l<span class="sc">$</span>Chisq[<span class="dv">2</span>]),</span>
+<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a>           <span class="at">p_value =</span> <span class="fu">c</span>(lr_p<span class="sc">$</span>p_value[lr_p<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>], lr_l[[<span class="st">&quot;Pr(&gt;Chisq)&quot;</span>]][<span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>#&gt;                      program statistic   p_value
+#&gt; 1          pnuraMM, pn_lrt()     12.65 0.0001877
+#&gt; 2 lme4, anova(refit = FALSE)     12.65 0.0003753</code></pre>
+<div class="readit">
+<p>The statistic is the same; pnuraMM’s p-value is half of lme4’s. A
+variance cannot be negative, so under “no block variance” the statistic
+is zero half of the time: its distribution is a 50:50 mixture of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>0</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>
+(column <code>mixture</code>), and the plain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>
+p-value that <code>anova()</code> prints is twice too large.
+<code>pn_lrt()</code> refits the model without each random term for you
+(<code>refit = FALSE</code> in lme4 keeps REML, as it must for comparing
+variances).</p>
+</div>
+</div>
+<div id="part-14.-non-linear-growth-curves-nlme-and-pn_nonlinear" class="section level1">
+<h1>Part 14. Non-linear growth curves: nlme() and pn_nonlinear()</h1>
+<p>Plant height of 60 lines over the season follows a logistic curve
+whose ceiling differs between lines. nlme fits it with
+<code>nlme()</code> and the self-starting <code>SSlogis()</code>;
+pnuraMM with <code>pn_nonlinear()</code>. By maximum likelihood the two
+maximise the same likelihood:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a>gro <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(height <span class="sc">~</span> line <span class="sc">+</span> day, <span class="at">data =</span> <span class="fu">pn_example</span>(<span class="st">&quot;growth&quot;</span>), <span class="at">FUN =</span> mean)       <span class="co"># line means per day</span></span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>pnl <span class="ot">&lt;-</span> <span class="fu">pn_nonlinear</span>(gro, <span class="at">trait =</span> height, <span class="at">x =</span> day, <span class="at">group =</span> line, <span class="at">curve =</span> <span class="st">&quot;logistic&quot;</span>, <span class="at">random =</span> <span class="st">&quot;asymptote&quot;</span>, <span class="at">method =</span> <span class="st">&quot;ML&quot;</span>)</span>
+<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>nnl <span class="ot">&lt;-</span> <span class="fu">nlme</span>(height <span class="sc">~</span> <span class="fu">SSlogis</span>(day, Asym, xmid, scal), <span class="at">data =</span> gro, <span class="at">fixed =</span> Asym <span class="sc">+</span> xmid <span class="sc">+</span> scal <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a>            <span class="at">random =</span> Asym <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> line, <span class="at">start =</span> <span class="fu">c</span>(<span class="at">Asym =</span> <span class="dv">90</span>, <span class="at">xmid =</span> <span class="dv">47</span>, <span class="at">scal =</span> <span class="dv">20</span>), <span class="at">method =</span> <span class="st">&quot;ML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a>fx <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(pnl, <span class="st">&quot;fixed&quot;</span>); vn <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(pnl, <span class="st">&quot;varcomp&quot;</span>); vc_n <span class="ot">&lt;-</span> <span class="fu">VarCorr</span>(nnl)</span>
+<span id="cb50-2"><a href="#cb50-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;asymptote&quot;</span>, <span class="st">&quot;midpoint (day)&quot;</span>, <span class="st">&quot;scale (days)&quot;</span>, <span class="st">&quot;variance of the asymptote&quot;</span>, <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;ML log-likelihood&quot;</span>),</span>
+<span id="cb50-3"><a href="#cb50-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(fx<span class="sc">$</span>estimate, vn<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(pnl, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb50-4"><a href="#cb50-4" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">unname</span>(<span class="fu">fixef</span>(nnl)), <span class="fu">as.numeric</span>(vc_n[, <span class="st">&quot;Variance&quot;</span>]), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(nnl))))</span></code></pre></div>
+<pre><code>#&gt;                    quantity  pnuraMM     nlme
+#&gt; 1                 asymptote   92.820   92.821
+#&gt; 2            midpoint (day)   47.279   47.280
+#&gt; 3              scale (days)   19.842   19.843
+#&gt; 4 variance of the asymptote   30.549   30.549
+#&gt; 5            error variance    7.804    7.804
+#&gt; 6         ML log-likelihood -797.819 -797.819</code></pre>
+<div class="readit">
+<p><code>SSlogis(x, Asym, xmid, scal)</code> is pnuraMM’s
+<code>&quot;logistic&quot;</code> curve with <code>asymptote</code>,
+<code>midpoint</code> and <code>scale</code>;
+<code>random = Asym ~ 1 | line</code> is
+<code>random = &quot;asymptote&quot;</code> with <code>group = line</code>.
+pnuraMM needs no starting values (it finds its own), and adds what
+agronomists ask next: <code>pn_optimum()</code> for the economic optimum
+of a response curve, <code>pn_profit()</code> for partial budgets, and
+curves for each level of a treatment (<code>treatment =</code>). With
+<code>method = &quot;REML&quot;</code> (the default) pnuraMM fits the linearised
+REML model, which nlme does not offer for <code>nlme()</code>.</p>
+</div>
+</div>
+<div id="part-15.-a-variance-that-changes-with-a-covariate-varexp" class="section level1">
+<h1>Part 15. A variance that changes with a covariate: varExp()</h1>
+<p>Does the plot error grow with days to flowering? nlme writes
+<code>weights = varExp(form = ~ x)</code>; pnuraMM takes the fitted
+model and lets its error variance depend on the column with
+<code>pn_variance(m, by = x)</code>:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" tabindex="-1"></a>e1v <span class="ot">&lt;-</span> <span class="fu">subset</span>(e1, <span class="sc">!</span><span class="fu">is.na</span>(yield) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(flowering)); e1v<span class="sc">$</span>flowering_c <span class="ot">&lt;-</span> e1v<span class="sc">$</span>flowering <span class="sc">-</span> <span class="fu">mean</span>(e1v<span class="sc">$</span>flowering)</span>
+<span id="cb52-2"><a href="#cb52-2" tabindex="-1"></a>mv0 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1v, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)))</span>
+<span id="cb52-3"><a href="#cb52-3" tabindex="-1"></a>pv <span class="ot">&lt;-</span> <span class="fu">pn_variance</span>(mv0, <span class="at">by =</span> flowering_c)</span>
+<span id="cb52-4"><a href="#cb52-4" tabindex="-1"></a>nv <span class="ot">&lt;-</span> <span class="fu">lme</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(rep), <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> genotype, <span class="at">weights =</span> <span class="fu">varExp</span>(<span class="at">form =</span> <span class="sc">~</span> flowering_c), <span class="at">data =</span> e1v, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a>dp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(pv, <span class="st">&quot;dispersion&quot;</span>); fv <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(pv, <span class="st">&quot;fit&quot;</span>)</span>
+<span id="cb53-2"><a href="#cb53-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;slope of the log variance on flowering&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb53-3"><a href="#cb53-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(dp<span class="sc">$</span>estimate, fv<span class="sc">$</span>loglik[fv<span class="sc">$</span>model <span class="sc">==</span> <span class="st">&quot;variance model&quot;</span>]),</span>
+<span id="cb53-4"><a href="#cb53-4" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">coef</span>(nv<span class="sc">$</span>modelStruct<span class="sc">$</span>varStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(nv))))</span></code></pre></div>
+<pre><code>#&gt;                                     quantity      pnuraMM         nlme
+#&gt; expon slope of the log variance on flowering    -0.001272    -0.001272
+#&gt;                          REML log-likelihood -3125.961573 -3125.961573</code></pre>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>fv</span></code></pre></div>
+<pre><code>#&gt;                model loglik parameters  aic converged      lrt df p_value
+#&gt; 1 one error variance  -3126          2 6256      TRUE       NA NA      NA
+#&gt; 2     variance model  -3126          3 6258      TRUE 0.009561  1  0.9221</code></pre>
+<div class="readit">
+<p>nlme’s <code>varExp</code> makes the <strong>standard
+deviation</strong> proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>t</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{t x}</annotation></semantics></math>;
+pnuraMM’s slope is that of the <strong>log variance</strong>, so it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math>
+(the table doubles nlme’s value). Both say the same: here the error
+hardly changes with flowering, and the likelihood-ratio test in
+<code>fv</code> (one degree of freedom against a single error variance)
+finds no evidence for it. With a factor in <code>by</code> the same call
+fits nlme’s <code>varIdent</code>; <code>pn_variance()</code> also fits
+random effects on the variance (genotypes that differ in uniformity) and
+robust Student-t errors, which nlme does not.</p>
+</div>
+</div>
+<div id="part-16.-unstructured-repeated-measures-corsymm-with-varident" class="section level1">
+<h1>Part 16. Unstructured repeated measures: corSymm() with
+varIdent()</h1>
+<p>Every week its own error variance and every pair of weeks its own
+correlation: nlme’s <code>gls()</code> with <code>corSymm()</code> and
+<code>varIdent()</code>, pnuraMM’s
+<code>units(across = week, on = plant, pattern = &quot;free&quot;)</code>:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a>gr_u <span class="ot">&lt;-</span> <span class="fu">pn_example</span>(<span class="st">&quot;grass&quot;</span>); gr_u<span class="sc">$</span>week_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(gr_u<span class="sc">$</span>week); gr_u <span class="ot">&lt;-</span> gr_u[<span class="fu">order</span>(gr_u<span class="sc">$</span>plant, gr_u<span class="sc">$</span>week), ]</span>
+<span id="cb57-2"><a href="#cb57-2" tabindex="-1"></a>p_un <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr_u, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)),</span>
+<span id="cb57-3"><a href="#cb57-3" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))</span>
+<span id="cb57-4"><a href="#cb57-4" tabindex="-1"></a>n_un <span class="ot">&lt;-</span> <span class="fu">gls</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">correlation =</span> <span class="fu">corSymm</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="fu">as.integer</span>(week_f) <span class="sc">|</span> plant),</span>
+<span id="cb57-5"><a href="#cb57-5" tabindex="-1"></a>            <span class="at">weights =</span> <span class="fu">varIdent</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> week_f), <span class="at">data =</span> gr_u, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="st">&quot;REML log-likelihood&quot;</span>, <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p_un, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="at">nlme =</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_un)))</span></code></pre></div>
+<pre><code>#&gt;              quantity pnuraMM   nlme
+#&gt; 1 REML log-likelihood  -165.3 -165.3</code></pre>
+<div class="readit">
+<p>The same maximum. nlme needs two pieces (a correlation structure and
+a variance function) and parametrises the variances as ratios to the
+first week; pnuraMM reports the 5 variances and 10 covariances directly
+in <code>pn_get(p_un, &quot;varcomp&quot;)</code>, and
+<code>pn_get(p_un, &quot;covariance&quot;)</code> gives them as a table with the
+correlations. With 15 parameters for 14 plants this model is too rich
+for these data: compare it with AR1 (Part 2) by AIC before using it.</p>
+</div>
+</div>
+<div id="part-17.-a-genetic-variance-in-each-environment-pddiag" class="section level1">
+<h1>Part 17. A genetic variance in each environment: pdDiag()</h1>
+<p>Genotypes in three drought trials with a separate genetic variance in
+each and no correlation: nlme’s <code>pdDiag(~ environment - 1)</code>,
+pnuraMM’s <code>pattern = &quot;separate&quot;</code>:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a>p_sep <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d3, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb60-2"><a href="#cb60-2" tabindex="-1"></a>               <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)))</span>
+<span id="cb60-3"><a href="#cb60-3" tabindex="-1"></a>n_sep <span class="ot">&lt;-</span> <span class="fu">lme</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">pdDiag</span>(<span class="sc">~</span> environment <span class="sc">-</span> <span class="dv">1</span>)), <span class="at">data =</span> d3, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="fu">paste</span>(<span class="st">&quot;genetic variance,&quot;</span>, <span class="fu">levels</span>(d3<span class="sc">$</span>environment)), <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb61-2"><a href="#cb61-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(p_sep, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p_sep, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb61-3"><a href="#cb61-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">VarCorr</span>(n_sep)[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">1</span>]), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_sep))))</span></code></pre></div>
+<pre><code>#&gt;                 quantity pnuraMM    nlme
+#&gt; 1 genetic variance, Env1  439558  439557
+#&gt; 2 genetic variance, Env3  324950  324949
+#&gt; 3 genetic variance, Env6 2069827 2069824
+#&gt; 4         error variance  168287  168288
+#&gt; 5    REML log-likelihood   -9415   -9415</code></pre>
+<div class="readit">
+<p>The same variances and likelihood. lme4 has no direct equivalent (a
+term per environment with <code>dummy()</code> is needed); in pnuraMM
+the next steps are one word each: <code>&quot;uniform&quot;</code> (one
+correlation between environments), <code>&quot;factor&quot;</code> (factor
+analytic) or <code>&quot;free&quot;</code>.</p>
+</div>
+</div>
+<div id="part-18.-how-precise-is-each-prediction-condvar-and-pev" class="section level1">
+<h1>Part 18. How precise is each prediction? condVar and PEV</h1>
+<p>Each genotype’s BLUP comes with a standard error. lme4 gives it with
+<code>ranef(fit, condVar = TRUE)</code>; pnuraMM in the <code>se</code>
+column of <code>pn_get(m, &quot;blup&quot;)</code>:</p>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a>re_l <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">ranef</span>(l, <span class="at">condVar =</span> <span class="cn">TRUE</span>)); re_l <span class="ot">&lt;-</span> re_l[re_l<span class="sc">$</span>grpvar <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>, ]</span>
+<span id="cb63-2"><a href="#cb63-2" tabindex="-1"></a>bp_p <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
+<span id="cb63-3"><a href="#cb63-3" tabindex="-1"></a>d_se <span class="ot">&lt;-</span> bp_p<span class="sc">$</span>se <span class="sc">-</span> re_l<span class="sc">$</span>condsd[<span class="fu">match</span>(bp_p<span class="sc">$</span>level, re_l<span class="sc">$</span>grp)]</span>
+<span id="cb63-4"><a href="#cb63-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean_se_pnuraMM =</span> <span class="fu">mean</span>(bp_p<span class="sc">$</span>se), <span class="at">smallest_difference =</span> <span class="fu">min</span>(d_se), <span class="at">largest_difference =</span> <span class="fu">max</span>(d_se))</span></code></pre></div>
+<pre><code>#&gt;     mean_se_pnuraMM smallest_difference  largest_difference 
+#&gt;             287.206               1.503               1.544</code></pre>
+<div class="readit">
+<p>pnuraMM’s standard errors are larger for every genotype, by a small,
+nearly constant amount (1.50 to 1.54 on about 287 kg/ha). lme4’s
+conditional standard deviation treats the fixed effects (here the mean
+and the replicate effect) as known; pnuraMM’s prediction error variance
+includes their uncertainty, as ASReml-R’s and the textbook PEV do. The
+difference is small in a trial like this and grows when fixed effects
+are estimated from few records. Reliabilities
+(<code>1 - PEV / variance</code>) are computed from this PEV.</p>
+</div>
+</div>
+<div id="part-19.-uneven-times-corcar1" class="section level1">
+<h1>Part 19. Uneven times: corCAR1()</h1>
+<p>The grass plants were measured in weeks 1, 3, 5, 7 and 10: the last
+gap is longer. nlme’s continuous-time AR1,
+<code>corCAR1(form = ~ week | plant)</code>, lets the correlation fall
+with the real time apart; pnuraMM’s <code>distance = &quot;value&quot;</code> does
+the same:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a>p_car <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr_u, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)),</span>
+<span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a>               <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>, <span class="at">distance =</span> <span class="st">&quot;value&quot;</span>))</span>
+<span id="cb65-3"><a href="#cb65-3" tabindex="-1"></a>n_car <span class="ot">&lt;-</span> <span class="fu">gls</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">correlation =</span> <span class="fu">corCAR1</span>(<span class="at">form =</span> <span class="sc">~</span> week <span class="sc">|</span> plant), <span class="at">data =</span> gr_u, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" tabindex="-1"></a>phi <span class="ot">&lt;-</span> <span class="fu">coef</span>(n_car<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb66-2"><a href="#cb66-2" tabindex="-1"></a>vcar <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_car, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb66-3"><a href="#cb66-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;correlation two weeks apart&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb66-4"><a href="#cb66-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vcar<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p_car, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb66-5"><a href="#cb66-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n_car<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">unname</span>(phi)<span class="sc">^</span><span class="dv">2</span>, <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_car))))</span></code></pre></div>
+<pre><code>#&gt;                      quantity   pnuraMM      nlme
+#&gt; 1              error variance   23.3781   23.3780
+#&gt; 2 correlation two weeks apart    0.6023    0.6023
+#&gt; 3         REML log-likelihood -179.8296 -179.8296</code></pre>
+<div class="readit">
+<p>nlme’s <code>Phi</code> is the correlation one week apart; pnuraMM
+reports it at the smallest gap in the data (two weeks), so the table
+squares nlme’s value. The same model, the same likelihood. Treating the
+five times as equally spaced (Part 2) is another model: on these 14
+plants its REML log-likelihood happens to be 0.36 higher, although the
+data were simulated with the correlation falling by real time (0.6 per
+week). With so few plants the likelihood cannot tell the two apart;
+choose from how the trait works, and for measurements at uneven times
+the real distances are the natural choice.</p>
+</div>
+</div>
+<div id="part-20.-a-plant-effect-and-correlated-errors-together-lme-with-corar1" class="section level1">
+<h1>Part 20. A plant effect and correlated errors together: lme() with
+corAR1()</h1>
+<p>Part 2 let the errors of a plant be correlated over time, with no
+plant effect. A random plant effect and AR1 errors within the plant,
+together, are one model in both packages: in nlme <code>lme()</code>
+with <code>correlation = corAR1()</code>, in pnuraMM a random
+<code>plant</code> term beside the <code>units()</code> error:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" tabindex="-1"></a>p_pa <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> gr_u, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(Tmt, week_f, <span class="fu">cross</span>(Tmt, week_f)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">plant =</span> <span class="fu">effect</span>(plant)),</span>
+<span id="cb68-2"><a href="#cb68-2" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>))</span>
+<span id="cb68-3"><a href="#cb68-3" tabindex="-1"></a>n_pa <span class="ot">&lt;-</span> <span class="fu">lme</span>(height <span class="sc">~</span> Tmt <span class="sc">*</span> week_f, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> plant, <span class="at">correlation =</span> <span class="fu">corAR1</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> plant), <span class="at">data =</span> gr_u, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;plant variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;error correlation, successive weeks&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb69-2"><a href="#cb69-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_get</span>(p_pa, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p_pa, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb69-3"><a href="#cb69-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">VarCorr</span>(n_pa)[<span class="dv">1</span>, <span class="dv">1</span>]), n_pa<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">coef</span>(n_pa<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb69-4"><a href="#cb69-4" tabindex="-1"></a>                    <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_pa))))</span></code></pre></div>
+<pre><code>#&gt;                              quantity     pnuraMM        nlme
+#&gt; 1                      plant variance   14.853287   14.853000
+#&gt; 2                      error variance    8.977869    8.977847
+#&gt; 3 error correlation, successive weeks   -0.007963   -0.007961
+#&gt; 4                 REML log-likelihood -174.137597 -174.137597</code></pre>
+<div class="readit">
+<p>Once the plant effect takes the lasting differences between plants,
+the errors that remain are not correlated (the correlation is near zero)
+and the log-likelihood is 5.3 higher than with AR1 errors alone (Part
+2): the plants differ, rather than weeks of one plant hanging together.
+Which of the two describes a trait is a question for the data, and the
+same two models fitted in either package answer it the same way.</p>
+</div>
+</div>
+<div id="part-21.-a-nugget-beside-the-field-corexpnugget-true" class="section level1">
+<h1>Part 21. A nugget beside the field: corExp(nugget = TRUE)</h1>
+<p>The exponential field of Part 8 with an independent plot error beside
+it. nlme reports one total variance and the nugget as a share of it;
+pnuraMM reports the two variances:</p>
+<div class="onecall" title="The two calls">
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a>p_en <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1x, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype),</span>
+<span id="cb71-2"><a href="#cb71-2" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">field</span>(<span class="at">row =</span> row, <span class="at">col =</span> col, <span class="at">pattern =</span> <span class="st">&quot;matern&quot;</span>, <span class="at">smoothness =</span> <span class="fl">0.5</span>, <span class="at">nugget =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb71-3"><a href="#cb71-3" tabindex="-1"></a>n_en <span class="ot">&lt;-</span> <span class="fu">gls</span>(yield <span class="sc">~</span> rep <span class="sc">+</span> genotype, <span class="at">correlation =</span> <span class="fu">corExp</span>(<span class="at">form =</span> <span class="sc">~</span> row <span class="sc">+</span> col, <span class="at">nugget =</span> <span class="cn">TRUE</span>), <span class="at">data =</span> e1x, <span class="at">method =</span> <span class="st">&quot;REML&quot;</span>)</span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" tabindex="-1"></a>cs_en <span class="ot">&lt;-</span> <span class="fu">coef</span>(n_en<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>)           <span class="co"># range, and the nugget as a share</span></span>
+<span id="cb72-2"><a href="#cb72-2" tabindex="-1"></a>v_en <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p_en, <span class="st">&quot;varcomp&quot;</span>)</span>
+<span id="cb72-3"><a href="#cb72-3" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;field variance&quot;</span>, <span class="st">&quot;range&quot;</span>, <span class="st">&quot;nugget variance&quot;</span>, <span class="st">&quot;REML log-likelihood&quot;</span>),</span>
+<span id="cb72-4"><a href="#cb72-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(v_en<span class="sc">$</span>estimate[v_en<span class="sc">$</span>parameter <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;variance&quot;</span>, <span class="st">&quot;range&quot;</span>, <span class="st">&quot;nugget variance&quot;</span>)], <span class="fu">pn_get</span>(p_en, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
+<span id="cb72-5"><a href="#cb72-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n_en<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> cs_en[[<span class="st">&quot;nugget&quot;</span>]]), cs_en[[<span class="st">&quot;range&quot;</span>]], n_en<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> cs_en[[<span class="st">&quot;nugget&quot;</span>]], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_en))))</span></code></pre></div>
+<pre><code>#&gt;              quantity     pnuraMM        nlme
+#&gt; 1      field variance 107070.2109 107069.0722
+#&gt; 2               range      0.8861      0.8861
+#&gt; 3     nugget variance 116361.8222 116363.5960
+#&gt; 4 REML log-likelihood  -1552.3403  -1552.3403</code></pre>
+<div class="readit">
+<p>nlme’s total variance times one minus its nugget share is pnuraMM’s
+field variance; times the share, the nugget variance. Here the nugget
+takes about half of the error: much of the plot-to-plot noise is not
+spatial, and the range of the field is short (under one plot). On this
+trial the two parts are hard to separate (their standard errors are as
+large as the estimates); <code>pn_choose_spatial()</code> compares such
+fields with simpler ones before one is kept.</p>
+</div>
+</div>
+<div id="part-22.-beyond-laplace-adaptive-quadrature" class="section level1">
+<h1>Part 22. Beyond Laplace: adaptive quadrature</h1>
+<p>The Laplace approximation of Part 6 replaces the integral over each
+line’s effect by a Gaussian around its mode. With one grouping factor,
+lme4 can compute that integral more exactly by adaptive Gauss-Hermite
+quadrature (<code>nAGQ</code> points per line); pnuraMM has PQL and
+Laplace, not quadrature. How much does it matter? Lodging (yes or no)
+with only the line effect, 359 lines with 9 records each on average:</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" tabindex="-1"></a>p_l1 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> el, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">approximation =</span> <span class="st">&quot;laplace&quot;</span>,</span>
+<span id="cb74-2"><a href="#cb74-2" tabindex="-1"></a>              <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb74-3"><a href="#cb74-3" tabindex="-1"></a>p_q1 <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> el, <span class="at">trait =</span> lodged, <span class="at">type =</span> <span class="st">&quot;binomial&quot;</span>, <span class="at">fixed =</span> <span class="fu">list</span>(<span class="fu">cross</span>(season, rep)), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line)))</span>
+<span id="cb74-4"><a href="#cb74-4" tabindex="-1"></a>agq <span class="ot">&lt;-</span> <span class="cf">function</span>(n) <span class="fu">glmer</span>(lodged <span class="sc">~</span> season <span class="sc">+</span> season<span class="sc">:</span>rep <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line), <span class="at">family =</span> binomial, <span class="at">data =</span> el, <span class="at">nAGQ =</span> n,</span>
+<span id="cb74-5"><a href="#cb74-5" tabindex="-1"></a>                         <span class="at">control =</span> <span class="fu">glmerControl</span>(<span class="at">optimizer =</span> <span class="st">&quot;bobyqa&quot;</span>))</span>
+<span id="cb74-6"><a href="#cb74-6" tabindex="-1"></a>l_1 <span class="ot">&lt;-</span> <span class="fu">agq</span>(<span class="dv">1</span>); l_25 <span class="ot">&lt;-</span> <span class="fu">agq</span>(<span class="dv">25</span>)</span>
+<span id="cb74-7"><a href="#cb74-7" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">method =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM, PQL (default)&quot;</span>, <span class="st">&quot;pnuraMM, Laplace&quot;</span>, <span class="st">&quot;lme4, Laplace (nAGQ = 1)&quot;</span>, <span class="st">&quot;lme4, quadrature (nAGQ = 25)&quot;</span>),</span>
+<span id="cb74-8"><a href="#cb74-8" tabindex="-1"></a>           <span class="at">line_variance =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">pn_par</span>(p_q1, <span class="st">&quot;line&quot;</span>), <span class="fu">pn_par</span>(p_l1, <span class="st">&quot;line&quot;</span>), <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l_1))<span class="sc">$</span>vcov,</span>
+<span id="cb74-9"><a href="#cb74-9" tabindex="-1"></a>                                   <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(l_25))<span class="sc">$</span>vcov), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>#&gt;                         method line_variance
+#&gt; 1       pnuraMM, PQL (default)         2.134
+#&gt; 2             pnuraMM, Laplace         3.196
+#&gt; 3     lme4, Laplace (nAGQ = 1)         3.196
+#&gt; 4 lme4, quadrature (nAGQ = 25)         3.102</code></pre>
+<div class="readit">
+<p>Laplace is within 3% of the quadrature answer on these data, PQL is
+31% below it. Laplace errs most with few binary records per group and
+large variances; then quadrature is the reference, and lme4 has it for
+models with one grouping factor. (lme4’s log-likelihoods with different
+<code>nAGQ</code> are different approximations and are not compared with
+each other or across programs.) In pnuraMM, use
+<code>approximation = &quot;laplace&quot;</code> for binary traits, and for a
+check in such data run the one-term model in
+<code>glmer(nAGQ = 25)</code>.</p>
+</div>
+</div>
+<div id="part-23.-time" class="section level1">
+<h1>Part 23. Time</h1>
+<p>The same models, timed on the computer that built this manual (median
+of three runs):</p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" tabindex="-1"></a>med <span class="ot">&lt;-</span> <span class="cf">function</span>(f) <span class="fu">median</span>(<span class="fu">replicate</span>(<span class="dv">3</span>, <span class="fu">system.time</span>(<span class="fu">f</span>())[[<span class="st">&quot;elapsed&quot;</span>]]))</span>
+<span id="cb76-2"><a href="#cb76-2" tabindex="-1"></a>tt <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">&quot;trial with incomplete blocks&quot;</span>, <span class="st">&quot;random slopes&quot;</span>, <span class="st">&quot;variance per environment&quot;</span>),</span>
+<span id="cb76-3"><a href="#cb76-3" tabindex="-1"></a>  <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep),</span>
+<span id="cb76-4"><a href="#cb76-4" tabindex="-1"></a>                                     <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(rep_block)))),</span>
+<span id="cb76-5"><a href="#cb76-5" tabindex="-1"></a>              <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> gr, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(day_f),</span>
+<span id="cb76-6"><a href="#cb76-6" tabindex="-1"></a>                     <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">across =</span> day, <span class="at">pattern =</span> <span class="st">&quot;curve&quot;</span>, <span class="at">degree =</span> <span class="dv">1</span>), <span class="at">plot =</span> <span class="fu">effect</span>(plot)))),</span>
+<span id="cb76-7"><a href="#cb76-7" tabindex="-1"></a>              <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">pnura</span>(<span class="at">data =</span> d3, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype)),</span>
+<span id="cb76-8"><a href="#cb76-8" tabindex="-1"></a>                                   <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment)))),</span>
+<span id="cb76-9"><a href="#cb76-9" tabindex="-1"></a>  <span class="at">other =</span> <span class="fu">c</span>(<span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">lmer</span>(yield <span class="sc">~</span> <span class="fu">factor</span>(rep) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> genotype) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> rep_block), <span class="at">data =</span> e1)),</span>
+<span id="cb76-10"><a href="#cb76-10" tabindex="-1"></a>            <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">lmer</span>(height <span class="sc">~</span> day_f <span class="sc">+</span> (t <span class="sc">|</span> line) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> plot), <span class="at">data =</span> gr)),</span>
+<span id="cb76-11"><a href="#cb76-11" tabindex="-1"></a>            <span class="fu">med</span>(<span class="cf">function</span>() <span class="fu">lme</span>(yield <span class="sc">~</span> env_rep, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> genotype, <span class="at">weights =</span> <span class="fu">varIdent</span>(<span class="at">form =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> environment), <span class="at">data =</span> d3))))</span>
+<span id="cb76-12"><a href="#cb76-12" tabindex="-1"></a><span class="fu">names</span>(tt)[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">&quot;lme4 or nlme&quot;</span></span>
+<span id="cb76-13"><a href="#cb76-13" tabindex="-1"></a>tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">3</span>)</span>
+<span id="cb76-14"><a href="#cb76-14" tabindex="-1"></a>tt</span></code></pre></div>
+<pre><code>#&gt;                          model pnuraMM lme4 or nlme
+#&gt; 1 trial with incomplete blocks   0.154        0.008
+#&gt; 2                random slopes   0.008        0.011
+#&gt; 3     variance per environment   0.006        0.026</code></pre>
+<div class="readit">
+<p>Seconds per fit. On small models all three packages are fast; the
+differences that matter appear with structured covariances, relationship
+matrices, spatial fields and many environments, which lme4 cannot fit
+and nlme fits slowly (manual <em>Big data and speed</em>).</p>
+</div>
+</div>
+<div id="part-24.-writing-what-you-know-in-pnuramm" class="section level1">
+<h1>Part 24. Writing what you know in pnuraMM</h1>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">What you write in lme4 or nlme</th>
+<th align="left">In pnuraMM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>y ~ a + b</code> (fixed)</td>
+<td align="left"><code>trait = y, fixed = list(a, b)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>a:b</code> or <code>a * b</code> (fixed)</td>
+<td align="left"><code>cross(a, b)</code>, or
+<code>a, b, cross(a, b)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>(1 \| g)</code></td>
+<td align="left"><code>random = list(g = effect(g))</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>(1 \| a:b)</code></td>
+<td align="left"><code>random = list(ab = effect(cross(a, b)))</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>(0 + x \| g)</code> (a random slope only)</td>
+<td align="left"><code>effect(g, slope_on = x)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>weights = varIdent(form = ~ 1 \| env)</code></td>
+<td align="left"><code>error = units(by = env)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>correlation = corAR1(form = ~ 1 \| unit)</code></td>
+<td align="left"><code>error = units(across = time, on = unit, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>correlation = corSymm(form = ~ 1 \| unit)</code>
+with <code>weights = varIdent(form = ~ 1 \| time)</code></td>
+<td align="left"><code>error = units(across = time, on = unit, pattern = &quot;free&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>family = binomial</code> (glmer)</td>
+<td align="left"><code>type = &quot;binomial&quot;</code>, with
+<code>trials =</code> for counts out of a total</td>
+</tr>
+<tr class="even">
+<td align="left"><code>family = poisson</code> (glmer),
+<code>glmer.nb()</code></td>
+<td align="left"><code>type = &quot;count&quot;</code>,
+<code>type = &quot;negative_binomial&quot;</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>nAGQ = 1</code> (Laplace, the glmer default)</td>
+<td align="left"><code>approximation = &quot;laplace&quot;</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>gls(..., correlation = corExp(form = ~ x + y))</code></td>
+<td align="left"><code>error = field(row = x, col = y, pattern = &quot;matern&quot;, smoothness = 0.5)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>correlation = corCompSymm(form = ~ 1 \| unit)</code></td>
+<td align="left"><code>error = units(across = time, on = unit, pattern = &quot;uniform&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>nlme(y ~ SSlogis(x, Asym, xmid, scal), random = Asym ~ 1 \| g)</code></td>
+<td align="left"><code>pn_nonlinear(d, y, x, group = g, curve = &quot;logistic&quot;, random = &quot;asymptote&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights = varExp(form = ~ x)</code></td>
+<td align="left"><code>pn_variance(m, by = x)</code> (slope of the log
+variance,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">2t</annotation></semantics></math>)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>random = list(g = pdDiag(~ env - 1))</code></td>
+<td align="left"><code>effect(g, across = env, pattern = &quot;separate&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>correlation = corCAR1(form = ~ time \| unit)</code></td>
+<td align="left"><code>error = units(across = time, on = unit, pattern = &quot;ar1&quot;, distance = &quot;value&quot;)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>lme(random = ~ 1 \| unit, correlation = corAR1(form = ~ 1 \| unit))</code></td>
+<td align="left"><code>random = list(unit = effect(unit)), error = units(across = time, on = unit, pattern = &quot;ar1&quot;)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>correlation = corExp(form = ~ row + col, nugget = TRUE)</code></td>
+<td align="left"><code>error = field(row, col, pattern = &quot;matern&quot;, smoothness = 0.5, nugget = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>ranef(fit, condVar = TRUE)</code></td>
+<td align="left"><code>pn_get(m, &quot;blup&quot;)</code> (<code>se</code>,
+<code>reliability</code>; PEV includes the fixed effects’
+uncertainty)</td>
+</tr>
+</tbody>
+</table>
+<p>pnuraMM also fits what goes beyond these two packages’ model
+families: fields with errors correlated along rows and columns, genetic
+relationship matrices, factor-analytic and other covariance patterns
+across environments, several traits together. The manual <em>The
+capabilities casebook</em> shows them one by one.</p>
+</div>
+<div id="part-25.-exercises" class="section level1">
+<h1>Part 25. Exercises</h1>
+<div class="practice" title="Exercise 1">
+<p>Fit lme4’s
+<code>lmer(height ~ site + (1 | line) + (1 | site:line), data = met)</code>
+and the same model in pnuraMM. Do the REML log-likelihoods agree?</p>
+</div>
+<div class="practice" title="Exercise 2">
+<p>Test the G x E variance of Part 10 against zero with
+<code>pn_lrt()</code>. Is it needed?</p>
+</div>
+<div class="practice" title="Exercise 3">
+<p>Give Part 10’s model a separate genetic variance in each trial (no
+correlation), and compare it with the main effect plus G x E model by
+AIC. Which does the data prefer?</p>
+</div>
+<div id="solutions" class="section level2">
+<h2>Solutions</h2>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" tabindex="-1"></a>met<span class="sc">$</span>rep <span class="ot">&lt;-</span> <span class="fu">factor</span>(met<span class="sc">$</span>rep)</span>
+<span id="cb78-2"><a href="#cb78-2" tabindex="-1"></a>s1p <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> met, <span class="at">trait =</span> height, <span class="at">fixed =</span> <span class="fu">list</span>(site),</span>
+<span id="cb78-3"><a href="#cb78-3" tabindex="-1"></a>             <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line), <span class="at">line_site =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(site, line))))</span>
+<span id="cb78-4"><a href="#cb78-4" tabindex="-1"></a>s1l <span class="ot">&lt;-</span> <span class="fu">lmer</span>(height <span class="sc">~</span> site <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> line) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> site<span class="sc">:</span>line), <span class="at">data =</span> met)</span>
+<span id="cb78-5"><a href="#cb78-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(s1p, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, <span class="at">lme4 =</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(s1l)))</span></code></pre></div>
+<pre><code>#&gt; pnuraMM    lme4 
+#&gt;   -1435   -1435</code></pre>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" tabindex="-1"></a><span class="fu">pn_lrt</span>(pg, <span class="at">terms =</span> <span class="st">&quot;gxe&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt;   term parameters loglik_full loglik_without statistic df    p_value p_value_chisq
+#&gt; 1  gxe          1       -9498          -9833     669.2  1 7.368e-148    1.474e-147
+#&gt;                     mixture
+#&gt; 1 0.5 chi2(0) + 0.5 chi2(1)</code></pre>
+<div class="readit">
+<p>The statistic is 669: the interaction is far from zero, and a model
+without it would be badly wrong.</p>
+</div>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> d3, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(env_rep),</span>
+<span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype, <span class="at">across =</span> environment, <span class="at">pattern =</span> <span class="st">&quot;separate&quot;</span>)))</span>
+<span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a><span class="fu">pn_compare</span>(pg, ps)</span></code></pre></div>
+<pre><code>#&gt;   loglik_1 loglik_2 parameters_1 parameters_2 statistic df   p_value p_value_boundary
+#&gt; 1    -9498    -9415            3            4     167.3  1 2.901e-38        1.451e-38</code></pre>
+<div class="readit">
+<p><code>pn_compare()</code> puts the two side by side with AIC and BIC
+(the fixed effects are the same, so the REML likelihoods can be
+compared). The variance per trial has one parameter more; the table
+shows whether it earns it. In lme4 this model needs one term per trial,
+<code>(0 + dummy(environment, &quot;Env1&quot;) | genotype)</code> and so on; in
+pnuraMM it is one word.</p>
+</div>
+<div class="checked">
+<p><strong>Checked when built: pnuraMM 0.9.88, R 4.6.1, 30 November
+2026. 32 checks passed.</strong></p>
+<ul>
+<li>variances agree with lme4 within 0.000%</li>
+<li>REML log-likelihoods agree with lme4 within 0.01</li>
+<li>variance and correlation agree with nlme within 0.001%</li>
+<li>REML log-likelihoods agree with nlme within 0.01</li>
+<li>pnuraMM’s denominator degrees of freedom are below the residual 60
+that nlme uses</li>
+<li>both packages find no treatment-by-week interaction</li>
+<li>random slopes: REML log-likelihoods agree with lme4 within 0.05</li>
+<li>a variance per environment: REML log-likelihoods agree with nlme
+within 0.05</li>
+<li>binomial Laplace: line variance agrees with glmer within 1%</li>
+<li>Poisson Laplace: log-likelihood agrees with glmer</li>
+<li>negative binomial Laplace: log-likelihood agrees with glmer.nb</li>
+<li>exponential field: REML log-likelihood agrees with nlme</li>
+<li>compound symmetry: REML log-likelihood agrees with nlme</li>
+<li>G x E variances agree with lme4 within 0.1%</li>
+<li>G x E: REML log-likelihoods agree with lme4 within 0.01</li>
+<li>counts out of a total: Laplace log-likelihoods agree with glmer
+within 0.01</li>
+<li>counts out of a total: line variance agrees with glmer within
+0.1%</li>
+<li>at both ends of pnuraMM’s interval twice the REML log-likelihood
+drops by 3.84</li>
+<li>lme4’s profile of this REML fit is centred on the ML estimate</li>
+<li>the likelihood-ratio statistic for the block variance equals
+lme4’s</li>
+<li>pnuraMM’s p-value is half the plain chi-square p-value</li>
+<li>non-linear mixed model: ML log-likelihoods agree with nlme within
+0.01</li>
+<li>non-linear mixed model: curve parameters agree with nlme within
+0.1%</li>
+<li>varExp: REML log-likelihoods agree with nlme within 0.01</li>
+<li>unstructured errors: REML log-likelihoods agree with nlme within
+0.01</li>
+<li>a variance per environment: REML log-likelihoods agree with nlme
+within 0.01</li>
+<li>pnuraMM’s prediction errors are slightly larger than lme4’s
+conditional ones</li>
+<li>continuous-time AR1: REML log-likelihoods agree with nlme within
+0.01</li>
+<li>plant effect with AR1 errors: REML log-likelihood agrees with
+nlme</li>
+<li>exponential field with a nugget: REML log-likelihood agrees with
+nlme</li>
+<li>single-term binomial Laplace agrees with glmer(nAGQ = 1)</li>
+<li>Laplace is within 10% of 25-point quadrature here (ratio 1.030)</li>
+</ul>
+</div>
+<p><strong>Versions compared:</strong> lme4 2.1.0, nlme 3.1.172, R
+4.6.1. <strong>Data:</strong> Hussain W, et al. (2022) Plant Methods 18;
+<code>pn_example(&quot;grass&quot;)</code> (simulated by pnuraMM).</p>
+</div>
+</div>
+
+<p><a href="../pdf/pnuraMM_versus-lme4-nlme.pdf">This manual as a PDF</a></p>
+</main>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 0.9.88 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
