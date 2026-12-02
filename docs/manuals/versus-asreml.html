@@ -2242,211 +2242,216 @@ environment)</td>
 ~vm(line, K)</td>
 </tr>
 <tr class="even">
-<td align="left"><em>haplotypes</em>: Part 5. A haplotype relationship
+<td align="left"><em>haplotypes</em>: Part 7. A haplotype relationship
 matrix in ASReml-R</td>
 <td align="left">fixed flowering ~ 1; random ~vm(line, Kf)</td>
 </tr>
 <tr class="odd">
+<td align="left"><em>haplotypes</em>: Part 7. A haplotype relationship
+matrix in ASReml-R</td>
+<td align="left">fixed flowering ~ 1; random ~vm(line, Kh)</td>
+</tr>
+<tr class="even">
 <td align="left"><em>longitudinal</em>: Part 2. Repeated measures:
 errors that remember</td>
 <td align="left">fixed log_area ~ day; random ~Genotype.ID; residual
 ~id(Key) : ar1(day)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>longitudinal</em>: The genetic correlation between
 early and late size</td>
 <td align="left">fixed log_area ~ day; random <sub>str(</sub>Genotype.ID
 + Genotype.ID : time, ~us(2) : id(Genotype.ID)); residual ~id(Key) :
 ar1(day)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M2. Main effect plus G x E</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~genotype + genotype : environment + at(environment) : rep : block;
 residual <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M3. A genetic variance in each trial,
 one correlation</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~corh(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M4. A genetic variance in each trial,
 no correlation</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~diag(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 2) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M6. Every variance and covariance
 free</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~us(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: Part 6. With a genomic relationship
 matrix</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : vm(genotype, K) + at(environment) : rep : block;
 residual <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>non-normal</em>: PQL or Laplace?</td>
 <td align="left">fixed lodged ~ season : rep; random ~line + line :
 season</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>omics</em>: Which kernel?</td>
 <td align="left">fixed protein ~ 1; random ~vm(line, Gr) + vm(line2,
 Kr)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>several-traits</em>: Is the genetic correlation
 zero?</td>
 <td align="left">fixed cbind(yield, flowering) ~ trait + trait : rep;
 random ~us(trait) : genotype + diag(trait) : rep : block; residual
 ~id(units) : us(trait)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>several-traits</em>: Part 4. Three traits</td>
 <td align="left">fixed cbind(yield, flowering, height) ~ trait + trait :
 rep; random ~us(trait) : genotype + diag(trait) : rep : block; residual
 ~id(units) : us(trait)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: Genotypes fixed: means and an F
 test</td>
 <td align="left">fixed yield ~ rep + genotype</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: How precise is the
 heritability?</td>
 <td align="left">fixed yield ~ rep; random ~genotype</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: Part 3. Incomplete blocks: the
 alpha-lattice</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : block</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: Row-column designs</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : rowf + rep
 : colf</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: Blocks and a field model
 together</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : block;
 residual ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: Part 6. Repeated checks and
 unreplicated entries</td>
 <td align="left">fixed yield ~ rep + check; random ~at(type, “entry”) :
 entry + rep : block; residual ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial-met</em>: G1. One genetic variance plus G x
 E</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~genotype + genotype : environment; residual <sub>dsum(</sub>ar1(R) :
 ar1(C) | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial-met</em>: G2. A genetic variance in each
 trial</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~diag(environment) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
 | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial-met</em>: G3. Every variance and
 correlation free</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~us(environment) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C) |
 environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial-met</em>: G4. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
 | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial-met</em>: G4. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 2) : genotype; residual <sub>dsum(</sub>ar1(R) : ar1(C)
 | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial-met</em>: With a relationship matrix from
 markers</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : vm(genotype, K); residual <sub>dsum(</sub>ar1(R) :
 ar1(C) | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial</em>: Step 0. The design model</td>
 <td align="left">fixed yield ~ rep; random ~genotype</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial</em>: Step 1. Random rows and columns
 within replicates</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : R + rep :
 C</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial</em>: Step 2. Errors correlated along rows
 and columns (AR1 x AR1)</td>
 <td align="left">fixed yield ~ rep; random ~genotype; residual ~ar1(R) :
 ar1(C)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial</em>: Step 3. Adding independent plot error
 (the nugget)</td>
 <td align="left">fixed yield ~ rep; random ~genotype + units; residual
 ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial</em>: Step 4. The complete local and global
 model</td>
 <td align="left">fixed yield ~ rep; random ~genotype + R + C + units;
 residual ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial</em>: Step 5. A linear trend along the
 field</td>
 <td align="left">fixed yield ~ rep + col_trend; random ~genotype;
 residual ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial</em>: Step 6. A different error variance in
 every row</td>
 <td align="left">fixed yield ~ rep; random ~genotype; residual ~ar1h(R)
 : ar1(C)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>spatial</em>: Step 7. Correlation by physical
 distance</td>
 <td align="left">fixed yield ~ rep; random ~genotype + units; residual
 ~ieuc(x, y)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>spatial</em>: Step 7. Correlation by physical
 distance</td>
 <td align="left">fixed yield ~ rep; random ~genotype + units; residual
@@ -2455,7 +2460,7 @@ distance</td>
 </tbody>
 </table>
 <div class="readit">
-<p>40 ASReml-R models across 13 manuals, each next to the pnuraMM model
+<p>41 ASReml-R models across 13 manuals, each next to the pnuraMM model
 that fits the same thing and a table comparing the numbers. Where
 ASReml-R output has not yet been produced on a computer with ASReml-R,
 the table shows pnuraMM’s numbers and says so.</p>
