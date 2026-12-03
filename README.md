@@ -226,17 +226,19 @@ see the same analysis run in both: [ASReml-R](https://whussain2.github.io/pnuraM
 
 ## ⏱️ How fast?
 
-The same simulated data fitted by pnuraMM and ASReml-R 4.2 on one laptop (MacBook Air, Apple M-series, R 4.6.1),
+The same simulated data fitted by pnuraMM 1.0.0 and ASReml-R 4.2 on one laptop (MacBook Air, Apple M-series, R 4.6.1),
 with the estimates compared:
 
 <div align="center">
 <img src="assets/speed.png" alt="Time to fit: pnuraMM against ASReml-R" width="92%"/>
 </div>
 
-In every one of these the two packages agree (same estimates, or variances within 4e-5 or closer), except on the
-large spatial trials, where **pnuraMM reaches a higher likelihood**. On a trial series of 50 environments × 2,000
-genotypes (70,000 records) ASReml-R stopped with singularities; pnuraMM fitted it in 2.6 seconds. Measured with
-pnuraMM 0.9.84–0.9.86; every problem, its size and its result are in the
+Where both packages finished, they agree (same estimates; for the hybrids, fitted by pnuraMM's iterative engine, the
+SCA variance within 0.2%), except on the spatial trials, where **pnuraMM reaches a higher likelihood**. ASReml-R did not finish six problems: trial series of 30 and 50
+environments (singularities in its average information matrix; pnuraMM: 0.7 and 3.3 seconds), a 30,000-plot trial and
+a genomic model of 10,000 individuals (not enough room in its 2 GB workspace; pnuraMM: 17 minutes and 64 seconds), and
+two pedigree models. ASReml-R was faster on one: the smallest factor-analytic model (0.3 against 0.7 seconds), where
+pnuraMM fits from two starting points to avoid stopping at a local maximum. Every problem, size and result is in the
 **[Benchmarks and validation](https://whussain2.github.io/pnuraMM/manuals/evidence.html)** manual.
 
 ---
