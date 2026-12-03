@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use pnuraMM, please cite it as below."
-title: "pnuraMM: Mixed Models for Plant Breeding with Their Own Engine and Syntax"
-version: 0.9.88
-date-released: 2026-11-25
+title: "pnuraMM: Mixed Models for Crop Science"
+version: 1.0.0
+date-released: 2026-12-03
 authors:
   - family-names: Hussain
     given-names: Waseem

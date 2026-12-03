@@ -62,7 +62,8 @@ The manuals start from what you want to know. A few of the questions they answer
 | Does my field have spatial trends, and which model should I use? | Spatial variability in the field |
 | Which covariance across environments, and which varieties are stable? | Many environments and G x E |
 | How do I predict untested lines, and how accurate is it? | Genomic prediction |
-| Where in the genome are the differences between my best lines? | Association mapping and haplotypes |
+| Where in the genome are the differences between my best lines? | Haplotypes |
+| Which genes control my trait, and where are they? | Association mapping |
 | How do I analyse counts with many zeros, or values below a detection limit? | Non-normal traits |
 | What is the economically optimal nitrogen rate? | Agronomy and economics |
 | I know a model from another package: how do I write it here? | Coming from another package |
