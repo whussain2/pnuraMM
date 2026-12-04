@@ -305,7 +305,7 @@ Never post your licence key in an issue or anywhere public.
 ## 💬 Help
 
 * **Questions and problems:** [open an issue](../../issues/new). Please don't attach confidential data or your key.
-* **Keys and everything else:** [waseemhussain@plantnura.com](mailto:waseemhussain@plantnura.com).
+* **Keys and everything else:** [research@plantnura.com](mailto:research@plantnura.com).
 * **What changed:** [CHANGELOG.md](CHANGELOG.md).
 
 ## 📝 Cite

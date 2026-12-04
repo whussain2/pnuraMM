@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 If you find a security problem in pnuraMM (for example a way to run code through a data file, or a weakness
-in how licence keys are checked), please email **waseemhussain@plantnura.com** with the subject
+in how licence keys are checked), please email **research@plantnura.com** with the subject
 "pnuraMM security" rather than opening a public issue. We reply within five working days and credit you in
 the changelog if you wish.
 

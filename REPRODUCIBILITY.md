@@ -18,7 +18,7 @@ manual gives the pnuraMM and R versions, the date and every check that passed.
 
 pnuraMM is distributed as ready-made packages for Windows, macOS and Linux. The source code is kept in a
 private repository. Reviewers of a paper that uses pnuraMM, and research collaborators, can ask for read
-access to the source of a given release: email **waseemhussain@plantnura.com** with the manuscript or project
+access to the source of a given release: email **research@plantnura.com** with the manuscript or project
 and the release you need.
 
 ## Benchmarks
