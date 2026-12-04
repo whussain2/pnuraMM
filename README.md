@@ -13,7 +13,7 @@
 [![Manuals](https://img.shields.io/badge/manuals-24%20%C2%B7%20~800%20pages-D65F0E?style=for-the-badge)](https://whussain2.github.io/pnuraMM/)
 [![Licence](https://img.shields.io/badge/licence-free%20for%20everyone-5E6670?style=for-the-badge)](LICENSE)
 
-**[Get it](#-get-pnuramm-in-three-steps)** ·
+**[Get it, free](#-get-pnuramm-in-three-steps)** ·
 **[See it](#-see-what-it-does)** ·
 **[Your model in plain words](#%EF%B8%8F-your-model-in-plain-words)** ·
 **[Why switch](#-why-switch)** ·
@@ -86,32 +86,60 @@ Free for everyone, including companies, with a personal key.
 
 ## 🚀 Get pnuraMM in three steps
 
+pnuraMM is **free for everyone**, including companies. You need a personal licence key: ask for it first, because
+it arrives by email (usually within two working days), and install the package meanwhile.
+
 ```mermaid
 flowchart LR
-    A["📦 1. Download<br/><i>from Releases, 1 minute</i>"] --> B["🔑 2. Request a free key<br/><i>pn_licence_request()</i>"]
-    B --> C["✅ 3. Activate it<br/><i>once, in R</i>"]
+    A["✉️ 1. Request your key<br/><i>email research@plantnura.com</i>"] --> B["📦 2. Install the package<br/><i>from Releases, 2 minutes</i>"]
+    B --> C["🔑 3. Activate the key<br/><i>once, in R</i>"]
     C --> D["🌱 Your first model"]
-    style A fill:#E7F6F4,stroke:#0F8F82,color:#1F2328
-    style B fill:#F3EEFA,stroke:#4A2A85,color:#1F2328
+    style A fill:#F3EEFA,stroke:#4A2A85,color:#1F2328
+    style B fill:#E7F6F4,stroke:#0F8F82,color:#1F2328
     style C fill:#FDF0E7,stroke:#D65F0E,color:#1F2328
     style D fill:#4A2A85,stroke:#4A2A85,color:#FFFFFF
 ```
 
-| Your computer | File from **[Releases](../../releases/latest)** |
+### ✉️ Step 1. Request your free key
+
+Send an email to **[research@plantnura.com](mailto:research@plantnura.com?subject=pnuraMM%20licence%20key%20request&body=Name%3A%0AEmail%3A%0AOrganisation%3A%0ACountry%3A%0AIntended%20use%3A%0A%0AI%20accept%20the%20pnuraMM%20licence%20terms.)** (the link opens a ready-made email) with:
+
+```text
+Subject: pnuraMM licence key request
+
+Name:
+Email:
+Organisation:         (company, institute, university, or "individual")
+Country:
+Intended use:         (crop and kind of analysis, one or two sentences)
+
+I accept the pnuraMM licence terms.
+```
+
+You receive your personal key, a line starting with `PMM1.`, by email. [How keys work →](https://whussain2.github.io/pnuraMM/manuals/getting-started.html#your-licence-key)
+
+### 📦 Step 2. Install the package
+
+Download the file for your computer from **[Releases](../../releases/latest)** (no compiler needed):
+
+| Your computer | File |
 |:--|:--|
 | 🪟 Windows (64-bit) | `pnuraMM_<version>.zip` |
-| 🍎 macOS, Apple silicon | `pnuraMM_<version>_macos-arm64.tgz` |
+| 🍎 macOS, Apple silicon (M1 and later) | `pnuraMM_<version>_macos-arm64.tgz` |
 | 🍏 macOS, Intel | `pnuraMM_<version>_macos-x86_64.tgz` |
 | 🐧 Linux (x86-64) | `pnuraMM_<version>_R_x86_64-pc-linux-gnu.tar.gz` |
 
 ```r
 install.packages(c("ggplot2", "rlang"))                                           # once
 install.packages("~/Downloads/pnuraMM_<version>_macos-arm64.tgz", repos = NULL)    # the file you downloaded
+```
 
+### 🔑 Step 3. Activate the key, then fit your first model
+
+```r
 library(pnuraMM)
-pn_licence_request(name = "Your Name", email = "you@example.org", organisation = "Your Institute",
-                   country = "Your Country", use = "What you will analyse")      # writes the email for you
-pn_licence("PMM1....")                                                            # when the key arrives, once
+pn_licence("PMM1....")              # paste the whole key from the email, once per computer
+pn_licence()                        # shows who the key is for and until when
 
 d <- subset(pn_example("drought"), environment == "Env1")      # an IRRI rainfed rice trial
 m <- pnura(data = d, trait = yield, fixed = list(rep),
