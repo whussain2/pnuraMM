@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Every message explained</h1>
 <h3 class="subtitle">Each message pnuraMM can give, what it means, and
 what to do</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -558,7 +558,7 @@ without reading the text:</p>
 <tbody>
 <tr class="odd">
 <td align="left">pnuramm_data_error</td>
-<td align="right">148</td>
+<td align="right">150</td>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_error</td>
@@ -566,7 +566,7 @@ without reading the text:</p>
 </tr>
 <tr class="odd">
 <td align="left">pnuramm_fit_error</td>
-<td align="right">23</td>
+<td align="right">24</td>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_licence_error</td>
@@ -578,7 +578,7 @@ without reading the text:</p>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_not_supported_yet</td>
-<td align="right">83</td>
+<td align="right">85</td>
 </tr>
 <tr class="odd">
 <td align="left">pnuramm_syntax_error</td>
@@ -612,7 +612,7 @@ exactly what you would see.</p>
 </div>
 <div id="every-message" class="section level2">
 <h2>Every message</h2>
-<p>All 759 messages of this version, by the part of pnuraMM that gives
+<p>All 764 messages of this version, by the part of pnuraMM that gives
 them. “…” stands for the names and numbers filled in from your call.
 Search this page for a few words of the message you saw.</p>
 <div id="agronomy" class="section level3">
@@ -2692,6 +2692,18 @@ singular, so desired gains cannot be turned into weights; use
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">Sequential Wald tests need the covariance of the fixed
+effects, which is kept for up to 2,000 estimable fixed effects; this
+model has more.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="even">
+<td align="left">The covariance of the fixed effects is singular, so
+sequential Wald tests cannot be formed; check for fixed terms that
+duplicate each other.</td>
+<td align="left"><code>fit_error</code></td>
+</tr>
+<tr class="odd">
 <td align="left">pn_compare() needs two fitted models from pnura().</td>
 <td align="left"><code>not_fitted</code></td>
 </tr>
@@ -3990,6 +4002,25 @@ random = list(name1 = effect(…), name2 = effect(…)).</td>
 <tr class="even">
 <td align="left"><code>trials</code> must name one numeric column of the
 data.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights</code> must name one numeric column of
+the data.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">Record weights are for one normal trait, for now.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Record weights go with error = units() only (no
+<code>by</code>, <code>across</code> or field()), for now.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="even">
+<td align="left">Record weights must be finite and above 0 for every
+record with a value of the trait.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="odd">
@@ -5294,69 +5325,65 @@ c(a, b); got <code>...</code>.</td>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">Record weights are for one normal trait, for now.</td>
-<td align="left"><code>not_supported_yet</code></td>
-</tr>
-<tr class="even">
 <td align="left">Record weights must be above 0, one per row of the
 data.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Models of the variance start from a model with one
 error variance (no units(by = ), field() or correlated errors), for
 now.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">pn_variance() takes a model from pnura() or one of its
 shortcuts.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>random</code> takes one column.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>robust</code> is TRUE or FALSE.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>df</code> is a number above 0.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Give <code>by</code>, <code>random</code> or
 <code>robust = TRUE</code>: what should the error variance depend
 on?</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>robust = TRUE</code> goes alone, for now (not
 with <code>by</code> or <code>random</code>).</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Column <code>...</code> has missing values in records
 with the trait.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">The columns of <code>by</code> are aliased (a level
 without records, or columns that repeat each other).</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">This variance model has no fixed dispersion effects
 (<code>by</code>).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">This variance model has no <code>random</code>
 term.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">From pn_variance(), ask for “dispersion”, “random”,
 “variance”, “weights”, “model” or “fit”.</td>
 <td align="left"><code>syntax_error</code></td>
@@ -5401,10 +5428,10 @@ relationship matrix.</td>
 </tbody>
 </table>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
 3 checks passed.</strong></p>
 <ul>
-<li>759 distinct messages collected from the source</li>
+<li>764 distinct messages collected from the source</li>
 <li>a misspelt column gives a typed pnuraMM error</li>
 <li>an unknown pattern gives a syntax error</li>
 </ul>
@@ -5414,7 +5441,7 @@ relationship matrix.</td>
 
 <p><a href="../pdf/pnuraMM_messages.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

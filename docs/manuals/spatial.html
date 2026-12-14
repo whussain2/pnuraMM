@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Spatial variability in the field</h1>
 <h3 class="subtitle">From a plain trial analysis to field models in
 every trial of a series, with genetic relationships, step by step</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -735,8 +735,8 @@ same column names in every model:</p>
 #&gt;   notes
 #&gt; 1</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">pn_get</span>(m0, <span class="st">&quot;heritability&quot;</span>)   <span class="co"># generalised heritability</span></span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 genotype   &lt;NA&gt;       0.3174</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 genotype   &lt;NA&gt;       0.3174 0.3174   0.3174</code></pre>
 <div class="readit">
 <p><strong>The variance table.</strong> <code>estimate</code> is the
 REML estimate; <code>se</code> its approximate standard error (from the
@@ -2653,12 +2653,12 @@ performance.</p>
 <p>With a pattern across trials, heritability and predictions are given
 for each trial (the <code>across</code> column):</p>
 <div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1" tabindex="-1"></a><span class="fu">pn_get</span>(g4a, <span class="st">&quot;heritability&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 genotype   ENV1       0.4825
-#&gt; 2 genotype   ENV2       0.4140
-#&gt; 3 genotype   ENV3       0.2795
-#&gt; 4 genotype   ENV4       0.2532
-#&gt; 5 genotype   ENV5       0.8403</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 genotype   ENV1       0.4825     NA       NA
+#&gt; 2 genotype   ENV2       0.4140     NA       NA
+#&gt; 3 genotype   ENV3       0.2795     NA       NA
+#&gt; 4 genotype   ENV4       0.2532     NA       NA
+#&gt; 5 genotype   ENV5       0.8403     NA       NA</code></pre>
 <div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" tabindex="-1"></a>pm <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(g4a, <span class="at">of =</span> genotype, <span class="at">across =</span> environment)</span>
 <span id="cb133-2"><a href="#cb133-2" tabindex="-1"></a><span class="fu">head</span>(pm, <span class="dv">6</span>)</span></code></pre></div>
 <pre><code>#&gt;   genotype environment mean    se
@@ -2938,7 +2938,7 @@ term; untested genotyped lines are then predicted too.</li>
 </table>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 07 December 2026.
 46 checks passed.</strong></p>
 <ul>
 <li>ENV2 is a grid of 6 x 86 = 516 plots</li>
@@ -3017,7 +3017,7 @@ trend. <em>Biometrics</em> 57:1138-1147.</p>
 
 <p><a href="../pdf/pnuraMM_spatial.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

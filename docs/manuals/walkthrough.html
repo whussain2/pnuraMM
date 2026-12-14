@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Walkthrough: every function</h1>
 <h3 class="subtitle">All 89 functions of pnuraMM, one by one, run on
 data and checked</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -936,7 +936,7 @@ fitting.</p>
 <p><strong>Usage</strong></p>
 <div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="fu">pnura</span>(data, trait, <span class="at">fixed =</span> <span class="cn">NULL</span>, <span class="at">random =</span> <span class="cn">NULL</span>, <span class="at">error =</span> <span class="cn">NULL</span>, <span class="at">type =</span> <span class="st">&quot;normal&quot;</span>, <span class="at">trials =</span> <span class="cn">NULL</span>, <span class="at">link =</span> <span class="cn">NULL</span>, </span>
 <span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>    <span class="at">dispersion =</span> <span class="cn">NULL</span>, <span class="at">approximation =</span> <span class="fu">c</span>(<span class="st">&quot;pql&quot;</span>, <span class="st">&quot;laplace&quot;</span>), <span class="at">fit =</span> <span class="cn">TRUE</span>, <span class="at">engine =</span> <span class="fu">c</span>(<span class="st">&quot;auto&quot;</span>, <span class="st">&quot;dense&quot;</span>, <span class="st">&quot;sparse&quot;</span>, </span>
-<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>        <span class="st">&quot;iterative&quot;</span>), <span class="at">hold =</span> <span class="cn">NULL</span>, <span class="at">start =</span> <span class="cn">NULL</span>, <span class="at">equal =</span> <span class="cn">NULL</span>) </span></code></pre></div>
+<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>        <span class="st">&quot;iterative&quot;</span>), <span class="at">hold =</span> <span class="cn">NULL</span>, <span class="at">start =</span> <span class="cn">NULL</span>, <span class="at">equal =</span> <span class="cn">NULL</span>, <span class="at">weights =</span> <span class="cn">NULL</span>) </span></code></pre></div>
 <p><strong>Arguments</strong></p>
 <table>
 <colgroup>
@@ -1110,6 +1110,19 @@ keeps the variance of <code>d</code> at a quarter of that of
 <code>a</code>. Only parameters of the same kind (variances,
 covariances, or correlations) can be kept equal.</td>
 </tr>
+<tr class="even">
+<td align="left"><code>weights</code></td>
+<td align="left">Optional: a numeric column of record weights (above 0).
+The error variance of record i is then s2 / w_i, with the scale s2
+estimated and reported as the error variance; for example weights = 1 /
+se^2 for means whose standard errors are known up to a common scale.
+With <code>hold = list(error = 1)</code> the scale is fixed at 1, so the
+error variances are known: 1 / w_i (a second stage on means with their
+own precision). For one normal trait with <code>error = units()</code>
+(no <code>by</code>, <code>across</code> or <code>field()</code>). The
+weights are kept in the model, so means, F tests, heritabilities and
+genome scans use them.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Value.</strong> An object of class
@@ -1187,8 +1200,8 @@ covariances, or correlations) can be kept equal.</td>
 #&gt; 4    error    correlation along rows      0.0903     0.08751       FALSE
 #&gt; 5    error correlation along columns      0.3387     0.07742       FALSE</code></pre>
 <div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a><span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 genotype   &lt;NA&gt;       0.8187</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 genotype   &lt;NA&gt;       0.8187 0.8154       NA</code></pre>
 <div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a><span class="fu">ran</span>(<span class="st">&quot;pn_get&quot;</span>)</span></code></pre></div>
 </div>
 <div id="pn_means" class="section level3">
@@ -4230,13 +4243,13 @@ drawn with <code>pn_plot()</code>.</p>
 <div class="sourceCode" id="cb202"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb202-1"><a href="#cb202-1" tabindex="-1"></a>drn <span class="ot">&lt;-</span> om<span class="sc">$</span>drone[om<span class="sc">$</span>drone<span class="sc">$</span>line <span class="sc">%in%</span> <span class="fu">sprintf</span>(<span class="st">&quot;L%03d&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>), ]</span>
 <span id="cb202-2"><a href="#cb202-2" tabindex="-1"></a>ct <span class="ot">&lt;-</span> <span class="fu">pn_curve_traits</span>(drn, <span class="at">trait =</span> canopy_cm, <span class="at">time =</span> day, <span class="at">geno =</span> line, <span class="at">env =</span> env, <span class="at">rep =</span> rep)</span>
 <span id="cb202-3"><a href="#cb202-3" tabindex="-1"></a><span class="fu">pn_get</span>(ct, <span class="st">&quot;heritability&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;          trait term heritability
-#&gt; 1    asymptote line  0.992903562
-#&gt; 2     midpoint line  0.000005418
-#&gt; 3        scale line  0.963426661
-#&gt; 4     max_rate line  0.974790294
-#&gt; 5 time_to_half line  0.639958273
-#&gt; 6         area line  0.995728330</code></pre>
+<pre><code>#&gt;          trait term heritability      piepho    standard
+#&gt; 1    asymptote line  0.992903562 0.992903562 0.992903562
+#&gt; 2     midpoint line  0.000005418 0.000005418 0.000005418
+#&gt; 3        scale line  0.963426661 0.963426661 0.963426690
+#&gt; 4     max_rate line  0.974790294 0.974790294 0.974790322
+#&gt; 5 time_to_half line  0.639958273 0.639958273 0.639958530
+#&gt; 6         area line  0.995728330 0.995728330 0.995728330</code></pre>
 <div class="sourceCode" id="cb204"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb204-1"><a href="#cb204-1" tabindex="-1"></a><span class="fu">ran</span>(<span class="st">&quot;pn_curve_traits&quot;</span>)</span></code></pre></div>
 </div>
 <div id="pn_perennial" class="section level3">
@@ -6443,7 +6456,7 @@ and kept on slides.</td>
 <div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="#cb306-1" tabindex="-1"></a>missing</span></code></pre></div>
 <pre><code>#&gt; character(0)</code></pre>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
 12 checks passed.</strong></p>
 <ul>
 <li>pn_licence_request() exists</li>
@@ -6468,7 +6481,7 @@ walkthrough</li>
 
 <p><a href="../pdf/pnuraMM_walkthrough.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

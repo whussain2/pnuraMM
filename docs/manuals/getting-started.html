@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Getting started</h1>
 <h3 class="subtitle">Install pnuraMM, request your licence key and fit
 your first model in five minutes</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -622,19 +622,19 @@ messages; install them once:</p>
 <tbody>
 <tr class="odd">
 <td align="left">Windows (64-bit)</td>
-<td align="left"><code>pnuraMM_1.0.0.zip</code></td>
+<td align="left"><code>pnuraMM_1.0.1.zip</code></td>
 </tr>
 <tr class="even">
 <td align="left">macOS, Apple silicon (M1 and later)</td>
-<td align="left"><code>pnuraMM_1.0.0_macos-arm64.tgz</code></td>
+<td align="left"><code>pnuraMM_1.0.1_macos-arm64.tgz</code></td>
 </tr>
 <tr class="odd">
 <td align="left">macOS, Intel</td>
-<td align="left"><code>pnuraMM_1.0.0_macos-x86_64.tgz</code></td>
+<td align="left"><code>pnuraMM_1.0.1_macos-x86_64.tgz</code></td>
 </tr>
 <tr class="even">
 <td align="left">Linux (x86-64)</td>
-<td align="left"><code>pnuraMM_1.0.0_R_x86_64-pc-linux-gnu.tar.gz</code></td>
+<td align="left"><code>pnuraMM_1.0.1_R_x86_64-pc-linux-gnu.tar.gz</code></td>
 </tr>
 </tbody>
 </table>
@@ -791,8 +791,8 @@ and ends with the log-likelihood, AIC and BIC.</p>
 #&gt; 4    error    correlation along rows      0.0903     0.08751       FALSE
 #&gt; 5    error correlation along columns      0.3387     0.07742       FALSE</code></pre>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 genotype   &lt;NA&gt;       0.8187</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 genotype   &lt;NA&gt;       0.8187 0.8154       NA</code></pre>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>top <span class="ot">&lt;-</span> <span class="fu">pn_means</span>(m, <span class="at">of =</span> genotype)</span>
 <span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">head</span>(top[<span class="fu">order</span>(<span class="sc">-</span>top<span class="sc">$</span>mean), ], <span class="dv">5</span>)</span></code></pre></div>
 <pre><code>#&gt;     genotype mean    se
@@ -1305,8 +1305,8 @@ mean to get a predicted genotype mean, or use
 #&gt; 1 genotype   124.643 3.046e-29 0.5 chi2(0) + 0.5 chi2(1)
 #&gt; 2    block     4.945 1.309e-02 0.5 chi2(0) + 0.5 chi2(1)</code></pre>
 <div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a><span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 genotype   &lt;NA&gt;       0.8187</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 genotype   &lt;NA&gt;       0.8187 0.8154       NA</code></pre>
 <div class="readit">
 <p><strong>lrt</strong>: each random term dropped in turn; the test uses
 the mixture of chi-squares that a variance at its boundary needs.
@@ -1994,7 +1994,7 @@ side-by-side manuals</td>
 </tbody>
 </table>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 04 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 07 December 2026.
 5 checks passed.</strong></p>
 <ul>
 <li>Env1 has 400 plots</li>
@@ -2009,7 +2009,7 @@ side-by-side manuals</td>
 
 <p><a href="../pdf/pnuraMM_getting-started.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

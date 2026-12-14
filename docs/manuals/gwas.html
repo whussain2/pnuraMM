@@ -479,7 +479,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h3 class="subtitle">Mixed-model genome scans from one marker to several
 loci, environments and traits, with thresholds, power and their
 checks</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -657,8 +657,8 @@ mean for every replicate of every season:</p>
 #&gt; 1 additive  variance   17.223 1.4769       FALSE
 #&gt; 2    error  variance    7.864 0.1511       FALSE</code></pre>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">pn_get</span>(m, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 additive   &lt;NA&gt;       0.9858</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 additive   &lt;NA&gt;       0.9858     NA       NA</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>scan <span class="ot">&lt;-</span> <span class="fu">pn_gwas</span>(m, <span class="at">markers =</span> Mi, <span class="at">map =</span> qc<span class="sc">$</span>map)</span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>scan</span></code></pre></div>
 <pre><code>#&gt; Genome scan of flowering: 4,985 tests; 9 below the Bonferroni 5% threshold (p &lt; 0.00001)
@@ -1344,7 +1344,7 @@ traits: <code>type = &quot;binomial&quot;</code>.</li>
 </ol>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
 22 checks passed.</strong></p>
 <ul>
 <li>370 lines x 5,000 SNPs</li>
@@ -1398,7 +1398,7 @@ The structure of haplotype blocks in the human genome. <em>Science</em>
 
 <p><a href="../pdf/pnuraMM_gwas.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

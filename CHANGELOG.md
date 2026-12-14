@@ -2,6 +2,19 @@
 
 What changed in each release of pnuraMM. Releases before 1.0.0 were development versions used in testing.
 
+## pnuraMM 1.0.1 (14 December 2026)
+
+- **Record weights and known error variances.** `pnura(weights = w)` gives record i the error variance
+  s² / wᵢ, with the scale estimated; add `hold = list(error = 1)` and the error variances are known (1 / wᵢ),
+  for a second stage on means with their own precision.
+- **Sequential Wald tests.** `pn_get(m, "wald_sequential")` tests each fixed term given only the terms written
+  before it in `fixed` (an analysis of variance with sequential sums of squares).
+- **Two more heritabilities.** `pn_get(m, "heritability")` adds Piepho's heritability and the classical
+  entry-mean heritability next to the Cullis one.
+- **Checked against ASReml-R 4.2, nlme and closed forms**, and explained in the manuals *Single trials*,
+  *Many environments and G x E*, *Results, figures and reports* and *versus ASReml-R*.
+- **Licence requests** now go to research@plantnura.com (`pn_licence_request()`).
+
 ## pnuraMM 1.0.0 (3 December 2026)
 
 The first public release.

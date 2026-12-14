@@ -479,7 +479,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h3 class="subtitle">From a genotype file to predictions for untested
 lines: checking markers, relationship matrices, GBLUP, cross-validation,
 environments, pedigrees and hybrids</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -904,8 +904,8 @@ about
 #&gt; 1 additive  variance   449740 70097       FALSE
 #&gt; 2    error  variance   516725 45124       FALSE</code></pre>
 <div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a><span class="fu">pn_get</span>(g1, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term across heritability
-#&gt; 1 additive   &lt;NA&gt;       0.8195</code></pre>
+<pre><code>#&gt;       term across heritability piepho standard
+#&gt; 1 additive   &lt;NA&gt;       0.8195     NA       NA</code></pre>
 <div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a>pa <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(g1, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;additive&quot;</span>)</span>
 <span id="cb42-2"><a href="#cb42-2" tabindex="-1"></a><span class="fu">nrow</span>(pa)</span></code></pre></div>
 <pre><code>#&gt; [1] 844</code></pre>
@@ -1149,11 +1149,11 @@ folds, same seed) for several prediction methods and ranks them:</p>
 #&gt; 4  weighted       weighted GBLUP, 2 rounds (effects)  0.5361 0.009546 -0.043100 0.010670
 #&gt; 5     major            3 major markers fixed + GBLUP  0.4745 0.011704 -0.104653 0.017286
 #&gt;   seconds recommended
-#&gt; 1   4.819        TRUE
-#&gt; 2   4.541       FALSE
-#&gt; 3   4.558       FALSE
-#&gt; 4  18.170       FALSE
-#&gt; 5  33.959       FALSE</code></pre>
+#&gt; 1   4.934        TRUE
+#&gt; 2   4.688       FALSE
+#&gt; 3   4.635       FALSE
+#&gt; 4  18.107       FALSE
+#&gt; 5  34.171       FALSE</code></pre>
 <div class="readit">
 <p>One row per method, best first: its mean predictive
 <code>ability</code> and standard error over the folds, the
@@ -1699,7 +1699,7 @@ one only when the gain is real).</li>
 </ol>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 07 December 2026.
 18 checks passed.</strong></p>
 <ul>
 <li>844 lines x 5,000 markers</li>
@@ -1740,7 +1740,7 @@ incorporating dominance and population specific marker effects.
 
 <p><a href="../pdf/pnuraMM_genomic-prediction.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

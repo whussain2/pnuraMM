@@ -480,7 +480,7 @@ measures</h1>
 <h3 class="subtitle">Traits measured again and again: correlated errors,
 random regression and growth curves for every genotype, traits read off
 curves, perennial crops</h3>
-<h4 class="date">pnuraMM 1.0.0</h4>
+<h4 class="date">pnuraMM 1.0.1</h4>
 
 
 <div id="TOC">
@@ -1022,13 +1022,13 @@ replicates, 10 flights):</p>
 #&gt; 5  E1  R1 L005     96.11    57.23 10.638 1.237    2.258        57.81 6485      TRUE
 #&gt; 6  E1  R1 L006     91.47    58.97 10.445 1.536    2.189        59.42 6019      TRUE</code></pre>
 <div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">pn_get</span>(ct, <span class="st">&quot;heritability&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;          trait term heritability
-#&gt; 1    asymptote line  0.994741710
-#&gt; 2     midpoint line  0.000005066
-#&gt; 3        scale line  0.966553589
-#&gt; 4     max_rate line  0.981760350
-#&gt; 5 time_to_half line  0.589667679
-#&gt; 6         area line  0.996603362</code></pre>
+<pre><code>#&gt;          trait term heritability      piepho    standard
+#&gt; 1    asymptote line  0.994741710 0.994741710 0.994741736
+#&gt; 2     midpoint line  0.000005066 0.000005066 0.000005066
+#&gt; 3        scale line  0.966553589 0.966553589 0.966553618
+#&gt; 4     max_rate line  0.981760350 0.981760350 0.981760350
+#&gt; 5 time_to_half line  0.589667679 0.589667679 0.589667933
+#&gt; 6         area line  0.996603362 0.996603362 0.996603362</code></pre>
 <div class="readit">
 <p><strong>Plots</strong>: for every plot, the fitted curve’s parameters
 (logistic: asymptote, midpoint, scale) and the traits read off it: the
@@ -1430,7 +1430,7 @@ season: <code>pn_spatiotemporal()</code>.</li>
 </ol>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.0, R 4.6.1, 03 December 2026.
+<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 07 December 2026.
 13 checks passed.</strong></p>
 <ul>
 <li>80 accessions</li>
@@ -1468,7 +1468,7 @@ salinity responses in rice. <em>Plant Physiol</em> 179:1795-1811.</p>
 
 <p><a href="../pdf/pnuraMM_longitudinal.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->
