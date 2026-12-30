@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">pnuraMM and sommer, side by side</h1>
 <h3 class="subtitle">The same analyses with both packages: the code and
 the estimates</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -566,9 +566,9 @@ every time the manual is built (versions at the end).</p>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genotype variance&quot;</span>, <span class="st">&quot;block variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> vs<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;           parameter pnuraMM sommer
-#&gt; 1 genotype variance  431861 431849
+#&gt; 1 genotype variance  431862 431849
 #&gt; 2    block variance   28499  28493
-#&gt; 3    error variance  193255 193260</code></pre>
+#&gt; 3    error variance  193254 193260</code></pre>
 </div>
 <div id="part-2.-four-environments-every-genetic-covariance-free" class="section level1">
 <h1>Part 2. Four environments, every genetic covariance free</h1>
@@ -612,8 +612,8 @@ variances agree to within 0.023%.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">parameter =</span> <span class="fu">c</span>(<span class="st">&quot;genomic variance&quot;</span>, <span class="st">&quot;error variance&quot;</span>),</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">summary</span>(s3)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;          parameter pnuraMM sommer
-#&gt; 1 genomic variance  434265 434022
-#&gt; 2   error variance  516726 516847</code></pre>
+#&gt; 1 genomic variance  434251 434022
+#&gt; 2   error variance  516732 516847</code></pre>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(p3, <span class="st">&quot;blup&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>bs <span class="ot">&lt;-</span> s3<span class="sc">$</span>uList[[<span class="dv">1</span>]]</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">cor</span>(bp<span class="sc">$</span>value, bs[<span class="fu">match</span>(bp<span class="sc">$</span>level, <span class="fu">rownames</span>(bs)), <span class="dv">1</span>])     <span class="co"># the genomic predictions of the two packages</span></span></code></pre></div>
@@ -689,15 +689,15 @@ gives a variance for each:</p>
 </div>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p6, <span class="st">&quot;varcomp&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;term&quot;</span>, <span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)], <span class="at">sommer =</span> <span class="fu">summary</span>(s6)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;   pnuraMM.term pnuraMM.parameter pnuraMM.estimate         sommer
-#&gt; 1     genotype          variance           134867  134874.502358
-#&gt; 2        block     variance Env1             8102    8107.943628
-#&gt; 3        block    variance Env10            10825   10824.789426
-#&gt; 4        block     variance Env3                0       0.008108
-#&gt; 5        block     variance Env6                0       0.008108
-#&gt; 6        error     variance Env1           535047  534900.442528
-#&gt; 7        error    variance Env10          1213154 1212941.918222
-#&gt; 8        error     variance Env3           340080  340292.503992
-#&gt; 9        error     variance Env6          1965411 1965573.704592</code></pre>
+#&gt; 1     genotype          variance   134866.1164564  134874.502358
+#&gt; 2        block     variance Env1     8101.5269898    8107.943628
+#&gt; 3        block    variance Env10    10825.4768360   10824.789426
+#&gt; 4        block     variance Env3        0.0002207       0.008108
+#&gt; 5        block     variance Env6        0.0002207       0.008108
+#&gt; 6        error     variance Env1   535056.0481049  534900.442528
+#&gt; 7        error    variance Env10  1213165.0285690 1212941.918222
+#&gt; 8        error     variance Env3   340067.8971490  340292.503992
+#&gt; 9        error     variance Env6  1965424.9576403 1965573.704592</code></pre>
 <div class="readit">
 <p>Where a block variance is at zero, pnuraMM reports exactly 0
 (<code>at_boundary</code>) and sommer a tiny positive number: the same
@@ -789,11 +789,11 @@ of the rainfed population:</p>
 </div>
 <div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p9, <span class="st">&quot;varcomp&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;term&quot;</span>, <span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)], <span class="at">sommer =</span> <span class="fu">summary</span>(s9)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;   pnuraMM.term     pnuraMM.parameter pnuraMM.estimate sommer
-#&gt; 1     genotype         variance ENV3            58098  58136
-#&gt; 2     genotype         variance ENV5           442922 -46575
-#&gt; 3     genotype covariance ENV3, ENV5           -46544 442933
-#&gt; 4        error         variance ENV3           931118 931073
-#&gt; 5        error         variance ENV5           512511 512506</code></pre>
+#&gt; 1     genotype         variance ENV3            58075  58136
+#&gt; 2     genotype         variance ENV5           442915 -46575
+#&gt; 3     genotype covariance ENV3, ENV5           -46525 442933
+#&gt; 4        error         variance ENV3           931145 931073
+#&gt; 5        error         variance ENV5           512515 512506</code></pre>
 </div>
 <div id="part-10.-relationship-matrices-a.mat-and-d.mat" class="section level1">
 <h1>Part 10. Relationship matrices: A.mat() and D.mat()</h1>
@@ -887,8 +887,8 @@ factor, or written <code>each(rep)</code> in <code>fixed</code>.</p>
 <h1>Part 13. F tests with Kenward-Roger degrees of freedom:
 wald_mmes()</h1>
 <div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="fu">pn_get</span>(p, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;   term df den_df f_value p_value
-#&gt; 1  rep  1   6.58  0.2728  0.6186</code></pre>
+<pre><code>#&gt;   term df den_df f_value p_value        method
+#&gt; 1  rep  1   6.58  0.2728  0.6186 kenward_roger</code></pre>
 <div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="fu">wald_mmes</span>(s, <span class="at">ssType =</span> <span class="st">&quot;conditional&quot;</span>, <span class="at">denDF =</span> <span class="st">&quot;kr&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt; Wald tests for fixed effects (conditional, denDF = kr)
 #&gt;     Df denDF     Wald  F.value p.value    
@@ -925,8 +925,8 @@ pnuraMM as <code>field(row, col)</code>:</p>
 <span id="cb52-4"><a href="#cb52-4" tabindex="-1"></a>                       va<span class="sc">$</span>estimate[va<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;correlation along columns&quot;</span>], va<span class="sc">$</span>estimate[va<span class="sc">$</span>parameter <span class="sc">==</span> <span class="st">&quot;correlation along rows&quot;</span>]),</span>
 <span id="cb52-5"><a href="#cb52-5" tabindex="-1"></a>           <span class="at">sommer =</span> <span class="fu">c</span>(vsa<span class="sc">$</span>estimate[<span class="dv">1</span>], vsa<span class="sc">$</span>estimate[<span class="dv">2</span>], vsa<span class="sc">$</span>estimate[<span class="dv">3</span>], vsa<span class="sc">$</span>estimate[<span class="dv">4</span>]))</span></code></pre></div>
 <pre><code>#&gt;                    quantity       pnuraMM        sommer
-#&gt; 1         genotype variance 2018576.70578 2018843.02410
-#&gt; 2            error variance  202178.19403  202136.13142
+#&gt; 1         genotype variance 2018581.59807 2018843.02410
+#&gt; 2            error variance  202177.46390  202136.13142
 #&gt; 3 correlation along columns       0.27520       0.27504
 #&gt; 4    correlation along rows       0.09319       0.09293</code></pre>
 <div class="caution" title="Keep ism(units) in sommer&#39;s residual">
@@ -960,7 +960,7 @@ plant correlated over time (AR1):</p>
 <div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">quantity =</span> <span class="fu">c</span>(<span class="st">&quot;error variance&quot;</span>, <span class="st">&quot;correlation between successive weeks&quot;</span>),</span>
 <span id="cb58-2"><a href="#cb58-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">pn_get</span>(p_rm, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">sommer =</span> <span class="fu">summary</span>(s_rm)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;                               quantity pnuraMM  sommer
-#&gt; 1                       error variance 23.3079 23.3032
+#&gt; 1                       error variance 23.3076 23.3032
 #&gt; 2 correlation between successive weeks  0.5805  0.5804</code></pre>
 <div class="readit">
 <p>The same estimates. Here the measurements are 1, 3, 5, 7 and 10 weeks
@@ -1053,8 +1053,8 @@ the two are the same model, and one converts into the other:</p>
 #&gt; 1                variance, week 1 21.2386 21.2288
 #&gt; 2                variance, week 3 22.4057 22.3990
 #&gt; 3                variance, week 5 29.3040 29.3005
-#&gt; 4                variance, week 7 26.0013 25.9988
-#&gt; 5               variance, week 10 20.2130 20.2046
+#&gt; 4                variance, week 7 26.0014 25.9988
+#&gt; 5               variance, week 10 20.2131 20.2046
 #&gt; 6 correlation of weeks 1 and next  0.7119  0.7118
 #&gt; 7 correlation of weeks 3 and next  0.6948  0.6947
 #&gt; 8 correlation of weeks 5 and next  0.4003  0.4001
@@ -1130,7 +1130,7 @@ allele frequency of at least 5%:</p>
 #&gt; S1_1532281   S1_1532281                 1.703                1.718</code></pre>
 <div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">markers =</span> <span class="fu">length</span>(lp), <span class="at">correlation =</span> <span class="fu">cor</span>(lp, scan_s[, <span class="dv">1</span>]), <span class="at">largest_difference =</span> <span class="fu">max</span>(<span class="fu">abs</span>(lp <span class="sc">-</span> scan_s[, <span class="dv">1</span>])))</span></code></pre></div>
 <pre><code>#&gt;            markers        correlation largest_difference 
-#&gt;          510.00000            0.99999            0.02961</code></pre>
+#&gt;          510.00000            0.99999            0.02959</code></pre>
 <div class="readit">
 <p>The two scans agree marker by marker (correlation 0.99999, largest
 difference 0.030 on the
@@ -1163,10 +1163,10 @@ of three runs):</p>
 <span id="cb77-13"><a href="#cb77-13" tabindex="-1"></a>tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">3</span>)</span>
 <span id="cb77-14"><a href="#cb77-14" tabindex="-1"></a>tt</span></code></pre></div>
 <pre><code>#&gt;                          model pnuraMM sommer
-#&gt; 1 trial with incomplete blocks   0.181  0.019
-#&gt; 2      four environments, free   0.013  0.027
-#&gt; 3  four environments, separate   0.011  0.025
-#&gt; 4                 genomic BLUP   0.019  0.055</code></pre>
+#&gt; 1 trial with incomplete blocks   0.243  0.018
+#&gt; 2      four environments, free   0.052  0.026
+#&gt; 3  four environments, separate   0.023  0.024
+#&gt; 4                 genomic BLUP   0.019  0.056</code></pre>
 <div class="readit">
 <p>Seconds per fit, both packages on the same computer, same data. Small
 models are fast in both.</p>
@@ -1366,14 +1366,14 @@ the matrix of all genotyped lines (manual <em>Genomic
 prediction</em>).</p>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 27 checks passed.</strong></p>
 <ul>
 <li>trial variances agree with sommer within 0.003%</li>
 <li>genetic and error variances in four environments agree with sommer
 within 0.02%</li>
 <li>the six genetic covariances agree with sommer</li>
-<li>genomic and error variances agree with sommer within 0.05%</li>
+<li>genomic and error variances agree with sommer within 0.04%</li>
 <li>genomic predictions correlate 1.00000 with sommer’s</li>
 <li>separate genetic variances agree with sommer within 0.00%</li>
 <li>main effect plus G x E: variances agree with sommer within
@@ -1414,7 +1414,7 @@ within 2%</li>
 
 <p><a href="../pdf/pnuraMM_versus-sommer.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

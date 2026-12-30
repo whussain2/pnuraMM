@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">pnuraMM, lme4 and nlme, side by side</h1>
 <h3 class="subtitle">The same analyses with each package: the code, the
 estimates and the log-likelihood</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -573,11 +573,11 @@ of the IRRI drought data.</p>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vp<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>           <span class="at">lme4 =</span> <span class="fu">c</span>(vl<span class="sc">$</span>vcov[<span class="fu">match</span>(<span class="fu">c</span>(<span class="st">&quot;genotype&quot;</span>, <span class="st">&quot;rep_block&quot;</span>, <span class="st">&quot;Residual&quot;</span>), vl<span class="sc">$</span>grp)], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(l))))</span></code></pre></div>
 <pre><code>#&gt;             parameter pnuraMM   lme4
-#&gt; 1   genotype variance  431861 431863
+#&gt; 1   genotype variance  431862 431863
 #&gt; 2      block variance   28499  28500
-#&gt; 3      error variance  193255 193254
+#&gt; 3      error variance  193254 193254
 #&gt; 4 REML log-likelihood   -3120  -3120</code></pre>
-<p>The variances agree to within 0.00031% and the REML log-likelihoods
+<p>The variances agree to within 0.00029% and the REML log-likelihoods
 to within 0.01.</p>
 <div class="readit" title="Reading across">
 <p><code>(1 | genotype)</code> in lme4 is
@@ -604,7 +604,7 @@ autoregressive pattern (AR1), as in nlme’s <code>corAR1</code>.</p>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vp2<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p2, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n2<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, phi, <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n2))))</span></code></pre></div>
 <pre><code>#&gt;                              parameter   pnuraMM      nlme
-#&gt; 1                       error variance   23.3079   23.3076
+#&gt; 1                       error variance   23.3076   23.3076
 #&gt; 2 correlation between successive times    0.5805    0.5805
 #&gt; 3                  REML log-likelihood -179.4653 -179.4653</code></pre>
 <div class="readit" title="Reading across">
@@ -621,10 +621,10 @@ reports it as a correlation directly.</p>
 <p>Here the two packages differ on purpose, and it is worth knowing
 why.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">pn_get</span>(p2, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;         term df den_df  f_value   p_value
-#&gt; 1        Tmt  1  14.46  15.0856 1.563e-03
-#&gt; 2     week_f  4  46.58 169.6971 3.856e-27
-#&gt; 3 Tmt:week_f  4  46.58   0.7183 5.837e-01</code></pre>
+<pre><code>#&gt;         term df den_df  f_value   p_value        method
+#&gt; 1        Tmt  1  14.46  15.0861 1.563e-03 kenward_roger
+#&gt; 2     week_f  4  46.58 169.6976 3.856e-27 kenward_roger
+#&gt; 3 Tmt:week_f  4  46.58   0.7183 5.837e-01 kenward_roger</code></pre>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">anova</span>(n2)</span></code></pre></div>
 <pre><code>#&gt; Denom. DF: 60 
 #&gt;             numDF F-value p-value
@@ -693,7 +693,7 @@ trials. In nlme
 <span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n5)), <span class="fu">as.numeric</span>(<span class="fu">VarCorr</span>(n5)[<span class="dv">1</span>, <span class="dv">1</span>])))</span></code></pre></div>
 <pre><code>#&gt;              quantity pnuraMM   nlme
 #&gt; 1 REML log-likelihood   -9692  -9692
-#&gt; 2   genotype variance  139055 139082</code></pre>
+#&gt; 2   genotype variance  139080 139082</code></pre>
 </div>
 <div id="part-6.-yes-or-no-glmer-and-the-laplace-approximation" class="section level1">
 <h1>Part 6. Yes or no: glmer and the Laplace approximation</h1>
@@ -778,7 +778,7 @@ pnuraMM with <code>field(pattern = &quot;matern&quot;)</code> at smoothness 0.5
 <span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(p8, <span class="st">&quot;error&quot;</span>), <span class="fu">pn_par</span>(p8, <span class="st">&quot;error&quot;</span>, <span class="st">&quot;range&quot;</span>), <span class="fu">pn_get</span>(p8, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
 <span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n8<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">coef</span>(n8<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>), <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n8))))</span></code></pre></div>
 <pre><code>#&gt;              quantity     pnuraMM        nlme
-#&gt; 1      error variance 222691.8376 222691.0937
+#&gt; 1      error variance 222691.0868 222691.0937
 #&gt; 2               range      0.5455      0.5455
 #&gt; 3 REML log-likelihood  -1552.4459  -1552.4459</code></pre>
 <div class="readit" title="Reading across">
@@ -883,9 +883,9 @@ differ:</p>
 <span id="cb41-4"><a href="#cb41-4" tabindex="-1"></a>           <span class="at">pnuraMM_lower =</span> ci_p<span class="sc">$</span>lower, <span class="at">pnuraMM_upper =</span> ci_p<span class="sc">$</span>upper,</span>
 <span id="cb41-5"><a href="#cb41-5" tabindex="-1"></a>           <span class="at">lme4_lower =</span> ci_l[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>, <span class="at">lme4_upper =</span> ci_l[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div>
 <pre><code>#&gt;                          variance estimate pnuraMM_lower pnuraMM_upper lme4_lower
-#&gt; sd_(Intercept)|genotype  genotype   431861        336715        553811     334408
+#&gt; sd_(Intercept)|genotype  genotype   431862        336715        553811     334408
 #&gt; sd_(Intercept)|rep_block    block    28499          7045        111514       4996
-#&gt; sigma                       error   193255        158718        238598     159219
+#&gt; sigma                       error   193254        158718        238598     159219
 #&gt;                          lme4_upper
 #&gt; sd_(Intercept)|genotype      550247
 #&gt; sd_(Intercept)|rep_block      76867
@@ -1130,7 +1130,7 @@ the same:</p>
 <span id="cb66-4"><a href="#cb66-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vcar<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(p_car, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
 <span id="cb66-5"><a href="#cb66-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n_car<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">unname</span>(phi)<span class="sc">^</span><span class="dv">2</span>, <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_car))))</span></code></pre></div>
 <pre><code>#&gt;                      quantity   pnuraMM      nlme
-#&gt; 1              error variance   23.3781   23.3780
+#&gt; 1              error variance   23.3780   23.3780
 #&gt; 2 correlation two weeks apart    0.6023    0.6023
 #&gt; 3         REML log-likelihood -179.8296 -179.8296</code></pre>
 <div class="readit">
@@ -1163,9 +1163,9 @@ with <code>correlation = corAR1()</code>, in pnuraMM a random
 <span id="cb69-3"><a href="#cb69-3" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">VarCorr</span>(n_pa)[<span class="dv">1</span>, <span class="dv">1</span>]), n_pa<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span>, <span class="fu">coef</span>(n_pa<span class="sc">$</span>modelStruct<span class="sc">$</span>corStruct, <span class="at">unconstrained =</span> <span class="cn">FALSE</span>),</span>
 <span id="cb69-4"><a href="#cb69-4" tabindex="-1"></a>                    <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_pa))))</span></code></pre></div>
 <pre><code>#&gt;                              quantity     pnuraMM        nlme
-#&gt; 1                      plant variance   14.853287   14.853000
-#&gt; 2                      error variance    8.977869    8.977847
-#&gt; 3 error correlation, successive weeks   -0.007963   -0.007961
+#&gt; 1                      plant variance   14.853265   14.853000
+#&gt; 2                      error variance    8.977847    8.977847
+#&gt; 3 error correlation, successive weeks   -0.007961   -0.007961
 #&gt; 4                 REML log-likelihood -174.137597 -174.137597</code></pre>
 <div class="readit">
 <p>Once the plant effect takes the lasting differences between plants,
@@ -1192,9 +1192,9 @@ pnuraMM reports the two variances:</p>
 <span id="cb72-4"><a href="#cb72-4" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(v_en<span class="sc">$</span>estimate[v_en<span class="sc">$</span>parameter <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;variance&quot;</span>, <span class="st">&quot;range&quot;</span>, <span class="st">&quot;nugget variance&quot;</span>)], <span class="fu">pn_get</span>(p_en, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik),</span>
 <span id="cb72-5"><a href="#cb72-5" tabindex="-1"></a>           <span class="at">nlme =</span> <span class="fu">c</span>(n_en<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> cs_en[[<span class="st">&quot;nugget&quot;</span>]]), cs_en[[<span class="st">&quot;range&quot;</span>]], n_en<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> cs_en[[<span class="st">&quot;nugget&quot;</span>]], <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(n_en))))</span></code></pre></div>
 <pre><code>#&gt;              quantity     pnuraMM        nlme
-#&gt; 1      field variance 107070.2109 107069.0722
+#&gt; 1      field variance 107069.0981 107069.0722
 #&gt; 2               range      0.8861      0.8861
-#&gt; 3     nugget variance 116361.8222 116363.5960
+#&gt; 3     nugget variance 116363.5696 116363.5960
 #&gt; 4 REML log-likelihood  -1552.3403  -1552.3403</code></pre>
 <div class="readit">
 <p>nlme’s total variance times one minus its nugget share is pnuraMM’s
@@ -1259,9 +1259,9 @@ of three runs):</p>
 <span id="cb76-13"><a href="#cb76-13" tabindex="-1"></a>tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="fu">round</span>(tt[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>], <span class="dv">3</span>)</span>
 <span id="cb76-14"><a href="#cb76-14" tabindex="-1"></a>tt</span></code></pre></div>
 <pre><code>#&gt;                          model pnuraMM lme4 or nlme
-#&gt; 1 trial with incomplete blocks   0.180        0.009
-#&gt; 2                random slopes   0.009        0.012
-#&gt; 3     variance per environment   0.008        0.026</code></pre>
+#&gt; 1 trial with incomplete blocks   0.238        0.008
+#&gt; 2                random slopes   0.015        0.011
+#&gt; 3     variance per environment   0.011        0.026</code></pre>
 <div class="readit">
 <p>Seconds per fit. On small models all three packages are fast; the
 differences that matter appear with structured covariances, relationship
@@ -1428,12 +1428,12 @@ shows whether it earns it. In lme4 this model needs one term per trial,
 pnuraMM it is one word.</p>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 32 checks passed.</strong></p>
 <ul>
 <li>variances agree with lme4 within 0.000%</li>
 <li>REML log-likelihoods agree with lme4 within 0.01</li>
-<li>variance and correlation agree with nlme within 0.001%</li>
+<li>variance and correlation agree with nlme within 0.000%</li>
 <li>REML log-likelihoods agree with nlme within 0.01</li>
 <li>pnuraMM’s denominator degrees of freedom are below the residual 60
 that nlme uses</li>
@@ -1487,7 +1487,7 @@ nlme</li>
 
 <p><a href="../pdf/pnuraMM_versus-lme4-nlme.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Every message explained</h1>
 <h3 class="subtitle">Each message pnuraMM can give, what it means, and
 what to do</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -558,7 +558,7 @@ without reading the text:</p>
 <tbody>
 <tr class="odd">
 <td align="left">pnuramm_data_error</td>
-<td align="right">150</td>
+<td align="right">162</td>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_error</td>
@@ -566,7 +566,7 @@ without reading the text:</p>
 </tr>
 <tr class="odd">
 <td align="left">pnuramm_fit_error</td>
-<td align="right">24</td>
+<td align="right">27</td>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_licence_error</td>
@@ -574,15 +574,15 @@ without reading the text:</p>
 </tr>
 <tr class="odd">
 <td align="left">pnuramm_not_fitted</td>
-<td align="right">15</td>
+<td align="right">18</td>
 </tr>
 <tr class="even">
 <td align="left">pnuramm_not_supported_yet</td>
-<td align="right">85</td>
+<td align="right">89</td>
 </tr>
 <tr class="odd">
 <td align="left">pnuramm_syntax_error</td>
-<td align="right">488</td>
+<td align="right">532</td>
 </tr>
 </tbody>
 </table>
@@ -612,7 +612,7 @@ exactly what you would see.</p>
 </div>
 <div id="every-message" class="section level2">
 <h2>Every message</h2>
-<p>All 764 messages of this version, by the part of pnuraMM that gives
+<p>All 830 messages of this version, by the part of pnuraMM that gives
 them. “…” stands for the names and numbers filled in from your call.
 Search this page for a few words of the message you saw.</p>
 <div id="agronomy" class="section level3">
@@ -779,7 +779,7 @@ fit.</td>
 </tr>
 <tr class="even">
 <td align="left">From pn_censored(), ask for “fixed”, “varcomp”,
-“random”, “means” or “fit”.</td>
+“random”, “means”, “vcov” or “fit”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 </tbody>
@@ -928,7 +928,7 @@ now.</td>
 </tr>
 <tr class="odd">
 <td align="left">From pn_competition(), ask for “varcomp”, “genotypes”,
-“blue”, “blup” or “fit”.</td>
+“blue”, “blup”, “wald” or “fit”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 </tbody>
@@ -1035,11 +1035,11 @@ TRUE).</td>
 </tr>
 <tr class="even">
 <td align="left">The server refused access (…) to …: log in with
-pn_connect(…, token =) or check your rights.</td>
+pn_connect(…, token =) or check your rights….</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="odd">
-<td align="left">Not found on this server (404): …</td>
+<td align="left">Not found on this server (404): ……</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="even">
@@ -1049,7 +1049,7 @@ again later or with a smaller page_size in pn_connect().</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="odd">
-<td align="left">The server answered … for ….</td>
+<td align="left">The server answered … for …….</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="even">
@@ -1214,27 +1214,45 @@ positions.</td>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">“vcov” needs a fitted model from pnura().</td>
+<td align="left"><code>not_fitted</code></td>
+</tr>
+<tr class="even">
+<td align="left">This fit keeps no covariance of its variance
+parameters.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="odd">
+<td align="left">“pev” needs a fitted model from pnura().</td>
+<td align="left"><code>not_fitted</code></td>
+</tr>
+<tr class="even">
 <td align="left">From a connection, ask for “calls”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">For the result of pn_choose_spatial(by = ), ask for
 “choice”, or take one trial with x[[“trial”]].</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>x</code> must be a model from pnura().</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>what</code> must be one name, for example
 “terms”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">This model was not chosen by pn_choose_spatial() or
 pn_choose_rank(); it has no table of candidates.</td>
 <td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">“surface” needs a fitted model; this one was only
+checked (fit = FALSE).</td>
+<td align="left"><code>not_fitted</code></td>
 </tr>
 <tr class="even">
 <td align="left">“…” needs a fitted model; this one was only checked
@@ -1299,48 +1317,51 @@ sparse engine, and the dense engine is limited to ….</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
 <tr class="odd">
+<td align="left">This model would need about … on the dense engine (…
+records), and this computer has … free. Fit it with engine = “sparse” if
+the sparse engine can (pn_size() says), on fewer records, or on a
+computer with more memory (options(pnuramm.mem_check = FALSE) tries
+anyway).</td>
+<td align="left"><code>fit_error</code></td>
+</tr>
+<tr class="even">
 <td align="left">Term “…”: <code>kin</code> together with
 <code>within</code> is fitted for one factor nested in one factor.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Term “…”: a pedigree of … individuals is fitted by the
 equations engine only; this model needs the dense engine.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Term “…”: a smooth curve needs at least 4 distinct
 values of <code>...</code>.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Term “…”: both relationship matrices must be positive
 definite (add a small value to their diagonals).</td>
 <td align="left"><code>fit_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Term “…”: some levels are missing from the relationship
 matrices.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Term “…”: the Kronecker form of the iterative engine
 needs both factors in every record.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Term “…”: every record has a missing level of ….</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Column <code>...</code> must hold row or column numbers
 for field().</td>
 <td align="left"><code>data_error</code></td>
-</tr>
-<tr class="odd">
-<td align="left">units() with both <code>by</code> and
-<code>across</code> is not fitted yet.</td>
-<td align="left"><code>not_supported_yet</code></td>
 </tr>
 <tr class="even">
 <td align="left">units(across = …, on = …) needs at most one record for
@@ -1373,30 +1394,35 @@ each … of each ….</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left">Column <code>...</code> must be numbers (days) or dates
+(Date, or text such as “2026-06-01”).</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
 <td align="left">Scores must lie between 0 and <code>scale</code>
 (…).</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">A plot has two scores at the same time: give
 <code>plot</code> (or <code>rep</code>/<code>block</code>) so that every
 plot is told apart.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Heritability needs geno_is = “random”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">From pn_disease(), ask for “plots”, “genotypes”,
 “heritability” or “models”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>name</code> is one column name.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Two plots share a row and column (within a trial): give
 <code>by</code> for trials.</td>
 <td align="left"><code>data_error</code></td>
@@ -1481,24 +1507,29 @@ compare fewer levels.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="even">
+<td align="left"><code>baseline</code> is one level of <code>...</code>:
+….</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
 <td align="left">For a curve, <code>cost</code> is the cost of one unit
 of the dose (one number).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>fixed_cost</code> is one number.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>doses</code> are numbers of 0 or more.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">From pn_profit() on a pnura() model, ask for
 “budget”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">From pn_profit() on a curve, ask for “curve”, “optimum”
 or “groups”.</td>
 <td align="left"><code>syntax_error</code></td>
@@ -1724,8 +1755,9 @@ please rename them.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="odd">
-<td align="left">field() errors with several traits are not fitted
-yet.</td>
+<td align="left">With several traits, field() errors are fitted as an
+AR1 x AR1 field of one trial without a nugget (field(row, col)), for
+now.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
 <tr class="even">
@@ -2674,6 +2706,22 @@ singular, so desired gains cannot be turned into weights; use
 <code>weights</code>.</td>
 <td align="left"><code>fit_error</code></td>
 </tr>
+<tr class="even">
+<td align="left">The model has no random term across traits or
+environments; “pev” is for terms such as effect(line, across =
+trait).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Name <code>across</code> (the factor the effects of
+<code>...</code> vary across).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">The prediction-error covariance is computed for up to
+3000 predictions.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -3279,9 +3327,9 @@ no means to predict.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
-<td align="left"><code>across = ...</code> must be a fixed factor, or
-the <code>across</code> factor of a random term of
-<code>...</code>.</td>
+<td align="left"><code>across = ...</code> must be a fixed factor, a
+random term of its own, or the <code>across</code> factor of a random
+term of <code>...</code>.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
@@ -3342,6 +3390,15 @@ them).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
+<td align="left"><code>within</code> is TRUE or FALSE.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>within = TRUE</code> (a variance between results
+of one study) goes with heterogeneity = TRUE and method = “REML”.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left">Every result needs a sampling variance (or standard
 error) above 0.</td>
 <td align="left"><code>data_error</code></td>
@@ -3361,8 +3418,18 @@ studies.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="even">
+<td align="left">The covariance of the estimates is given for one
+heterogeneity variance (not with <code>within</code>).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">The small-study test is for a pairwise analysis without
+moderators, of 3 results or more.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left">From pn_meta(), ask for “summary”, “heterogeneity”,
-“studies”, “model” or “fit”.</td>
+“studies”, “vcov”, “bias”, “model” or “fit”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 </tbody>
@@ -3470,6 +3537,37 @@ across the traits.</td>
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td align="left">A curve of your own is a list with <code>par</code>
+(the parameter names) and <code>f</code>, a function(x, p) of the dose
+and the parameters, plus <code>start</code> (starting values, or a
+function(x, y)).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">The curve’s parameter names must be different.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">A curve of your own needs <code>start</code>: starting
+values for …, or a function(x, y) that returns them.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>start</code> needs … numbers, one for each of
+….</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">The curve’s <code>f</code> must return one number for
+each dose.</td>
+<td align="left"><code>fit_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>curve</code> is one of …, or a curve of your own:
+list(par = , f = , start = ).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
 <tr class="odd">
 <td align="left"><code>treatment</code> takes one column.</td>
 <td align="left"><code>syntax_error</code></td>
@@ -3746,30 +3844,36 @@ the cells.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
-<td align="left"><code>ranges</code> are numbers above 0.</td>
+<td align="left"><code>ranges</code> are numbers above 0, or
+“reml”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
-<td align="left">No range could be fitted; try other <code>ranges</code>
-or a larger <code>cell</code>.</td>
+<td align="left">No range could be fitted; try a larger
+<code>cell</code>.</td>
 <td align="left"><code>fit_error</code></td>
 </tr>
 <tr class="even">
+<td align="left">No range could be fitted (none converged); try other
+<code>ranges</code> or a larger <code>cell</code>.</td>
+<td align="left"><code>fit_error</code></td>
+</tr>
+<tr class="odd">
 <td align="left">Too many cells for the covariance of the cell means;
 use a larger <code>cell</code>.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">From pn_onfarm(), ask for “response”, “field”, “ranges”
 or “model”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">For an on-farm trial, <code>what</code> is “response”
 or “pays”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Give <code>price</code> (and <code>cost</code>) to
 pn_onfarm() for the map of where the treatment pays.</td>
 <td align="left"><code>syntax_error</code></td>
@@ -3928,55 +4032,87 @@ field() errors.</td>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left"><code>starts</code> is a whole number of at least
+1.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left"><code>engine</code> is “auto” (the default: pnuraMM
 chooses), “dense”, “sparse” or “iterative”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>data</code> has no rows.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>trait</code> is missing: name the response
 column, for example trait = yield.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>type</code> takes one distribution for one trait;
 with several traits, one per trait.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>approximation</code> is for non-normal traits
 (binomial, count, negative binomial, gamma).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Ordered scores have no dispersion to choose.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Ordered scores take link = “logit” (cumulative logit,
 the default) or “probit” (cumulative probit).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>link</code> and <code>dispersion</code> are for
 non-normal traits; type = “…” has neither to choose.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cross() needs at least two columns.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">each() takes one numeric column: a separate mean for
 each of its values, for example each(day).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>fixed</code> takes column names, cross(), each()
 and covariate(); <code>...</code> is none of these.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">covariate(cross()): <code>...</code> must be a numeric
+column.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">covariate(…, poly = ): <code>...</code> must be
+numeric.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">covariate(…, poly = …) needs more than … distinct
+values.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">In <code>random</code>, field() takes pattern =
+“psanova” (a smooth trend); a field of errors goes in
+<code>error</code>.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Name the smooth field in <code>random</code>, for
+example random = list(trend = field(row, col, pattern =
+“psanova”)).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
@@ -3985,37 +4121,63 @@ for example random = list(geno = effect(geno)).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left">effect(columns = ): … … not in the data.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">effect(columns = ) needs numeric columns without
+missing values.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">overlay(): … … not in the data.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>at</code>: … is not a column of the data.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>at</code>: … … not a level of ….</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
 <td align="left"><code>error</code> must be one field() or units()
 term.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Two random terms are both called “…”. Give each a name:
 random = list(name1 = effect(…), name2 = effect(…)).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>trials</code> is only used with type = “binomial”
 (successes out of trials).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>trials</code> must name one numeric column of the
 data.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>weights</code> must name one numeric column of
 the data.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Record weights are for one normal trait, for now.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
+<tr class="even">
+<td align="left"><code>weights</code> and units(known = ) both set the
+error variances: give one of them.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
 <tr class="odd">
-<td align="left">Record weights go with error = units() only (no
-<code>by</code>, <code>across</code> or field()), for now.</td>
+<td align="left">Record weights do not go with field(per_trial = )
+yet.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
 <tr class="even">
@@ -4082,86 +4244,132 @@ measured repeatedly, for example on = plot.</td>
 <td align="left"><code>data_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left">units(known = ) needs a … x … matrix, one row and
+column for each record of the data, in order.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
 <td align="left"><code>...</code> must be a named list of numbers, one
 vector per term, for example … = list(error = …).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>...</code> names …, which is not a random term of
 this model nor “error”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Parameters of term “…” cannot be …: its pattern (…) is
 estimated on another scale than the one reported.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>...</code> gives … value… for “…”, which has …
 parameter…: ….</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">A starting value of a variance must be positive
 (“…”).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">A starting value of a correlation is outside its
 allowed range (“…”).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">In <code>equal</code>, “…” needs a positive multiplier,
 such as “0.5 * gca”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>equal</code> ties parameters of different kinds
 in “…” (…); only variances with variances, covariances with covariances,
 or correlations with correlations, can be kept equal.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>equal</code> names “…” for one parameter only;
 give the same name to the parameters of other terms to keep them
 equal.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>equal</code> ties parameters of different kinds
 under “…” (…); only variances with variances, covariances with
 covariances, or correlations with correlations, can be kept equal.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Parameters of term “…” cannot be held: its pattern is
 estimated on another scale than the one reported.</td>
 <td align="left"><code>not_supported_yet</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>hold</code> gives … value… for “…”, which has …
 parameter…: ….</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">In “…”, … is held at 1 to fix the scale of the product
 of two patterns; give NA for it.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">A variance held in <code>hold</code> must be positive
 (“…”).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">A correlation held in <code>hold</code> is outside its
 allowed range (“…”).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">A parameter cannot be both held and kept equal to
 another (“…”: …).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="psanova" class="section level3">
+<h3>psanova</h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Message</th>
+<th align="left">Class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">field(pattern = “psanova”) needs at least two different
+rows and two different columns.</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">Column <code>...</code> must hold row or column numbers
+for field(pattern = “psanova”).</td>
+<td align="left"><code>data_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">“surface” is for a model with a smooth field, random =
+list(trend = field(row, col, pattern = “psanova”)).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">There is no smooth field called “…”.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>grid</code> is two numbers: how many points along
+the columns and along the rows, for example grid = c(100, 100).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 </tbody>
@@ -4554,6 +4762,28 @@ please rename it.</td>
 </tbody>
 </table>
 </div>
+<div id="size" class="section level3">
+<h3>size</h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Message</th>
+<th align="left">Class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">pn_size() takes a model from pnura() (fitted or written
+with fit = FALSE).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div id="soilmap" class="section level3">
 <h3>soilmap</h3>
 <table>
@@ -4839,6 +5069,36 @@ columns, so levels can be matched.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left">effect(columns = ) takes no factor: the columns are the
+design.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>columns</code> names the data columns that make
+up the term, for example columns = c(m1, m2) or a character vector.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">overlay() needs two or more factors whose levels are
+the same individuals, for example overlay(female, male).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left">A term from … is fitted on its own (one variance), for
+now.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="odd">
+<td align="left">across = c(effect(u), effect(u, slope_on = x)) is
+fitted for one unit with an intercept and one slope, for now.</td>
+<td align="left"><code>not_supported_yet</code></td>
+</tr>
+<tr class="even">
+<td align="left">Effects across several terms take pattern = “free”:
+every variance and covariance.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
 <td align="left">effect() needs the factor that is random, for example
 effect(geno).</td>
 <td align="left"><code>syntax_error</code></td>
@@ -4873,6 +5133,26 @@ across = list(trait = “free”, env = “factor”).</td>
 co-vary across …? For example pattern = “separate” (see
 pn_patterns()).</td>
 <td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>at</code> names a factor and its levels, for
+example at = c(site = c(“A”, “B”)).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>at</code> names one factor, for example at =
+c(site = c(“A”, “B”)).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>at</code> needs one or more different
+levels.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>at</code> is used with a plain effect(x), for
+now.</td>
+<td align="left"><code>not_supported_yet</code></td>
 </tr>
 <tr class="even">
 <td align="left">Use either <code>across</code> (correlated across
@@ -5089,23 +5369,42 @@ more (the spline’s segments; default up to 10).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
+<td align="left"><code>knots</code> is “values”: a knot at every
+distinct value (the cubic smoothing spline of Verbyla et al. 1999).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Give <code>segments</code> or <code>knots</code>, not
+both.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left"><code>segments</code> goes with smooth = TRUE.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left"><code>knots</code> goes with smooth = TRUE.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left"><code>distance</code> is “order” (neighbouring levels
 are one step apart) or “value” (the numbers themselves give the
 distances).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>distance</code> is only used with pattern =
 “ar1”, “gaussian”, “spherical” or “circular”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">covariate() needs a numeric column, for example
 covariate(stand_count).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">cross() inside covariate() needs two or more numeric
+columns, for example covariate(cross(nitrogen, rain)).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
@@ -5114,6 +5413,16 @@ covariate(stand_count).</td>
 </tr>
 <tr class="odd">
 <td align="left"><code>by</code> takes one factor.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>poly</code> must be a whole number of 1 or more:
+the degree of the orthogonal polynomial.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>poly</code> goes with one column, not a
+product.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="even">
@@ -5141,8 +5450,38 @@ and <code>anisotropy</code>.</td>
 <tr class="even">
 <td align="left">In field(), <code>pattern</code> is “ar1”
 (autoregressive along rows and columns), “matern” (correlation falling
-with the distance between plots) or “smooth” (two-dimensional
-splines).</td>
+with the distance between plots), “smooth” (two-dimensional splines) or,
+in <code>random</code>, “psanova” (the smooth trend of SpATS).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">field(pattern = “psanova”) takes <code>segments</code>,
+<code>degree</code> and <code>penalty</code> only.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>segments</code> is a whole number, or two: c(col
+= 10, row = 10).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Name the two <code>segments</code> col and row: c(col =
+10, row = 10).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>degree</code> is the degree of the B-splines, a
+whole number (3: cubic).</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>penalty</code> is the order of the difference
+penalty: 1, 2 or 3.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>degree</code> and <code>penalty</code> are used
+with pattern = “psanova”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
@@ -5186,51 +5525,76 @@ row) or “columns” (one for every column).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
 <tr class="odd">
+<td align="left">units(known = ) takes no <code>by</code>,
+<code>across</code>, <code>pattern</code> or <code>on</code>: the matrix
+says it all.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>known</code> must be a square numeric matrix: the
+error covariance of the records, in the order of the data.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>known</code> must be symmetric.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="even">
 <td align="left">In units(), <code>by</code>, <code>across</code> and
 <code>on</code> each take one column.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>across = ...</code> needs a pattern, for example
 pattern = “ar1” or “free”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Errors cannot follow the “…” pattern; use “separate”,
 “uniform”, “free” or “ar1”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>pattern</code> needs <code>across</code>: across
 what are the errors correlated?</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>on</code> is only used with <code>across</code>:
 it names the unit measured repeatedly.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>separate_var</code> is only used with
 <code>across</code>; for a variance per group use units(by = …).</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>by</code> and <code>across</code> must be
 different columns.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
+<tr class="odd">
+<td align="left"><code>order</code> is only used with pattern
+“ante”.</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
 <tr class="even">
+<td align="left"><code>order</code> must be a whole number of 1 or more:
+on how many levels before it does each level depend?</td>
+<td align="left"><code>syntax_error</code></td>
+</tr>
+<tr class="odd">
 <td align="left"><code>bands</code> is only used with pattern
 “banded”.</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>bands</code> must be a whole number of 1 or more:
 up to how many steps apart are levels correlated?</td>
 <td align="left"><code>syntax_error</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cross() is used inside effect() or in
 <code>fixed</code>, for example effect(cross(female, male)).</td>
 <td align="left"><code>syntax_error</code></td>
@@ -5428,10 +5792,10 @@ relationship matrix.</td>
 </tbody>
 </table>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 3 checks passed.</strong></p>
 <ul>
-<li>764 distinct messages collected from the source</li>
+<li>830 distinct messages collected from the source</li>
 <li>a misspelt column gives a typed pnuraMM error</li>
 <li>an unknown pattern gives a syntax error</li>
 </ul>
@@ -5441,7 +5805,7 @@ relationship matrix.</td>
 
 <p><a href="../pdf/pnuraMM_messages.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

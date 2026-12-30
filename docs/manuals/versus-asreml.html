@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">pnuraMM and ASReml-R, side by side</h1>
 <h3 class="subtitle">Every ASReml-R model term and function with its
 pnuraMM equivalent, run on the same data, and what pnuraMM adds</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -764,9 +764,9 @@ constraints</td>
 <td align="left">autoregressive, a variance per level</td>
 </tr>
 <tr class="even">
-<td align="left"><code>ante(t)</code></td>
-<td align="left"><code>&quot;ante&quot;</code></td>
-<td align="left">antedependence</td>
+<td align="left"><code>ante(t)</code>, <code>ante(t, k)</code></td>
+<td align="left"><code>&quot;ante&quot;</code> (<code>order = k</code>)</td>
+<td align="left">antedependence of order 1 or <em>k</em></td>
 </tr>
 <tr class="odd">
 <td align="left"><code>cor(t)</code>, <code>corgh(t)</code></td>
@@ -792,15 +792,44 @@ constraints</td>
 </tr>
 <tr class="odd">
 <td align="left"><code>spl(x)</code></td>
-<td align="left"><code>effect(g, smooth = TRUE)</code>,
-<code>field(..., pattern = &quot;smooth&quot;)</code></td>
-<td align="left">smoothing splines</td>
+<td align="left"><code>effect(x, smooth = TRUE, knots = &quot;values&quot;)</code></td>
+<td align="left">cubic smoothing spline, a knot at every value (the same
+variance as <code>spl()</code>)</td>
 </tr>
 <tr class="even">
+<td align="left">(penalised splines)</td>
+<td align="left"><code>effect(x, smooth = TRUE)</code>,
+<code>field(..., pattern = &quot;smooth&quot;)</code>,
+<code>field(..., pattern = &quot;psanova&quot;)</code> in <code>random</code></td>
+<td align="left">P-splines; SpATS’s PSANOVA surface</td>
+</tr>
+<tr class="odd">
 <td align="left"><code>str(~ g + g:x, ~ us(2):id(g))</code></td>
-<td align="left"><code>effect(g, across = time, pattern = &quot;curve&quot;, degree = 1)</code>
+<td align="left"><code>effect(across = c(effect(g), effect(g, slope_on = x)), pattern = &quot;free&quot;)</code>;
+<code>effect(g, across = time, pattern = &quot;curve&quot;, degree = 1)</code>
 (<code>pn_growth()</code>)</td>
 <td align="left">random regression</td>
+</tr>
+<tr class="even">
+<td align="left"><code>dsum(~ ar1(t) \| site)</code></td>
+<td align="left"><code>units(by = site, across = t, on = plot, pattern = &quot;ar1&quot;)</code></td>
+<td align="left">a pattern for each group</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>at(site, c(&quot;A&quot;, &quot;B&quot;)):g</code></td>
+<td align="left"><code>effect(g, at = c(site = c(&quot;A&quot;, &quot;B&quot;)))</code></td>
+<td align="left">an effect at some levels only, a variance each</td>
+</tr>
+<tr class="even">
+<td align="left"><code>grp(cols)</code>, <code>and(f) + m</code></td>
+<td align="left"><code>effect(columns = c(m1, m2))</code>,
+<code>effect(overlay(female, male))</code></td>
+<td align="left">a group of columns; two factors’ designs summed</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>pol(x, k)</code></td>
+<td align="left"><code>covariate(x, poly = k)</code></td>
+<td align="left">orthogonal polynomial</td>
 </tr>
 </tbody>
 </table>
@@ -823,7 +852,8 @@ names in its <code>statistical_name</code> column are accepted too.</p>
 <tbody>
 <tr class="odd">
 <td align="left"><code>summary(fit)$varcomp</code></td>
-<td align="left"><code>pn_get(m, &quot;varcomp&quot;)</code></td>
+<td align="left"><code>pn_get(m, &quot;varcomp&quot;)</code>; their sampling
+covariance <code>pn_get(m, &quot;vcov&quot;)</code></td>
 </tr>
 <tr class="even">
 <td align="left"><code>fit$loglik</code>,
@@ -902,11 +932,11 @@ Data: the IRRI drought series.</p>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>              <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(block, <span class="at">within =</span> <span class="fu">c</span>(environment, rep))),</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>              <span class="at">error =</span> <span class="fu">units</span>(<span class="at">by =</span> environment))</span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_at, <span class="st">&quot;varcomp&quot;</span>); v[v<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>, ]</span></code></pre></div>
-<pre><code>#&gt;    term      parameter estimate    se at_boundary
-#&gt; 2 block  variance Env1     8102 11647       FALSE
-#&gt; 3 block variance Env10    10825 20962       FALSE
-#&gt; 4 block  variance Env3        0    NA        TRUE
-#&gt; 5 block  variance Env6        0    NA        TRUE</code></pre>
+<pre><code>#&gt;    term      parameter      estimate    se at_boundary
+#&gt; 2 block  variance Env1  8101.5269898 11647       FALSE
+#&gt; 3 block variance Env10 10825.4768360 20963       FALSE
+#&gt; 4 block  variance Env3     0.0002207    NA        TRUE
+#&gt; 5 block  variance Env6     0.0002207    NA        TRUE</code></pre>
 <div class="asrtag">
 <p>ASReml-R</p>
 </div>
@@ -929,7 +959,7 @@ Data: the IRRI drought series.</p>
 #&gt; environment_Env6!R                 1965384.331100    145289 13.5274     P   0
 #&gt; [1] -11622</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.3
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.4
 s)</p>
 </div>
 <table>
@@ -991,7 +1021,7 @@ s)</p>
 <pre><code>#&gt;   corv   corh 
 #&gt; -11273 -11196 </code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.6
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.5
 s)</p>
 </div>
 <table>
@@ -1052,7 +1082,7 @@ far better than the reduced-rank one.</p>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>asr_rr_ll</span></code></pre></div>
 <pre><code>#&gt; [1] -11481</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.2
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.2
 s)</p>
 </div>
 <table>
@@ -1121,14 +1151,14 @@ s)</p>
 #&gt;   min  mean   max 
 #&gt; 437.8 445.0 447.8 </code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 1.5
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.8
 s)</p>
 </div>
-<table>
+<table style="width:99%;">
 <colgroup>
-<col width="46%" />
+<col width="45%" />
 <col width="8%" />
-<col width="23%" />
+<col width="24%" />
 <col width="21%" />
 </colgroup>
 <thead>
@@ -1143,13 +1173,13 @@ s)</p>
 <tr class="odd">
 <td align="left">largest difference between means</td>
 <td align="right">-</td>
-<td align="right">difference: 0.000023</td>
+<td align="right">difference: 0.000025</td>
 <td align="right">-</td>
 </tr>
 <tr class="even">
 <td align="left">largest difference between standard errors</td>
 <td align="right">-</td>
-<td align="right">difference: 0.0000009</td>
+<td align="right">difference: 0.00000098</td>
 <td align="right">-</td>
 </tr>
 <tr class="odd">
@@ -1175,9 +1205,9 @@ terms with equal weights, as ASReml-R’s default.</p>
 <span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>            <span class="at">random =</span> <span class="fu">list</span>(<span class="at">genotype =</span> <span class="fu">effect</span>(genotype), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
 <span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="fu">pn_get</span>(mr, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;       term parameter estimate    se at_boundary
-#&gt; 1 genotype  variance   431861 54550       FALSE
+#&gt; 1 genotype  variance   431862 54550       FALSE
 #&gt; 2    block  variance    28499 18563       FALSE
-#&gt; 3    error  variance   193255 19977       FALSE</code></pre>
+#&gt; 3    error  variance   193254 19977       FALSE</code></pre>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">pn_intervals</span>(mr, <span class="at">h2 =</span> V1 <span class="sc">/</span> (V1 <span class="sc">+</span> V3 <span class="sc">/</span> <span class="dv">2</span>))</span></code></pre></div>
 <pre><code>#&gt;   name estimate  lower  upper level  method note
 #&gt; 1   h2   0.8172 0.7565 0.8626  0.95 profile</code></pre>
@@ -1195,7 +1225,7 @@ terms with equal weights, as ASReml-R’s default.</p>
 #&gt;    Estimate      SE
 #&gt; h2   0.8172 0.02654</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.4
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.3
 s)</p>
 </div>
 <div class="readit">
@@ -1265,7 +1295,7 @@ for fixed). In pnuraMM: <code>hold =</code> (fixed values,
 #&gt; units!units    193113     19918   9.695     P   0
 #&gt; units!R             1        NA      NA     F   0</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.4
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.2
 s)</p>
 </div>
 <table>
@@ -1338,7 +1368,7 @@ step in both packages.</p>
 <span id="cb33-8"><a href="#cb33-8" tabindex="-1"></a>asr_fa_ll</span></code></pre></div>
 <pre><code>#&gt; [1] -11172</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 1.1
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 1.0
 s)</p>
 </div>
 <table>
@@ -1379,12 +1409,12 @@ workspace and needs no <code>maxit</code>.</p>
 <h2>Step 2. Wald tests</h2>
 <div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;wald&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;              term df    wald    p_value
-#&gt; 1     environment  3 822.234 6.517e-178
+#&gt; 1     environment  3 822.235 6.516e-178
 #&gt; 2 environment:rep  4   4.431  3.508e-01</code></pre>
 <div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;              term df den_df  f_value   p_value
-#&gt; 1     environment  3 55.254 335.1911 2.063e-35
-#&gt; 2 environment:rep  4  9.829   0.9303 4.850e-01</code></pre>
+<pre><code>#&gt;              term df den_df  f_value   p_value        method
+#&gt; 1     environment  3 55.254 335.1910 2.064e-35 kenward_roger
+#&gt; 2 environment:rep  4  9.829   0.9303 4.850e-01 kenward_roger</code></pre>
 <table>
 <colgroup>
 <col width="65%" />
@@ -1403,7 +1433,7 @@ workspace and needs no <code>maxit</code>.</p>
 <tbody>
 <tr class="odd">
 <td align="left">F of environment:rep (the last term)</td>
-<td align="right">0.93032</td>
+<td align="right">0.93033</td>
 <td align="right">0.9305</td>
 <td align="right">0.0002</td>
 </tr>
@@ -1448,7 +1478,7 @@ of the last term matched pnuraMM’s Kenward-Roger F above), while a Wald
 statistic does not.</p>
 <div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;wald_sequential&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;              term df     wald    p_value
-#&gt; 1          (mean)  1 9719.913  0.000e+00
+#&gt; 1          (mean)  1 9719.915  0.000e+00
 #&gt; 2     environment  3 1031.238 3.010e-223
 #&gt; 3 environment:rep  4    4.431  3.508e-01</code></pre>
 <div class="asrtag">
@@ -1465,7 +1495,7 @@ statistic does not.</p>
 #&gt; environment:rep  4     4.431          4.431    0.3508
 #&gt; residual (MS)   NA     1.000             NA        NA</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.4
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.3
 s)</p>
 </div>
 <table>
@@ -1577,7 +1607,7 @@ correlation between all trials (ASReml-R’s <code>corh</code>):</p>
 #&gt; ---
 #&gt; Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.1
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.3
 s)</p>
 </div>
 <table>
@@ -1636,7 +1666,7 @@ trial (ASReml-R’s <code>at(environment):flowering</code>, pnuraMM’s
 #&gt; 13 flowering by environment  Env1   14.778  6.402   FALSE
 #&gt; 14 flowering by environment Env10   -9.094  8.393   FALSE
 #&gt; 15 flowering by environment  Env3  -59.424  8.394   FALSE
-#&gt; 16 flowering by environment  Env6   24.389 11.777   FALSE</code></pre>
+#&gt; 16 flowering by environment  Env6   24.388 11.777   FALSE</code></pre>
 <div class="asrtag">
 <p>ASReml-R</p>
 </div>
@@ -1651,7 +1681,7 @@ trial (ASReml-R’s <code>at(environment):flowering</code>, pnuraMM’s
 #&gt; at(environment, &#39;Env3&#39;):flowering   -59.425     8.396  -7.078
 #&gt; at(environment, &#39;Env6&#39;):flowering    24.390    11.776   2.071</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.1
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.1
 s)</p>
 </div>
 <table>
@@ -1678,9 +1708,9 @@ s)</p>
 </tr>
 <tr class="even">
 <td align="left">slope on flowering, Env10 (kg/ha per day)</td>
-<td align="right">-9.0939</td>
+<td align="right">-9.0941</td>
 <td align="right">-9.0918</td>
-<td align="right">0.0002</td>
+<td align="right">0.0003</td>
 </tr>
 <tr class="odd">
 <td align="left">slope on flowering, Env3 (kg/ha per day)</td>
@@ -1690,7 +1720,7 @@ s)</p>
 </tr>
 <tr class="even">
 <td align="left">slope on flowering, Env6 (kg/ha per day)</td>
-<td align="right">24.389</td>
+<td align="right">24.388</td>
 <td align="right">24.39</td>
 <td align="right">0.0001</td>
 </tr>
@@ -1713,11 +1743,11 @@ reports the same facts in its tables. In the factor-analytic model of
 Step 1, the block variance of Env6 is estimated at zero:</p>
 <div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m_fa, <span class="st">&quot;varcomp&quot;</span>)</span>
 <span id="cb55-2"><a href="#cb55-2" tabindex="-1"></a>vf[vf<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;block&quot;</span>, ]</span></code></pre></div>
-<pre><code>#&gt;     term      parameter estimate    se at_boundary
-#&gt; 9  block  variance Env1    28631 18607       FALSE
-#&gt; 10 block variance Env10    24269 18466       FALSE
-#&gt; 11 block  variance Env3     1071  2460       FALSE
-#&gt; 12 block  variance Env6        0    NA        TRUE</code></pre>
+<pre><code>#&gt;     term      parameter      estimate    se at_boundary
+#&gt; 9  block  variance Env1 28630.7008354 18607       FALSE
+#&gt; 10 block variance Env10 24269.0680113 18466       FALSE
+#&gt; 11 block  variance Env3  1071.4966557  2460       FALSE
+#&gt; 12 block  variance Env6     0.0002207    NA        TRUE</code></pre>
 <div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" tabindex="-1"></a><span class="fu">pn_get</span>(m_fa, <span class="st">&quot;fit&quot;</span>)[, <span class="fu">c</span>(<span class="st">&quot;iterations&quot;</span>, <span class="st">&quot;converged&quot;</span>, <span class="st">&quot;variance_parameters&quot;</span>, <span class="st">&quot;notes&quot;</span>)]</span></code></pre></div>
 <pre><code>#&gt;   iterations converged variance_parameters notes
 #&gt; 1          5      TRUE                  16</code></pre>
@@ -1839,7 +1869,7 @@ lines of base R:</p>
 <span id="cb60-3"><a href="#cb60-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_ped, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;    term          parameter estimate      se at_boundary
 #&gt; 1  line           variance   0.6055 0.12144       FALSE
-#&gt; 2 error variance Hyderabad   0.2255 0.03420       FALSE
+#&gt; 2 error variance Hyderabad   0.2255 0.03419       FALSE
 #&gt; 3 error  variance Ludhiana   0.2784 0.04011       FALSE
 #&gt; 4 error   variance Nairobi   0.3780 0.05371       FALSE
 #&gt; 5 error   variance Obregon   0.1579 0.02452       FALSE</code></pre>
@@ -1860,7 +1890,7 @@ lines of base R:</p>
 #&gt; site_Obregon!R      0.1579   0.02451   6.444     P 0.0
 #&gt; [1] -2.067</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.3
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -1907,9 +1937,9 @@ base population.</p>
 <div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" tabindex="-1"></a>e1g <span class="ot">&lt;-</span> e1</span></code></pre></div>
 <div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a>m_kr <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> e1, <span class="at">trait =</span> yield, <span class="at">fixed =</span> <span class="fu">list</span>(rep, genotype), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
 <span id="cb65-2"><a href="#cb65-2" tabindex="-1"></a><span class="fu">pn_get</span>(m_kr, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;       term  df  den_df f_value   p_value
-#&gt; 1      rep   1   6.449  0.2056 6.651e-01
-#&gt; 2 genotype 196 182.754  5.4706 2.681e-28</code></pre>
+<pre><code>#&gt;       term  df  den_df f_value   p_value        method
+#&gt; 1      rep   1   6.449  0.2056 6.651e-01 kenward_roger
+#&gt; 2 genotype 196 182.754  5.4706 2.681e-28 kenward_roger</code></pre>
 <div class="asrtag">
 <p>ASReml-R</p>
 </div>
@@ -1921,7 +1951,7 @@ base population.</p>
 #&gt; rep           1   6.4    0.2127 0.66000498905577
 #&gt; genotype    196 182.6    5.4740 0.00000000000000</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.2
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.1
 s)</p>
 </div>
 <table>
@@ -1980,7 +2010,7 @@ balanced and near-balanced designs.</p>
 #&gt; line       0.1907    0.0404   4.721     P   0
 #&gt; units!R    1.0000        NA      NA     F   0</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.0
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -2048,7 +2078,7 @@ example data):</p>
 #&gt; plant:weekf!weekf_10:10   0.08069   0.03294   2.449     U 0.0
 #&gt; [1] -122.4</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.0
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -2091,7 +2121,7 @@ that, with two weeks before:</p>
 <span id="cb78-2"><a href="#cb78-2" tabindex="-1"></a>               <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar2&quot;</span>))</span>
 <span id="cb78-3"><a href="#cb78-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_ar2, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;    term                   parameter estimate     se at_boundary
-#&gt; 1 error                    variance  23.4081 5.7189       FALSE
+#&gt; 1 error                    variance  23.4083 5.7190       FALSE
 #&gt; 2 error         correlation (lag 1)   0.5873 0.1177       FALSE
 #&gt; 3 error partial correlation (lag 2)   0.2439 0.1714       FALSE</code></pre>
 <div class="asrtag">
@@ -2108,7 +2138,7 @@ that, with two weeks before:</p>
 #&gt; plant:weekf!weekf!cor2    0.2441    0.1715   1.424     U 0.6
 #&gt; [1] -123.1</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.0
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -2159,7 +2189,7 @@ nlme</em>):</p>
 <span id="cb82-2"><a href="#cb82-2" tabindex="-1"></a>               <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> week, <span class="at">on =</span> plant, <span class="at">pattern =</span> <span class="st">&quot;ar1&quot;</span>, <span class="at">distance =</span> <span class="st">&quot;value&quot;</span>))</span>
 <span id="cb82-3"><a href="#cb82-3" tabindex="-1"></a><span class="fu">pn_get</span>(m_exp, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;    term                        parameter estimate      se at_boundary
-#&gt; 1 error                         variance  23.3781 5.18004       FALSE
+#&gt; 1 error                         variance  23.3780 5.18003       FALSE
 #&gt; 2 error correlation (at a distance of 2)   0.6023 0.08887       FALSE</code></pre>
 <div class="asrtag">
 <p>ASReml-R</p>
@@ -2174,7 +2204,7 @@ nlme</em>):</p>
 #&gt; plant:week!week!pow    0.7762    0.0572  13.569     U   0
 #&gt; [1] -124.7</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.0
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -2234,7 +2264,7 @@ log link, fitted by penalised quasi-likelihood in both:</p>
 #&gt; line     0.012573 0.0024848    5.06     P   0
 #&gt; units!R  0.007349 0.0005114   14.37     P   0</code></pre>
 <div class="asrnote">
-<p>ASReml-R 4.2.0.482 output, run 2026-12-07 (macOS Tahoe 26.6; 0.0
+<p>ASReml-R 4.2.0.482 output, run 2026-12-18 (macOS Tahoe 26.6; 0.0
 s)</p>
 </div>
 <table>
@@ -2343,104 +2373,115 @@ early and late size</td>
 ar1(day)</td>
 </tr>
 <tr class="even">
+<td align="left"><em>longitudinal</em>: A smooth mean curve: a knot at
+every day</td>
+<td align="left">fixed log_area ~ DayOfImaging; random ~Genotype.ID +
+spl(DayOfImaging)</td>
+</tr>
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M2. Main effect plus G x E</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~genotype + genotype : environment + at(environment) : rep : block;
 residual <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M3. A genetic variance in each trial,
 one correlation</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~corh(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M4. A genetic variance in each trial,
 no correlation</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~diag(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: M5. Factor-analytic models</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 2) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>met-gxe</em>: M6. Every variance and covariance
 free</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~us(environment) : genotype + at(environment) : rep : block; residual
 <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>met-gxe</em>: Part 6. With a genomic relationship
 matrix</td>
 <td align="left">fixed yield ~ environment + environment : rep; random
 ~fa(environment, 1) : vm(genotype, K) + at(environment) : rep : block;
 residual <sub>dsum(</sub>units | environment)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>non-normal</em>: PQL or Laplace?</td>
 <td align="left">fixed lodged ~ season : rep; random ~line + line :
 season</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>omics</em>: Which kernel?</td>
 <td align="left">fixed protein ~ 1; random ~vm(line, Gr) + vm(line2,
 Kr)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>several-traits</em>: Is the genetic correlation
 zero?</td>
 <td align="left">fixed cbind(yield, flowering) ~ trait + trait : rep;
 random ~us(trait) : genotype + diag(trait) : rep : block; residual
 ~id(units) : us(trait)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>several-traits</em>: Part 4. Three traits</td>
 <td align="left">fixed cbind(yield, flowering, height) ~ trait + trait :
 rep; random ~us(trait) : genotype + diag(trait) : rep : block; residual
 ~id(units) : us(trait)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: Genotypes fixed: means and an F
 test</td>
 <td align="left">fixed yield ~ rep + genotype</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: How precise is the
 heritability?</td>
 <td align="left">fixed yield ~ rep; random ~genotype</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: Three heritabilities</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : block</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: Row-column designs</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : rowf + rep
 : colf</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><em>single-trials</em>: Blocks and a field model
 together</td>
 <td align="left">fixed yield ~ rep; random ~genotype + rep : block;
 residual ~ar1(R) : ar1(C)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><em>single-trials</em>: Part 6. Repeated checks and
 unreplicated entries</td>
 <td align="left">fixed yield ~ rep + check; random ~at(type, “entry”) :
 entry + rep : block; residual ~ar1(R) : ar1(C)</td>
+</tr>
+<tr class="even">
+<td align="left"><em>single-trials</em>: Weights: some plots count more
+than others</td>
+<td align="left">fixed yield ~ rep; random ~genotype + rep : block</td>
 </tr>
 <tr class="odd">
 <td align="left"><em>spatial-met</em>: G1. One genetic variance plus G x
@@ -2534,10 +2575,15 @@ distance</td>
 <td align="left">fixed yield ~ rep; random ~genotype + units; residual
 ~iexp(x, y)</td>
 </tr>
+<tr class="even">
+<td align="left"><em>spatial</em>: Weights beside correlated errors</td>
+<td align="left">fixed yield ~ rep; random ~genotype; residual ~ar1(R) :
+ar1(C)</td>
+</tr>
 </tbody>
 </table>
 <div class="readit">
-<p>41 ASReml-R models across 13 manuals, each next to the pnuraMM model
+<p>44 ASReml-R models across 13 manuals, each next to the pnuraMM model
 that fits the same thing and a table comparing the numbers. Where
 ASReml-R output has not yet been produced on a computer with ASReml-R,
 the table shows pnuraMM’s numbers and says so.</p>
@@ -2683,7 +2729,7 @@ of effects</td>
 agree; where pnuraMM is faster or fits a model ASReml-R refused, the
 manual <em>Benchmarks and validation</em> gives the measurements.</p>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 16 checks passed.</strong></p>
 <ul>
 <li>ASReml-R: at(): same REML log-likelihood</li>
@@ -2718,7 +2764,7 @@ manual was written for it and run with a licensed copy.</p>
 
 <p><a href="../pdf/pnuraMM_versus-asreml.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

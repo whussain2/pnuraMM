@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Your own data, step by step</h1>
 <h3 class="subtitle">From a spreadsheet to a checked analysis, with a
 report card of automatic checks</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -903,8 +903,8 @@ varieties) in every block or replicate and test many
 <span id="cb47-7"><a href="#cb47-7" tabindex="-1"></a>                      <span class="at">random =</span> <span class="fu">list</span>(<span class="at">entry =</span> <span class="fu">effect</span>(entry), <span class="at">block =</span> <span class="fu">effect</span>(<span class="fu">cross</span>(rep, block))))</span>
 <span id="cb47-8"><a href="#cb47-8" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">all_random =</span> <span class="fu">pn_get</span>(all_random, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, <span class="at">checks_fixed =</span> <span class="fu">pn_get</span>(checks_fixed, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate)</span></code></pre></div>
 <pre><code>#&gt;                [,1]  [,2]   [,3]
-#&gt; all_random   431861 28499 193255
-#&gt; checks_fixed 449897 29210 193075</code></pre>
+#&gt; all_random   431862 28499 193254
+#&gt; checks_fixed 449899 29211 193074</code></pre>
 <div class="readit">
 <p><strong>All random</strong>: checks and entries are drawn from one
 population and share one genetic variance. <strong>Checks
@@ -1033,8 +1033,8 @@ time.</p>
 <span id="cb67-3"><a href="#cb67-3" tabindex="-1"></a>gm <span class="ot">&lt;-</span> <span class="fu">pn_gs</span>(eg, <span class="at">trait =</span> yield, <span class="at">geno =</span> genotype, <span class="at">markers =</span> Mi, <span class="at">fixed =</span> <span class="fu">list</span>(rep))</span>
 <span id="cb67-4"><a href="#cb67-4" tabindex="-1"></a><span class="fu">pn_get</span>(gm, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
 <pre><code>#&gt;       term parameter estimate    se at_boundary
-#&gt; 1 additive  variance    83291 29330       FALSE
-#&gt; 2    error  variance   474319 40827       FALSE</code></pre>
+#&gt; 1 additive  variance    83288 29329       FALSE
+#&gt; 2    error  variance   474321 40827       FALSE</code></pre>
 </div>
 </div>
 <div id="part-6.-missing-records-and-unbalanced-trials" class="section level1">
@@ -1330,7 +1330,7 @@ ratios do not:</p>
 <span id="cb107-6"><a href="#cb107-6" tabindex="-1"></a>           <span class="at">genetic_variance =</span> <span class="fu">c</span>(<span class="fu">pn_par</span>(m, <span class="st">&quot;genotype&quot;</span>), <span class="fu">pn_par</span>(mt1, <span class="st">&quot;genotype&quot;</span>)),</span>
 <span id="cb107-7"><a href="#cb107-7" tabindex="-1"></a>           <span class="at">heritability =</span> <span class="fu">c</span>(h2, <span class="fu">pn_get</span>(mt1, <span class="st">&quot;heritability&quot;</span>, <span class="at">term =</span> <span class="st">&quot;genotype&quot;</span>)<span class="sc">$</span>heritability))</span></code></pre></div>
 <pre><code>#&gt;   units genetic_variance heritability
-#&gt; 1 kg/ha       410972.158       0.8189
+#&gt; 1 kg/ha       410971.284       0.8189
 #&gt; 2  t/ha            0.411       0.8189</code></pre>
 <div class="readit">
 <p>The genetic variance in t/ha is a millionth of the one in kg/ha; the
@@ -1370,7 +1370,7 @@ there.</p>
 <span id="cb113-5"><a href="#cb113-5" tabindex="-1"></a>            <span class="at">error =</span> <span class="fu">units</span>(<span class="at">across =</span> trait, <span class="at">pattern =</span> <span class="st">&quot;free&quot;</span>))</span>
 <span id="cb113-6"><a href="#cb113-6" tabindex="-1"></a>v2 <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(b2, <span class="st">&quot;varcomp&quot;</span>); v2[v2<span class="sc">$</span>term <span class="sc">==</span> <span class="st">&quot;genotype&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>)]</span></code></pre></div>
 <pre><code>#&gt;                     parameter  estimate
-#&gt; 1              variance yield 432684.34
+#&gt; 1              variance yield 432683.54
 #&gt; 2          variance flowering     40.72
 #&gt; 3 covariance yield, flowering   1209.39</code></pre>
 <div class="readit">
@@ -1564,7 +1564,7 @@ pnuraMM version with the results.</li>
 </ol>
 </div>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 17 checks passed.</strong></p>
 <ul>
 <li>the text entries became missing values</li>
@@ -1596,7 +1596,7 @@ added on purpose. Pedigree, disease counts: pnuraMM’s simulated
 
 <p><a href="../pdf/pnuraMM_your-data.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

@@ -478,7 +478,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 <h1 class="title toc-ignore">Benchmarks and validation</h1>
 <h3 class="subtitle">How we know pnuraMM’s answers are right, how fast
 it is on this computer, and where its limits are</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -588,15 +588,15 @@ packages, published with code and numbers.</li>
 <tbody>
 <tr class="odd">
 <td align="left">test files</td>
-<td align="right">116</td>
+<td align="right">118</td>
 </tr>
 <tr class="even">
 <td align="left">expectations written in them</td>
-<td align="right">2465</td>
+<td align="right">2590</td>
 </tr>
 <tr class="odd">
 <td align="left">files comparing with another R package</td>
-<td align="right">23</td>
+<td align="right">24</td>
 </tr>
 </tbody>
 </table>
@@ -646,6 +646,17 @@ Windows, macOS and Linux.</p>
 <p>The manuals <em>pnuraMM and sommer, side by side</em> and
 <em>pnuraMM, lme4 and nlme, side by side</em> give the code and more
 models.</p>
+<p>Version 1.1 adds more comparisons, each a hidden check in the manual
+that shows the model: the P-spline surface written in
+<code>random</code> (<code>pattern = &quot;psanova&quot;</code>) against SpATS
+(<em>Spatial variability in the field</em>); weighted plots against
+lme4’s <code>lmer(weights =)</code> and Kenward-Roger tests against
+pbkrtest (<em>Single trials and designs</em>); the random intercept and
+slope per plant against lme4 (<em>Longitudinal data and repeated
+measures</em>); gamma traits on the log, identity and inverse links
+against glmmTMB (<em>Non-normal traits</em>); and the meta-analysis
+estimators REML, DL and PM against metafor (<em>Agronomy and
+economics</em>).</p>
 </div>
 <div id="part-4.-against-asreml-r" class="section level1">
 <h1>Part 4. Against ASReml-R</h1>
@@ -655,10 +666,11 @@ model fitted by both, timed (median of up to five runs), and the
 estimates and log-likelihoods compared. The scripts are in the
 development folder of the source repository; the results are read here
 from the file they wrote.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>ab <span class="ot">&lt;-</span> <span class="fu">evidence</span>(<span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;PN_MANUALS&quot;</span>, <span class="st">&quot;..&quot;</span>), <span class="st">&quot;..&quot;</span>, <span class="st">&quot;dev&quot;</span>, <span class="st">&quot;asreml_benchmark_2026-12-03.csv&quot;</span>))</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>ab<span class="sc">$</span>speed_up <span class="ot">&lt;-</span> <span class="fu">round</span>(ab<span class="sc">$</span>asreml_seconds <span class="sc">/</span> ab<span class="sc">$</span>pnuramm_seconds, <span class="dv">1</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ab[, <span class="fu">c</span>(<span class="st">&quot;problem&quot;</span>, <span class="st">&quot;records&quot;</span>, <span class="st">&quot;pnuramm_seconds&quot;</span>, <span class="st">&quot;asreml_seconds&quot;</span>, <span class="st">&quot;speed_up&quot;</span>, <span class="st">&quot;agreement&quot;</span>)],</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Problem&quot;</span>, <span class="st">&quot;Records&quot;</span>, <span class="st">&quot;pnuraMM (s)&quot;</span>, <span class="st">&quot;ASReml-R (s)&quot;</span>, <span class="st">&quot;times faster&quot;</span>, <span class="st">&quot;Agreement&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>bench <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">Sys.glob</span>(<span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;PN_MANUALS&quot;</span>, <span class="st">&quot;..&quot;</span>), <span class="st">&quot;..&quot;</span>, <span class="st">&quot;dev&quot;</span>, <span class="st">&quot;asreml_benchmark_*.csv&quot;</span>)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>ab <span class="ot">&lt;-</span> <span class="fu">evidence</span>(bench)                                     <span class="co"># the newest run (dev/make_asreml_benchmark.R)</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>ab<span class="sc">$</span>speed_up <span class="ot">&lt;-</span> <span class="fu">round</span>(ab<span class="sc">$</span>asreml_seconds <span class="sc">/</span> ab<span class="sc">$</span>pnuramm_seconds, <span class="dv">1</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ab[, <span class="fu">c</span>(<span class="st">&quot;problem&quot;</span>, <span class="st">&quot;records&quot;</span>, <span class="st">&quot;pnuramm_seconds&quot;</span>, <span class="st">&quot;asreml_seconds&quot;</span>, <span class="st">&quot;speed_up&quot;</span>, <span class="st">&quot;agreement&quot;</span>)],</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Problem&quot;</span>, <span class="st">&quot;Records&quot;</span>, <span class="st">&quot;pnuraMM (s)&quot;</span>, <span class="st">&quot;ASReml-R (s)&quot;</span>, <span class="st">&quot;times faster&quot;</span>, <span class="st">&quot;Agreement&quot;</span>))</span></code></pre></div>
 <table>
 <colgroup>
 <col width="29%" />
@@ -666,7 +678,7 @@ from the file they wrote.</p>
 <col width="6%" />
 <col width="6%" />
 <col width="6%" />
-<col width="47%" />
+<col width="46%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -683,283 +695,296 @@ from the file they wrote.</p>
 <td align="left">A. series of trials, 200 genotypes x 5
 environments</td>
 <td align="right">2000</td>
-<td align="right">0.021</td>
-<td align="right">0.040</td>
-<td align="right">1.9</td>
-<td align="left">same estimates (log-likelihood difference &lt;
-1e-6)</td>
+<td align="right">0.033</td>
+<td align="right">0.123</td>
+<td align="right">3.7</td>
+<td align="left">same log-likelihood; variances within 4.5e-06
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">A. series of trials, 500 x 10</td>
 <td align="right">20000</td>
-<td align="right">0.107</td>
-<td align="right">0.128</td>
+<td align="right">0.106</td>
+<td align="right">0.129</td>
 <td align="right">1.2</td>
-<td align="left">same estimates</td>
+<td align="left">same log-likelihood; variances within 1.2e-06
+relative</td>
 </tr>
 <tr class="odd">
 <td align="left">A. series of trials, 1000 x 15</td>
 <td align="right">60000</td>
-<td align="right">0.311</td>
-<td align="right">0.438</td>
-<td align="right">1.4</td>
-<td align="left">same estimates</td>
+<td align="right">0.301</td>
+<td align="right">0.470</td>
+<td align="right">1.6</td>
+<td align="left">same log-likelihood; variances within 9e-09
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">N. incomplete blocks, 1,000 lines</td>
 <td align="right">2000</td>
-<td align="right">0.025</td>
-<td align="right">0.038</td>
-<td align="right">1.5</td>
-<td align="left">same estimates</td>
+<td align="right">0.027</td>
+<td align="right">0.037</td>
+<td align="right">1.4</td>
+<td align="left">same log-likelihood; variances within 5.2e-08
+relative</td>
 </tr>
 <tr class="odd">
 <td align="left">N. incomplete blocks, 5,000 lines</td>
 <td align="right">10000</td>
-<td align="right">0.084</td>
-<td align="right">0.273</td>
-<td align="right">3.2</td>
-<td align="left">same estimates</td>
+<td align="right">0.086</td>
+<td align="right">0.269</td>
+<td align="right">3.1</td>
+<td align="left">same log-likelihood; variances within 3e-06
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">N. incomplete blocks, 20,000 lines</td>
 <td align="right">40000</td>
-<td align="right">1.112</td>
-<td align="right">11.882</td>
-<td align="right">10.7</td>
-<td align="left">same estimates</td>
+<td align="right">1.109</td>
+<td align="right">11.511</td>
+<td align="right">10.4</td>
+<td align="left">same log-likelihood; variances within 1.6e-06
+relative</td>
 </tr>
 <tr class="odd">
 <td align="left">B. genomic BLUP, 500 lines</td>
 <td align="right">1000</td>
 <td align="right">0.012</td>
-<td align="right">0.280</td>
-<td align="right">23.3</td>
-<td align="left">same estimates</td>
+<td align="right">0.268</td>
+<td align="right">22.3</td>
+<td align="left">same log-likelihood; variances within 2.8e-06
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">B. genomic BLUP, 1,000 lines</td>
 <td align="right">2000</td>
-<td align="right">0.030</td>
-<td align="right">2.002</td>
-<td align="right">66.7</td>
-<td align="left">same estimates</td>
+<td align="right">0.025</td>
+<td align="right">1.882</td>
+<td align="right">75.3</td>
+<td align="left">same log-likelihood; variances within 1.2e-06
+relative</td>
 </tr>
 <tr class="odd">
 <td align="left">B. genomic BLUP, 1,500 lines</td>
 <td align="right">3000</td>
 <td align="right">0.046</td>
-<td align="right">6.312</td>
-<td align="right">137.2</td>
-<td align="left">variances within 4e-5</td>
+<td align="right">6.303</td>
+<td align="right">137.0</td>
+<td align="left">same log-likelihood; variances within 2.1e-05
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">C. AR1 x AR1 + nugget, 600 plots</td>
 <td align="right">600</td>
-<td align="right">0.166</td>
-<td align="right">0.293</td>
-<td align="right">1.8</td>
-<td align="left">pnuraMM log-likelihood higher by 0.25</td>
+<td align="right">0.303</td>
+<td align="right">0.280</td>
+<td align="right">0.9</td>
+<td align="left">pnuraMM log-likelihood higher by 0.26</td>
 </tr>
 <tr class="odd">
 <td align="left">C. AR1 x AR1 + nugget, 2,400 plots</td>
 <td align="right">2400</td>
-<td align="right">3.156</td>
-<td align="right">6.478</td>
-<td align="right">2.1</td>
-<td align="left">pnuraMM log-likelihood higher by 2.25</td>
+<td align="right">4.289</td>
+<td align="right">6.163</td>
+<td align="right">1.4</td>
+<td align="left">pnuraMM log-likelihood higher by 3.5</td>
 </tr>
 <tr class="even">
 <td align="left">C. AR1 x AR1 + nugget, 8,000 plots</td>
 <td align="right">8000</td>
-<td align="right">48.156</td>
-<td align="right">149.387</td>
-<td align="right">3.1</td>
-<td align="left">pnuraMM log-likelihood higher by 23.0</td>
+<td align="right">58.457</td>
+<td align="right">147.361</td>
+<td align="right">2.5</td>
+<td align="left">pnuraMM log-likelihood higher by 40</td>
 </tr>
 <tr class="odd">
 <td align="left">D. genomic BLUP x 4 environments, unstructured, 300
 lines</td>
 <td align="right">1200</td>
-<td align="right">0.037</td>
-<td align="right">3.380</td>
-<td align="right">91.4</td>
-<td align="left">same estimates</td>
+<td align="right">0.068</td>
+<td align="right">3.358</td>
+<td align="right">49.4</td>
+<td align="left">same log-likelihood</td>
 </tr>
 <tr class="even">
 <td align="left">D. genomic BLUP x 4 environments, unstructured, 600
 lines</td>
 <td align="right">2400</td>
-<td align="right">0.069</td>
-<td align="right">26.728</td>
-<td align="right">387.4</td>
-<td align="left">same estimates</td>
+<td align="right">0.068</td>
+<td align="right">26.674</td>
+<td align="right">392.3</td>
+<td align="left">same log-likelihood</td>
 </tr>
 <tr class="odd">
 <td align="left">F. factor analytic rank 2, 20 environments x 200</td>
 <td align="right">6400</td>
-<td align="right">0.726</td>
-<td align="right">0.304</td>
+<td align="right">0.723</td>
+<td align="right">0.315</td>
 <td align="right">0.4</td>
-<td align="left">same estimates (pnuraMM log-likelihood higher by
-7e-4)</td>
+<td align="left">same log-likelihood</td>
 </tr>
 <tr class="even">
 <td align="left">F. factor analytic rank 2, 40 environments x 300</td>
 <td align="right">19200</td>
-<td align="right">3.794</td>
-<td align="right">9.129</td>
-<td align="right">2.4</td>
-<td align="left">same estimates (pnuraMM log-likelihood higher by
-6e-4)</td>
+<td align="right">3.820</td>
+<td align="right">9.527</td>
+<td align="right">2.5</td>
+<td align="left">same log-likelihood</td>
 </tr>
 <tr class="odd">
 <td align="left">G. pedigree, 10,500 animals</td>
 <td align="right">8000</td>
-<td align="right">0.686</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">ASReml-R failed in this run: invalid argument type</td>
+<td align="right">0.688</td>
+<td align="right">6.479</td>
+<td align="right">9.4</td>
+<td align="left">same log-likelihood; variances within 1.2e-05
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">G. pedigree, 50,500 animals</td>
 <td align="right">40000</td>
-<td align="right">1.228</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">ASReml-R crashed in this run</td>
+<td align="right">1.248</td>
+<td align="right">14.677</td>
+<td align="right">11.8</td>
+<td align="left">same log-likelihood; variances within 7.4e-06
+relative</td>
 </tr>
 <tr class="odd">
 <td align="left">H. two traits, unstructured G and R</td>
 <td align="right">960</td>
-<td align="right">0.040</td>
-<td align="right">0.085</td>
-<td align="right">2.1</td>
-<td align="left">same estimates</td>
+<td align="right">0.043</td>
+<td align="right">0.055</td>
+<td align="right">1.3</td>
+<td align="left">same log-likelihood; variances within 2.7e-07
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">I. binary trait, PQL</td>
 <td align="right">480</td>
-<td align="right">0.015</td>
-<td align="right">0.031</td>
-<td align="right">2.1</td>
-<td align="left">same line variance (within 1e-5)</td>
+<td align="right">0.018</td>
+<td align="right">0.030</td>
+<td align="right">1.7</td>
+<td align="left">same variances (within 3.8e-06 relative)</td>
 </tr>
 <tr class="odd">
 <td align="left">K. hybrids, SCA product, 2,000 tested crosses</td>
 <td align="right">4000</td>
-<td align="right">20.209</td>
-<td align="right">23.875</td>
+<td align="right">20.656</td>
+<td align="right">24.258</td>
 <td align="right">1.2</td>
-<td align="left">SCA variance within 0.2% (iterative engine; the sparse
-engine gives the same log-likelihood)</td>
+<td align="left">same log-likelihood; variances within 0.002
+relative</td>
 </tr>
 <tr class="even">
 <td align="left">K. hybrids, SCA product, 4,000 tested crosses</td>
 <td align="right">8000</td>
-<td align="right">22.327</td>
-<td align="right">165.883</td>
-<td align="right">7.4</td>
-<td align="left">SCA variance within 0.13% (iterative engine; the sparse
-engine gives the same log-likelihood)</td>
+<td align="right">28.198</td>
+<td align="right">183.546</td>
+<td align="right">6.5</td>
+<td align="left">same log-likelihood; variances within 0.0013
+relative</td>
 </tr>
 <tr class="odd">
-<td align="left">L. one trial AR1 x AR1 + nugget, 30,000 plots</td>
-<td align="right">30000</td>
-<td align="right">1007.808</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">ASReml-R failed: could not order the equations in its 2
-GB workspace</td>
-</tr>
-<tr class="even">
 <td align="left">M. 6 trials, AR1 x AR1 per trial, g + g x site</td>
 <td align="right">7200</td>
-<td align="right">3.955</td>
-<td align="right">12.377</td>
-<td align="right">3.1</td>
-<td align="left">same log-likelihood</td>
+<td align="right">4.484</td>
+<td align="right">13.529</td>
+<td align="right">3.0</td>
+<td align="left">same log-likelihood; variances within 1.4e-04
+relative</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">M. 12 trials, AR1 x AR1 per trial, g + g x site</td>
 <td align="right">14400</td>
-<td align="right">10.485</td>
-<td align="right">24.194</td>
-<td align="right">2.3</td>
+<td align="right">13.102</td>
+<td align="right">29.358</td>
+<td align="right">2.2</td>
+<td align="left">same log-likelihood; variances within 1.1e-04
+relative</td>
+</tr>
+<tr class="odd">
+<td align="left">P. 30 environments x 1,000 genotypes, g + g x e</td>
+<td align="right">21000</td>
+<td align="right">0.757</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">ASReml-R failed in this run: 1 singularities in the
+Average Information matrix.</td>
+</tr>
+<tr class="even">
+<td align="left">P. 50 environments x 2,000 genotypes, g + g x e</td>
+<td align="right">70000</td>
+<td align="right">5.011</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">ASReml-R failed in this run: 1 singularities in the
+Average Information matrix.</td>
+</tr>
+<tr class="odd">
+<td align="left">Q. factor analytic rank 2, 30 environments x 500</td>
+<td align="right">24000</td>
+<td align="right">5.810</td>
+<td align="right">5.572</td>
+<td align="right">1.0</td>
 <td align="left">same log-likelihood</td>
 </tr>
 <tr class="even">
-<td align="left">P. 30 environments x 1,000 genotypes, g + g x e</td>
-<td align="right">21000</td>
-<td align="right">0.741</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">ASReml-R failed: singularities in the average
-information matrix</td>
-</tr>
-<tr class="odd">
-<td align="left">P. 50 environments x 2,000 genotypes, g + g x e</td>
-<td align="right">70000</td>
-<td align="right">3.335</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">ASReml-R failed: singularities in the average
-information matrix</td>
-</tr>
-<tr class="even">
-<td align="left">Q. factor analytic rank 2, 30 environments x 500</td>
-<td align="right">24000</td>
-<td align="right">3.496</td>
-<td align="right">4.202</td>
-<td align="right">1.2</td>
-<td align="left">identical log-likelihood</td>
-</tr>
-<tr class="odd">
 <td align="left">Q. factor analytic rank 2, 50 environments x 800</td>
 <td align="right">64000</td>
-<td align="right">13.060</td>
-<td align="right">25.578</td>
-<td align="right">2.0</td>
-<td align="left">identical log-likelihood</td>
-</tr>
-<tr class="even">
-<td align="left">R. genomic BLUP, 5,000 individuals x 3,000 markers</td>
-<td align="right">5000</td>
-<td align="right">34.554</td>
-<td align="right">213.934</td>
-<td align="right">6.2</td>
-<td align="left">same log-likelihood; genomic variance within 5e-5
-(ASReml-R time includes building G)</td>
+<td align="right">21.762</td>
+<td align="right">33.653</td>
+<td align="right">1.5</td>
+<td align="left">same log-likelihood</td>
 </tr>
 <tr class="odd">
+<td align="left">R. genomic BLUP, 5,000 individuals x 3,000 markers</td>
+<td align="right">5000</td>
+<td align="right">56.214</td>
+<td align="right">298.999</td>
+<td align="right">5.3</td>
+<td align="left">same log-likelihood; variances within 0.0046
+relative</td>
+</tr>
+<tr class="even">
 <td align="left">R. genomic BLUP, 10,000 individuals x 3,000
 markers</td>
 <td align="right">10000</td>
-<td align="right">64.425</td>
+<td align="right">105.345</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
-<td align="left">ASReml-R failed: insufficient workspace (2 GB)</td>
+<td align="left">ASReml-R failed in this run: Insufficient workspace;
+current workspace is approx 2147.48 Mb</td>
+</tr>
+<tr class="odd">
+<td align="left">L. large trial AR1 x AR1 + nugget (15000 plots)</td>
+<td align="right">15000</td>
+<td align="right">610.827</td>
+<td align="right">800.266</td>
+<td align="right">1.3</td>
+<td align="left">pnuraMM log-likelihood higher by 62</td>
 </tr>
 </tbody>
 </table>
 <div class="readit">
 <p>Read each row on its own: the claim is per problem class and size, on
-that computer, with those versions (1.0.0 of pnuraMM, 4.2.0.482 of
-ASReml-R, MacBook Air M-series, R 4.6.1). Where both packages fitted a
-model they reached the same estimates; on the spatial models pnuraMM
-reached a higher REML likelihood (ASReml-R stopped at its correlation
-bound, and pnuraMM’s likelihood evaluated at ASReml-R’s estimates equals
-ASReml-R’s). ASReml-R did not finish 6 problems: the
-genotype-by-environment series of 30 and 50 environments (singularities
-in the average information matrix), the 30,000-plot trial and the
-genomic model of 10,000 individuals (not enough room in its 2 GB
-workspace) and, in this run, the two pedigree problems. ASReml-R was
-faster on one problem, the smallest factor-analytic model (0.73 s
-against 0.30 s): pnuraMM fits factor-analytic models of rank 2 and more
-from two starting points and keeps the higher maximum, which costs time
-on small problems and guards against stopping at a local maximum. Every
-domain manual also fits its own models with both packages, on real data,
-in its ASReml-R sections.</p>
+that computer, with those versions (1.1.0 of pnuraMM, 4.2.0.482 of
+ASReml-R, MacBook Air M-series, R 4.6.1). pnuraMM finished all 31
+problems. Where both packages finished, they reached the same estimates,
+or pnuraMM a higher REML likelihood: C. AR1 x AR1 + nugget, 600 plots
+(higher by 0.26); C. AR1 x AR1 + nugget, 2,400 plots (higher by 3.5); C.
+AR1 x AR1 + nugget, 8,000 plots (higher by 40); L. large trial AR1 x AR1
++ nugget (15000 plots) (higher by 62). ASReml-R did not finish 3
+problems: P. 30 environments x 1,000 genotypes, g + g x e (1
+singularities in the Average Information matrix.); P. 50 environments x
+2,000 genotypes, g + g x e (1 singularities in the Average Information
+matrix.); R. genomic BLUP, 10,000 individuals x 3,000 markers
+(Insufficient workspace; current workspace is approx 2147.48 Mb).
+pnuraMM was faster on 25 of the 28 problems both finished; ASReml-R was
+faster on C. AR1 x AR1 + nugget, 600 plots (0.30 s against 0.28 s); F.
+factor analytic rank 2, 20 environments x 200 (0.72 s against 0.32 s);
+Q. factor analytic rank 2, 30 environments x 500 (5.81 s against 5.57
+s). Every domain manual also fits its own models with both packages, on
+real data, in its ASReml-R sections.</p>
 </div>
 </div>
 <div id="part-5.-speed-on-this-computer" class="section level1">
@@ -978,11 +1003,11 @@ stated per problem, never as one headline number.</p>
 <tr class="odd">
 <td align="left">single trial, 400 plots, genotypes and incomplete
 blocks</td>
-<td align="right">0.18</td>
+<td align="right">0.23</td>
 </tr>
 <tr class="even">
 <td align="left">single trial, 400 plots, AR1 x AR1 field</td>
-<td align="right">0.29</td>
+<td align="right">0.61</td>
 </tr>
 <tr class="odd">
 <td align="left">7 environments, 2,800 plots, factor-analytic (1
@@ -991,11 +1016,11 @@ factor)</td>
 </tr>
 <tr class="even">
 <td align="left">genomic BLUP, 504 records, 844 lines x 5,000 SNPs</td>
-<td align="right">0.41</td>
+<td align="right">0.35</td>
 </tr>
 <tr class="odd">
 <td align="left">genome scan, 5,000 SNPs on that model</td>
-<td align="right">0.48</td>
+<td align="right">0.44</td>
 </tr>
 </tbody>
 </table>
@@ -1321,26 +1346,29 @@ other 40), and, for reference, with markers on all 60:</p>
 <span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">2000</span> <span class="sc">+</span> s); g <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">drop</span>(Lt_s <span class="sc">%*%</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Mk_s))), <span class="fu">rownames</span>(Mk_s))</span>
 <span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">factor</span>(<span class="fu">rownames</span>(Mk_s)), <span class="at">y =</span> g <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(Mk_s), <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">diag</span>(Kt_s)))))</span>
 <span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  hide <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rownames</span>(Mk_s), <span class="dv">20</span>); d<span class="sc">$</span>y[d<span class="sc">$</span>line <span class="sc">%in%</span> hide] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  acc <span class="ot">&lt;-</span> <span class="cf">function</span>(m) { b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>); b <span class="ot">&lt;-</span> b[b<span class="sc">$</span>level <span class="sc">%in%</span> hide, ]; <span class="fu">cor</span>(b<span class="sc">$</span>value, g[b<span class="sc">$</span>level]) }</span>
-<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">pedigree =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">pedigree =</span> ped_s)))),</span>
-<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>    <span class="at">single_step =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s[<span class="fu">setdiff</span>(<span class="fu">rownames</span>(Mk_s), hide), ], <span class="at">pedigree =</span> ped_s)),</span>
-<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>    <span class="at">all_genotyped =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s)))</span>
-<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a>}))</span>
-<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">colnames</span>(ss_acc), <span class="at">accuracy =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(ss_acc), <span class="dv">3</span>),</span>
-<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a>           <span class="at">better_than_pedigree_in =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">sum</span>(ss_acc[, <span class="dv">2</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>]), <span class="fu">sum</span>(ss_acc[, <span class="dv">3</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>])))</span></code></pre></div>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  <span class="co"># a genetic variance estimated at zero predicts every line alike: no ranking, accuracy 0 (a correlation is undefined)</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>  acc <span class="ot">&lt;-</span> <span class="cf">function</span>(m) { b <span class="ot">&lt;-</span> <span class="fu">pn_get</span>(m, <span class="st">&quot;blup&quot;</span>); b <span class="ot">&lt;-</span> b[b<span class="sc">$</span>level <span class="sc">%in%</span> hide, ]; <span class="cf">if</span> (<span class="fu">sd</span>(b<span class="sc">$</span>value) <span class="sc">==</span> <span class="dv">0</span>) <span class="dv">0</span> <span class="cf">else</span> <span class="fu">cor</span>(b<span class="sc">$</span>value, g[b<span class="sc">$</span>level]) }</span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">pedigree =</span> <span class="fu">acc</span>(<span class="fu">pnura</span>(<span class="at">data =</span> d, <span class="at">trait =</span> y, <span class="at">random =</span> <span class="fu">list</span>(<span class="at">line =</span> <span class="fu">effect</span>(line, <span class="at">pedigree =</span> ped_s)))),</span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a>    <span class="at">single_step =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s[<span class="fu">setdiff</span>(<span class="fu">rownames</span>(Mk_s), hide), ], <span class="at">pedigree =</span> ped_s)),</span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a>    <span class="at">all_genotyped =</span> <span class="fu">acc</span>(<span class="fu">pn_gs</span>(d, <span class="at">trait =</span> y, <span class="at">geno =</span> line, <span class="at">markers =</span> Mk_s)))</span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a>}))</span>
+<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">colnames</span>(ss_acc), <span class="at">accuracy =</span> <span class="fu">round</span>(<span class="fu">colMeans</span>(ss_acc), <span class="dv">3</span>),</span>
+<span id="cb24-14"><a href="#cb24-14" tabindex="-1"></a>           <span class="at">better_than_pedigree_in =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">sum</span>(ss_acc[, <span class="dv">2</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>]), <span class="fu">sum</span>(ss_acc[, <span class="dv">3</span>] <span class="sc">&gt;</span> ss_acc[, <span class="dv">1</span>])))</span></code></pre></div>
 <pre><code>#&gt;                       model accuracy better_than_pedigree_in
-#&gt; pedigree           pedigree    0.488                      NA
-#&gt; single_step     single_step    0.496                      19
-#&gt; all_genotyped all_genotyped    0.519                      19</code></pre>
+#&gt; pedigree           pedigree    0.463                      NA
+#&gt; single_step     single_step    0.496                      20
+#&gt; all_genotyped all_genotyped    0.519                      20</code></pre>
 <div class="readit">
 <p>For lines that have neither records nor markers, single step adds
-little to the pedigree here (0.496 against 0.488): in this shallow
+little to the pedigree here (0.496 against 0.463): in this shallow
 pedigree (one generation from the founders) the pedigree already says
 how related they are to the genotyped lines. Markers on the lines
 <strong>themselves</strong> help more (0.519): they show which half of
 their parents’ genomes each line inherited. Single step pays most where
 pedigrees are deep and many relatives are genotyped; to rank untested
-candidates well, genotype them.</p>
+candidates well, genotype them. In 1 of the 90 fits the genetic variance
+was estimated at zero; such a model predicts every line alike and is
+counted with accuracy 0.</p>
 </div>
 </div>
 <div id="does-a-genome-scan-find-genes-that-are-not-there" class="section level2">
@@ -1658,15 +1686,15 @@ zero:</p>
 <span id="cb48-14"><a href="#cb48-14" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">start =</span> <span class="fu">c</span>(<span class="st">&quot;pnuraMM&#39;s own&quot;</span>, <span class="fu">paste</span>(<span class="st">&quot;random&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>)), <span class="at">loglik =</span> <span class="fu">sprintf</span>(<span class="st">&quot;%.3f&quot;</span>, <span class="fu">c</span>(<span class="fu">pn_get</span>(m_ref, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik, starts[, <span class="dv">1</span>])),</span>
 <span id="cb48-15"><a href="#cb48-15" tabindex="-1"></a>           <span class="at">largest_relative_difference =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="dv">0</span>, starts[, <span class="dv">2</span>]), <span class="dv">2</span>))</span></code></pre></div>
 <pre><code>#&gt;           start     loglik largest_relative_difference
-#&gt; 1 pnuraMM&#39;s own -12630.395                  0.00000000
-#&gt; 2      random 1 -12630.395                  0.00003400
-#&gt; 3      random 2 -12630.395                  0.00000035
-#&gt; 4      random 3 -12630.395                  0.00000460
-#&gt; 5      random 4 -12630.395                  0.00000023
-#&gt; 6      random 5 -12630.395                  0.00000027
-#&gt; 7      random 6 -12630.395                  0.00000026
-#&gt; 8      random 7 -12630.395                  0.00000023
-#&gt; 9      random 8 -12630.395                  0.00000022</code></pre>
+#&gt; 1 pnuraMM&#39;s own -12630.395                     0.0e+00
+#&gt; 2      random 1 -12630.395                     5.4e-13
+#&gt; 3      random 2 -12630.395                     1.2e-12
+#&gt; 4      random 3 -12630.395                     5.1e-13
+#&gt; 5      random 4 -12630.395                     5.6e-13
+#&gt; 6      random 5 -12630.395                     4.2e-13
+#&gt; 7      random 6 -12630.395                     3.8e-13
+#&gt; 8      random 7 -12630.395                     6.1e-13
+#&gt; 9      random 8 -12630.395                     6.1e-13</code></pre>
 <div class="readit">
 <p>Every start reaches the same log-likelihood and the same estimates
 (relative differences of order
@@ -1743,15 +1771,15 @@ parameter between the two engines:</p>
 <span id="cb52-22"><a href="#cb52-22" tabindex="-1"></a>}))</span>
 <span id="cb52-23"><a href="#cb52-23" tabindex="-1"></a>rob</span></code></pre></div>
 <pre><code>#&gt;                                   model loglik sparse_minus_dense shuffled_minus_dense
-#&gt; 1       genotypes and incomplete blocks  -3084     0.000000000056              6.4e-12
-#&gt; 2               field model (AR1 x AR1)  -3078     0.000000005000              9.1e-13
-#&gt; 3           genomic relationship matrix  -3125     0.000000000900              1.2e-11
-#&gt; 4 three trials, free genetic covariance  -9388    -0.000000000260             -2.5e-10
+#&gt; 1       genotypes and incomplete blocks  -3084    0.0000000000073      0.0000000000036
+#&gt; 2               field model (AR1 x AR1)  -3078   -0.0000000012000     -0.0000000000091
+#&gt; 3           genomic relationship matrix  -3125   -0.0000000000055     -0.0000000000018
+#&gt; 4 three trials, free genetic covariance  -9388   -0.0000000001100     -0.0000000002500
 #&gt;   largest_variance_difference
-#&gt; 1                     1.7e-14
-#&gt; 2                     1.8e-11
-#&gt; 3                     1.8e-06
-#&gt; 4                     3.6e-13</code></pre>
+#&gt; 1                     7.0e-14
+#&gt; 2                     9.6e-13
+#&gt; 3                     3.8e-14
+#&gt; 4                     1.3e-13</code></pre>
 <div class="readit">
 <p>The engines agree to the last digits that matter (differences of
 order
@@ -1844,16 +1872,17 @@ count traits</td>
 <p><code>pnura(..., fit = FALSE)</code> always checks and describes a
 model, whatever its size.</p>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
-45 checks passed.</strong></p>
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
+47 checks passed.</strong></p>
 <ul>
-<li>116 test files with 2465 expectations</li>
+<li>118 test files with 2590 expectations</li>
 <li>variance estimates agree with lme4, nlme and sommer within 0.1%</li>
 <li>REML log-likelihoods agree with lme4 and nlme within 0.01</li>
-<li>pnuraMM was faster on every problem both packages fitted except the
-smallest factor-analytic one</li>
-<li>ASReml-R did not finish 6 problems (singular information, workspace,
-pedigree)</li>
+<li>where both packages finished, pnuraMM’s REML log-likelihood was
+never lower than ASReml-R’s</li>
+<li>every problem ended in the same fit, a higher maximum for pnuraMM,
+or an ASReml-R failure</li>
+<li>pnuraMM finished every problem</li>
 <li>every benchmark problem fits in under two minutes</li>
 <li>REML variance estimates are unbiased over 100 simulated trials</li>
 <li>profile intervals cover the true genetic variance in 95% of
@@ -1879,6 +1908,7 @@ correlations between environments</li>
 one common correlation in every series</li>
 <li>the gap between reported and realised reliability of untested
 combinations shrinks with more genotypes</li>
+<li>every model gave an accuracy in every data set</li>
 <li>markers on the lines themselves predict them better than the
 pedigree</li>
 <li>genome scans of polygenic traits are not inflated</li>
@@ -1922,7 +1952,7 @@ model</li>
 
 <p><a href="../pdf/pnuraMM_evidence.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->

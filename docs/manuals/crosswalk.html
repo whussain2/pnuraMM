@@ -477,7 +477,7 @@ pre.asreml { border-left: 3px solid var(--amber); }
 
 <h1 class="title toc-ignore">Coming from another package</h1>
 <h3 class="subtitle">Find the model you know, in pnura words</h3>
-<h4 class="date">pnuraMM 1.0.1</h4>
+<h4 class="date">pnuraMM 1.1.0</h4>
 
 
 <div id="TOC">
@@ -1122,20 +1122,20 @@ difference:</p>
 <span id="cb14-83"><a href="#cb14-83" tabindex="-1"></a>side<span class="sc">$</span>largest_relative_difference <span class="ot">&lt;-</span> <span class="fu">formatC</span>(side<span class="sc">$</span>largest_relative_difference, <span class="at">format =</span> <span class="st">&quot;e&quot;</span>, <span class="at">digits =</span> <span class="dv">1</span>)</span>
 <span id="cb14-84"><a href="#cb14-84" tabindex="-1"></a>side</span></code></pre></div>
 <pre><code>#&gt;                                             model package largest_relative_difference
-#&gt; 1                       1. genotypes fixed (RCBD)      lm                     1.3e-11
-#&gt; 2                            2. incomplete blocks    lme4                     1.7e-05
+#&gt; 1                       1. genotypes fixed (RCBD)      lm                     5.1e-15
+#&gt; 2                            2. incomplete blocks    lme4                     1.5e-05
 #&gt; 3                            2. incomplete blocks  sommer                     3.2e-04
-#&gt; 4                            3. row-column design    lme4                     1.3e-05
-#&gt; 5                             4. AR1 x AR1 errors  sommer                     9.5e-03
-#&gt; 6                      5. AR1 x AR1 plus a nugget  sommer                     9.7e-03
+#&gt; 4                            3. row-column design    lme4                     1.6e-05
+#&gt; 5                             4. AR1 x AR1 errors  sommer                     9.8e-03
+#&gt; 6                      5. AR1 x AR1 plus a nugget  sommer                     8.0e-03
 #&gt; 7                       6. main effect plus G x E  sommer                     4.4e-04
 #&gt; 8  7. a variance per environment, one correlation  sommer                     3.8e-04
 #&gt; 9                      8. free genetic covariance  sommer                     3.2e-03
-#&gt; 10                9. factor analytic, two factors  sommer                     9.5e-03
+#&gt; 10                9. factor analytic, two factors  sommer                     9.1e-03
 #&gt; 11                               10. genomic BLUP  sommer                     1.5e-05
 #&gt; 12                        11. two traits together  sommer                     1.9e-05
-#&gt; 13                     12. repeated measures, AR1    nlme                     4.9e-05
-#&gt; 14                     12. repeated measures, AR1  sommer                     9.8e-04
+#&gt; 13                     12. repeated measures, AR1    nlme                     5.7e-08
+#&gt; 14                     12. repeated measures, AR1  sommer                     9.3e-04
 #&gt; 15                       13. binomial trait (PQL)  sommer                     2.6e-04
 #&gt; 16                   13. binomial trait (Laplace)    lme4                     1.3e-05</code></pre>
 <div class="readit">
@@ -1704,10 +1704,10 @@ first.</p>
 <span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>sz<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>)[<span class="fu">as.integer</span>(sz<span class="sc">$</span>g)] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(sz))            <span class="co"># simulated without any block effect</span></span>
 <span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>mz <span class="ot">&lt;-</span> <span class="fu">pnura</span>(<span class="at">data =</span> sz, <span class="at">trait =</span> y, <span class="at">fixed =</span> <span class="fu">list</span>(r), <span class="at">random =</span> <span class="fu">list</span>(<span class="at">g =</span> <span class="fu">effect</span>(g), <span class="at">b =</span> <span class="fu">effect</span>(b)))</span>
 <span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a><span class="fu">pn_get</span>(mz, <span class="st">&quot;varcomp&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;    term parameter estimate     se at_boundary
-#&gt; 1     g  variance   0.9753 0.3194       FALSE
-#&gt; 2     b  variance   0.0000     NA        TRUE
-#&gt; 3 error  variance   0.6900 0.1281       FALSE</code></pre>
+<pre><code>#&gt;    term parameter        estimate     se at_boundary
+#&gt; 1     g  variance 0.9752572677651 0.3194       FALSE
+#&gt; 2     b  variance 0.0000000001628     NA        TRUE
+#&gt; 3 error  variance 0.6900386600615 0.1281       FALSE</code></pre>
 <div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>lz <span class="ot">&lt;-</span> <span class="fu">suppressMessages</span>(<span class="fu">lmer</span>(y <span class="sc">~</span> r <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> g) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> b), <span class="at">data =</span> sz))</span>
 <span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="fu">isSingular</span>(lz)</span></code></pre></div>
 <pre><code>#&gt; [1] TRUE</code></pre>
@@ -1724,8 +1724,8 @@ in the AIC (<code>pn_get(m, &quot;fit&quot;)</code>).</p>
 <div id="f-tests-with-denominator-degrees-of-freedom" class="section level2">
 <h2>5. F tests with denominator degrees of freedom</h2>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a><span class="fu">pn_get</span>(nested, <span class="st">&quot;ftest&quot;</span>)</span></code></pre></div>
-<pre><code>#&gt;   term df den_df f_value p_value
-#&gt; 1  rep  1   6.58  0.2728  0.6186</code></pre>
+<pre><code>#&gt;   term df den_df f_value p_value        method
+#&gt; 1  rep  1   6.58  0.2728  0.6186 kenward_roger</code></pre>
 <div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="fu">anova</span>(l_nested)</span></code></pre></div>
 <pre><code>#&gt; Analysis of Variance Table
 #&gt;     npar Sum Sq Mean Sq F value
@@ -1777,12 +1777,12 @@ numbers are put side by side.</p>
 <span id="cb34-11"><a href="#cb34-11" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">c</span>(vp<span class="sc">$</span>estimate, <span class="fu">pn_get</span>(fit_p, <span class="st">&quot;fit&quot;</span>)<span class="sc">$</span>loglik,</span>
 <span id="cb34-12"><a href="#cb34-12" tabindex="-1"></a>                       <span class="fu">pn_get</span>(fit_p, <span class="st">&quot;blue&quot;</span>)<span class="sc">$</span>estimate[<span class="dv">2</span>], <span class="fu">max</span>(<span class="fu">abs</span>(bp<span class="sc">$</span>value <span class="sc">-</span> bl[bp<span class="sc">$</span>level, <span class="dv">1</span>]))))</span></code></pre></div>
 <pre><code>#&gt;                                    quantity      lme4       pnuraMM
-#&gt; 1                         genotype variance 431862.75 431861.427078
-#&gt; 2                            block variance  28499.90  28498.981308
-#&gt; 3                            error variance 193253.91 193254.502671
+#&gt; 1                         genotype variance 431862.75 431861.502055
+#&gt; 2                            block variance  28499.90  28499.039546
+#&gt; 3                            error variance 193253.91 193254.468273
 #&gt; 4                       REML log-likelihood  -3119.64  -3119.640798
-#&gt; 5                        replicate 2 effect     60.38     60.378126
-#&gt; 6 largest difference between genotype BLUPs        NA      0.002859</code></pre>
+#&gt; 5                        replicate 2 effect     60.38     60.378125
+#&gt; 6 largest difference between genotype BLUPs        NA      0.002687</code></pre>
 <table>
 <colgroup>
 <col width="50%" />
@@ -1877,9 +1877,9 @@ trial:</p>
 <span id="cb39-2"><a href="#cb39-2" tabindex="-1"></a>           <span class="at">sommer =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="fu">summary</span>(fit_s)<span class="sc">$</span>varcomp<span class="sc">$</span>estimate, h_s[<span class="dv">1</span>, <span class="dv">1</span>], h_s[<span class="dv">1</span>, <span class="dv">2</span>]), <span class="dv">5</span>),</span>
 <span id="cb39-3"><a href="#cb39-3" tabindex="-1"></a>           <span class="at">pnuraMM =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="fu">pn_get</span>(fit_p, <span class="st">&quot;varcomp&quot;</span>)<span class="sc">$</span>estimate, h_p<span class="sc">$</span>estimate, h_p<span class="sc">$</span>se), <span class="dv">5</span>))</span></code></pre></div>
 <pre><code>#&gt;             quantity       sommer      pnuraMM
-#&gt; 1   genomic variance 434020.00000 434260.00000
+#&gt; 1   genomic variance 434020.00000 434250.00000
 #&gt; 2     error variance 516850.00000 516730.00000
-#&gt; 3  plot heritability      0.45645      0.45664
+#&gt; 3  plot heritability      0.45645      0.45663
 #&gt; 4 its standard error      0.05034      0.05033</code></pre>
 <table>
 <colgroup>
@@ -2024,7 +2024,7 @@ pnuraMM takes the relationship matrix itself, like sommer (ASReml-R’s
 ASReml-R, side by side</em>, <em>pnuraMM and sommer, side by side</em>
 and <em>pnuraMM, lme4 and nlme, side by side</em>.</p>
 <div class="checked">
-<p><strong>Checked when built: pnuraMM 1.0.1, R 4.6.1, 08 December 2026.
+<p><strong>Checked when built: pnuraMM 1.1.0, R 4.6.1, 22 December 2026.
 44 checks passed.</strong></p>
 <ul>
 <li>the call for one random effect is accepted</li>
@@ -2080,7 +2080,7 @@ replicates</li>
 
 <p><a href="../pdf/pnuraMM_crosswalk.pdf">This manual as a PDF</a></p>
 </main>
-<footer class="pn-foot"><div class="in"><span>pnuraMM 1.0.1 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
+<footer class="pn-foot"><div class="in"><span>pnuraMM 1.1.0 · PlantNura Consulting &amp; Solutions</span><span>Works offline; sends nothing. Every number on these pages was produced by the code shown, when the page was built.</span></div></footer>
 
 
 <!-- code folding -->
